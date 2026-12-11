@@ -1,0 +1,17 @@
+.brand { font-size: 36px; font-weight: 800; letter-spacing: -2px; color: var(--text); text-decoration: none; }
+.brand span { color: var(--accent); }
+.version, .muted, small { color: var(--muted-text); }
+h1 { font-size: 26px; line-height: 1.2; margin: 0 0 8px; } h2 { font-size: 19px; margin: 0 0 8px; } p { margin: 0 0 12px; } p:last-child { margin-bottom: 0; }
+.panel { background: var(--surface); border-radius: 20px; padding: 20px; }
+.exam { background: var(--soft-accent); }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: var(--primary); }
+.count { font-size: 30px; font-weight: 700; }
+.button, button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 16px; border: 0; border-radius: 12px; background: var(--primary); color: white; text-decoration: none; cursor: pointer; font-weight: 600; }
+.secondary { background: var(--soft-primary); color: var(--primary); }
+button:disabled, input:disabled, select:disabled, textarea:disabled { opacity: 1; background: var(--background); color: var(--muted-text); cursor: not-allowed; }
+nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 56px; gap: 3px; font-size: 12px; text-decoration: none; color: var(--muted-text); border-radius: 12px; }
+nav a[aria-current="page"] { background: var(--soft-primary); color: var(--primary); font-weight: 700; }
+nav svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+label { display: grid; gap: 6px; font-weight: 600; } input, select, textarea { width: 100%; padding: 12px; border: 1px solid #A7AFB9; border-radius: 10px; min-height: 48px; } textarea { min-height: 100px; resize: vertical; }
+.demo-card { width: 100%; min-height: 220px; background: white; color: var(--text); flex-direction: column; gap: 20px; text-align: center; border: 1px solid var(--soft-primary); font-size: 23px; }
+.demo-card small { font-size: 14px; font-weight: 400; }

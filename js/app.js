@@ -1,0 +1,25 @@
+import { resolveRoute, renderNavigation } from './ui/navigation.js';
+import { views } from './ui/views.js';
+const view = document.querySelector('#view');
+function render() {
+  const route = resolveRoute(location.hash);
+  view.innerHTML = views[route]();
+  document.querySelector('#navigation').innerHTML = renderNavigation(route);
+  const card = document.querySelector('#demo-card');
+  if (card) {
+    let revealed = false;
+    card.addEventListener('click', () => {
+      revealed = !revealed;
+      document.querySelector('#card-side').textContent = revealed ? 'Rückseite' : 'Vorderseite';
+      document.querySelector('#card-text').textContent = revealed ? 'Paris' : 'Was ist die Hauptstadt von Frankreich?';
+      card.setAttribute('aria-label', revealed ? 'Rückseite: Paris. Karte umdrehen' : 'Vorderseite: Was ist die Hauptstadt von Frankreich? Karte umdrehen');
+    });
+  }
+  view.focus({preventScroll: true});
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', render);
+render();
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./service-worker.js').catch(error => console.warn('Offline-Basis nicht verfügbar:', error));
+}

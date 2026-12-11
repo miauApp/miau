@@ -1,0 +1,82 @@
+# Technische Architektur – miau.
+
+Dokumentationsversion 0.1.1 | 10.12.2026
+
+Alle folgenden technischen Details sind vorgeschlagene Architekturentscheidungen, keine bereits implementierten Eigenschaften.
+
+## Technologien
+HTML, CSS, JavaScript mit ES-Modulen, IndexedDB für lokale Daten, Service Worker für Offline-Ressourcen, Web App Manifest für Installation, SVG/CSS für Animationen. Möglichst keine Laufzeitbibliotheken. Git für Versionsverwaltung; GitHub Pages als vorgeschlagenes statisches Hosting über HTTPS.
+
+## Verantwortlichkeiten
+Benutzeroberfläche ruft Anwendungsfunktionen auf; Lernlogik bleibt unabhängig von DOM und Datenbank. Datenzugriffe erfolgen über eine zentrale Datenhaltung. Gestaltung über CSS-Variablen. Keine Speicherung persönlicher Lerndaten im öffentlichen Repository.
+
+## Vorgeschlagene Struktur
+
+```text
+miau/
+  index.html
+  manifest.webmanifest
+  service-worker.js
+  README.md
+  CHANGELOG.md
+  css/
+    theme.css
+    layout.css
+    components.css
+    animations.css
+  js/
+    app.js
+    ui/
+    content/
+      messages.js
+    database.js
+    cards.js
+    subjects.js
+    learning.js
+    exams.js
+    statistics.js
+    backup.js
+    cat.js
+  assets/
+    icons/
+    cat/
+  docs/
+    REQUIREMENTS.md
+    DESIGN.md
+    ARCHITECTURE.md
+    ROADMAP.md
+    data-model.md
+  tests/
+    learning.test.js
+    backup.test.js
+```
+
+## Zentrale Textverwaltung (geplant)
+Motivierende Sprüche und Katzenreaktionen werden in `js/content/messages.js` als lokale, nach Situationen gruppierte Texte gepflegt. Englische Bezeichner und deutsche Textinhalte bzw. Kommentare entsprechen den Entwicklungsgrundsätzen.
+
+Die Benutzeroberfläche wählt einen zur jeweiligen Situation passenden Spruch aus. Eine abwechslungsreiche Auswahl soll unmittelbare Wiederholungen möglichst vermeiden. Die Lernlogik liefert lediglich fachliche Ergebnisse und bleibt unabhängig von Textauswahl und Tonalität. Funktionale Beschriftungen, Fehlermeldungen und sicherheitsrelevante Hinweise bleiben eindeutig und werden nicht zufällig variiert.
+
+Die Texte sind Teil der statischen App-Ressourcen und sollen auch offline verfügbar sein. Bei der Implementierung ist die Datei in die Offline-Strategie des Service Workers einzubeziehen. Änderungen an Sprüchen erfordern keine Datenbankmigration und verändern keine Lerndaten. Es sind keine externen Dienste erforderlich.
+
+Automatisierte Tests sollen die Zuordnung zu Situationen, gültige Textauswahl und das Verhalten bei fehlenden Texten prüfen. Die sprachliche Eignung wird zusätzlich manuell geprüft. Diese Erweiterung ist geplant und noch nicht implementiert.
+
+## Datenmodell (Entwurf)
+- Fach: stabile ID, Name.
+- Thema: stabile ID, Fach-ID, Name.
+- Karte: stabile ID, Thema-ID, Vorder-/Rückseitentext, Bildreferenzen, Erstellungs- und Änderungszeitpunkt.
+- Bild: stabile ID, Bilddaten und Medientyp.
+- Lernstatus: Karten-ID, Fälligkeit, Intervall und algorithmusspezifische Werte.
+- Lernereignis: Karten-ID, Zeitpunkt, Bewertung; Grundlage der Statistik.
+- Prüfung: ID, zugeordnete Themen oder Fächer, Datum.
+- Einstellungen: Rundenlänge und weitere lokale Präferenzen.
+
+Exaktes Schema und Löschregeln werden vor Implementierung spezifiziert.
+
+## Datensicherheit und Updates
+Datenbankschema versionieren und Migrationen testen. App-Cache getrennt von Lerndaten verwalten. Keine Datenbanklöschung beim normalen Update. Import vor dem Schreiben validieren; zusammengehörige Änderungen transaktional ausführen. Sicherungen in dokumentiertem, versioniertem Format inklusive Bildern und Lernstatus. Kartenimport und vollständige Wiederherstellung als getrennte Vorgänge behandeln. Vor destruktiven Aktionen bestätigen lassen.
+
+## Grenzen
+Browserdaten können durch Löschen, Geräteverlust oder Speicherbereinigung verloren gehen. Lokale Speicherung ersetzt keine externe Sicherung. Ein Wechsel der Hosting-Origin kann den Zugriff auf bestehende Daten verhindern. Offline-Nutzung setzt erfolgreiches erstmaliges Laden voraus. Diktat über iOS-Tastatur bevorzugt; Offline-Verfügbarkeit hängt von Gerät und Einstellungen ab. Kamera, Dateiauswahl, Installation und Updateverhalten müssen auf iOS geprüft werden. Zuverlässige zeitgesteuerte Erinnerungen sind ohne zusätzliche Infrastruktur nicht garantiert.
+
+## Tests und Wartbarkeit
+Reine Lernfunktionen automatisiert testen, Datenbankmigrationen und Import/Export mit Integrationstests prüfen, Oberfläche und PWA auf realem Gerät testen. Englische Bezeichner, deutsche Kommentare zu nicht offensichtlichen Entscheidungen, dokumentierte Schnittstellen. Vollständige zusammengehörige Dateien je Version, Git-Historie und Änderungsprotokoll.
