@@ -24,3 +24,4 @@ label { display: grid; gap: 6px; font-weight: 600; } input, select, textarea { w
 .subject-menu[hidden] { display:none; }
 .settings-link { font-size:26px; min-width:48px; min-height:48px; display:grid; place-items:center; text-decoration:none; }
 .danger { background:var(--error); color:white; }
+.subject-open { flex:1; min-width:0; display:grid; text-align:left; justify-content:stretch; align-content:center; min-height:48px; color:var(--text); background:transparent; padding:0; text-decoration:none; overflow-wrap:anywhere; }

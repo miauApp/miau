@@ -56,3 +56,6 @@ Exakte Katzengrafik als verbindliches Asset, App-Symbol, Schriftfamilie, Maße, 
 - Suche global oder innerhalb des Fachs/Themas.
 - Einstellungsentwurf: Sicherung erstellen/wiederherstellen, Papierkorb, Speicherplatz, Über die App, Versionsverlauf, Datenschutz.
 - Vorschlag: beide Kartenseiten benötigen Inhalt; Rückfrage bei ungespeicherten Änderungen.
+
+## Freigabe Themenansicht (16.12.2026)
+Navigation „Fächer“ statt „Karten“, Klassenarbeiten am Ende der Startseite. Fachansicht mit Symbol, Themenanzahl, Schnellzugriffen Neues Thema und Neue Karte, Alle Karten, Themenliste und Ohne Thema. Kartenfunktionen erst ab 0.2.2.

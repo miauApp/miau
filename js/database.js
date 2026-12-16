@@ -23,15 +23,15 @@ export function openDatabase() {
 export async function subjectTransaction(change) {
   const db = await openDatabase();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(['subjects','trash'], change ? 'readwrite' : 'readonly');
-    const subjects = tx.objectStore('subjects');
-    const trash = tx.objectStore('trash');
-    const a = subjects.getAll(), b = trash.getAll();
+    const names = ['subjects','trash','topics','cards'];
+    const tx = db.transaction(names, change ? 'readwrite' : 'readonly');
+    const stores = Object.fromEntries(names.map(name => [name,tx.objectStore(name)]));
+    const requests = names.map(name => stores[name].getAll());
     let result, failure;
-    b.onsuccess = () => {
+    requests.at(-1).onsuccess = () => {
       try {
-        result = {subjects:a.result, trash:b.result};
-        if (change) change(result, subjects, trash);
+        result = Object.fromEntries(names.map((name,i) => [name,requests[i].result]));
+        if (change) change(result, stores.subjects, stores.trash, stores.topics, stores.cards);
       } catch (error) { failure = error; tx.abort(); }
     };
     tx.oncomplete = () => resolve(result);

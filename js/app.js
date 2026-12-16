@@ -4,7 +4,8 @@ import { views } from './ui/views.js';
 const view = document.querySelector('#view');
 function render() {
   const route = resolveRoute(location.hash);
-  if (['cards','settings','trash'].includes(route)) renderSubjects(view, route);
+  if (route.startsWith('subject/')) renderSubjects(view, route);
+  else if (['cards','settings','trash'].includes(route)) renderSubjects(view, route);
   else view.innerHTML = views[route]();
   document.querySelector('#navigation').innerHTML = renderNavigation(route);
   const card = document.querySelector('#demo-card');

@@ -15,3 +15,6 @@ Node.js (ab 20): `npm test` ohne npm install. Optionaler Browser-Test: Python mi
 
 ## Dokumentation
 Aktualisierte Planungsdateien in docs/. Technische Entscheidungen und Status in docs/IMPLEMENTATION.md, Änderungen in CHANGELOG.md.
+
+## Testversion 0.2.1
+Themenverwaltung und vereinbarte Navigationsänderungen. Vollständiges Paket über vorhandene Dateien hochladen, keine App-Deinstallation. Datenbankname und Schema unverändert. Praktische Update-, Offline- und iPhone-Prüfung erforderlich. Nur Testdaten.

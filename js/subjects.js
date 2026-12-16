@@ -38,10 +38,14 @@ export function restoreSubject(id, name) {
   });
 }
 export function purgeSubject(id) {
-  return subjectTransaction((state, subjects, trash) => {
+  return subjectTransaction((state, subjects, trash, topics, cards) => {
     const entry = state.trash.find(item => item.id === id && item.rootType === 'subject');
     if (!entry) throw new Error('Das Fach ist nicht mehr im Papierkorb.');
-    // In 0.2.0 existieren noch keine Themen oder Karten. Vor 0.2.1 erweitern.
+    // Endgültiges Löschen umfasst auch separat gelöschte Themen des Fachs.
+    if (state.cards.some(card => card.subjectId === entry.rootId)) throw new Error('Kartenlöschung ist erst in einer späteren Version verfügbar.');
+    const ids = new Set(state.topics.filter(t => t.subjectId === entry.rootId).map(t => t.id));
+    for (const topicId of ids) topics.delete(topicId);
+    for (const item of state.trash) if (item.rootType === 'topic' && ids.has(item.rootId)) trash.delete(item.id);
     subjects.delete(entry.rootId); trash.delete(id);
   });
 }

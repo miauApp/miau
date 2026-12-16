@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {activeTopics,validateTopic} from '../js/topics.js';
+import {resolveRoute,renderNavigation} from '../js/ui/navigation.js';
+import {views} from '../js/ui/views.js';
+const state={subjects:[{id:'a',name:'Bio'},{id:'b',name:'Mathe'}],topics:[{id:'x',subjectId:'a',name:'Vögel'},{id:'y',subjectId:'a',name:'Atmung'}],trash:[{rootType:'topic',rootId:'y'}]};
+test('Aktive Themen ohne Papierkorb',()=>assert.deepEqual(activeTopics(state,'a').map(t=>t.id),['x']));
+test('Gelöschtes Fach blendet Themen aus',()=>assert.deepEqual(activeTopics({...state,trash:[{rootType:'subject',rootId:'a'}]},'a'),[]));
+test('Doppelte Namen nur innerhalb eines Fachs verboten',()=>{assert.throws(()=>validateTopic(state,'a',' vögel '));assert.equal(validateTopic(state,'b',' Vögel '),'Vögel');});
+test('Eigener Name und gelöschter Name erlaubt',()=>{assert.equal(validateTopic(state,'a','Vögel','x'),'Vögel');assert.equal(validateTopic(state,'a','Atmung'),'Atmung');});
+test('Ungültiges Fach oder leerer Name abgelehnt',()=>{assert.throws(()=>validateTopic(state,'z','Test'));assert.throws(()=>validateTopic(state,'a',' '));});
+test('Fachroute markiert Fächer',()=>{assert.equal(resolveRoute('#subject/a'),'subject/a');assert.match(renderNavigation('subject/a'),/href="#cards" aria-current="page"/);});
+test('Klassenarbeiten nach Fächern',()=>assert.ok(views.start().indexOf('Klassenarbeiten')>views.start().indexOf('Meine Fächer')));
