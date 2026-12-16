@@ -12,3 +12,6 @@ F01–F05: Fächer, Themen, Karten, Fotos, Diktat, Suche, Bearbeitung, Schneller
 
 ## Prüfstatus
 Drei automatisierte Node-Tests bestanden. Browser-Integrationstest vorhanden, aber nicht erfolgreich ausführbar: Chromium blockiert lokale HTTP-Navigation per Administratorrichtlinie; alternativer Playwright-Browser nicht installiert. Daher keine bestätigte Sichtprüfung, Offline-Funktion oder iPhone-Installation. GitHub und Hosting noch nicht eingerichtet. Keine Freigabe für echte Lerndaten. Vor Freigabe Kontrast, Touch-Bedienung und Browser-Kompatibilität prüfen.
+
+## 0.2.0
+IndexedDB `miau`, Schema 1, sechs Stores ohne optionale Indizes. Fächeroperationen transaktional; Papierkorb nur für Fächer. Vor Themen/Karten müssen Kaskaden und endgültiges Löschen erweitert werden. Namen maximal 80 Zeichen, aktive Namen ohne Beachtung der Großschreibung eindeutig, alphabetische Sortierung, elf feste SVG-Symbole. Wiederherstellung erlaubt Umbenennung bei Konflikt. Einstellungen über Zahnrad. Keine Änderung der Katze oder Lernvorschau. Neun Node-Tests bestanden; Syntaxprüfung bestanden. Browser-/IndexedDB-Integration, Offline und iOS nicht bestätigt. Nur Testdaten, keine Sicherung vorhanden. Themen, Karten, Mehrfachauswahl und weitere Einstellungen folgen später. Keine Warnung bei Verlassen eines ungespeicherten Fachformulars. 

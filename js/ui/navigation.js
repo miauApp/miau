@@ -6,7 +6,7 @@ export const navigationItems = [
 ];
 export function resolveRoute(hash) {
   const route = hash.replace(/^#/, '');
-  return [...navigationItems.map(item => item.id), 'learn'].includes(route) ? route : 'start';
+  return [...navigationItems.map(item => item.id), 'learn', 'settings', 'trash'].includes(route) ? route : 'start';
 }
 export function renderNavigation(route) {
   return navigationItems.map(({id, label, icon}) => `<a href="#${id}" ${id === route ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${label}</a>`).join('');

@@ -1,6 +1,6 @@
 # Entwicklungsplan – miau.
 
-Version 0.1.0 | 09.12.2026
+Dokumentationsversion 0.2.0 | 16.12.2026 (Planung, nicht Softwareversion)
 
 ## Meilensteine (Vorschlag)
 
@@ -18,10 +18,20 @@ Version 0.1.0 | 09.12.2026
 Datensicherheit wird bereits ab Phase 2 berücksichtigt, nicht erst in Phase 5. Vor Nutzung mit echten Lerndaten muss eine funktionierende Sicherung vorhanden sein.
 
 ## Zusammenarbeit
-ChatGPT erstellt vollständige Projektdateien, Dokumentation und ausführbare Tests, soweit die Umgebung dies erlaubt. Die Nutzerin prüft Gestaltung und Bedienung und übernimmt Einrichtung des Hostings sowie Tests auf dem iPhone. GitHub ist als externe Quellcodeverwaltung vorgesehen, aber noch nicht eingerichtet.
+ChatGPT erstellt vollständige Projektdateien, Dokumentation und ausführbare Tests, soweit die Umgebung dies erlaubt. Die Nutzerin prüft Gestaltung und Bedienung und übernimmt Einrichtung des Hostings sowie Tests auf dem iPhone. GitHub Pages und Repository sind laut Nutzerin eingerichtet.
 
 ## Versionsführung
-Dokumentation derzeit 0.1.0; erste lauffähige App-Version ebenfalls als 0.1.0 geplant, getrennt vom Dokumentationsstand. Änderungen und bekannte Fehler im CHANGELOG.md festhalten. Keine grundlegenden Funktions- oder Designänderungen ohne Abstimmung.
+App 0.1.0 veröffentlicht; Dokumentationsstand 0.2.0 separat. Änderungen und bekannte Fehler im CHANGELOG.md festhalten. Keine grundlegenden Funktions- oder Designänderungen ohne Abstimmung.
 
-## Nächster Schritt
-Dokumentation gemeinsam prüfen, offene Fragen priorisieren und Phase 1 beginnen. Keine festen Zeitversprechen; Freigabe nach Funktionsprüfung.
+## Phase 2 – geplante Teilversionen
+| Version | Umfang | Abnahme |
+|---|---|---|
+| 0.2.0 | Datenbank, Fächer, Symbole | Anlegen, Umbenennen, Papierkorb, Neustart |
+| 0.2.1 | Themen | Zuordnung, Verschieben, beide Löschvarianten |
+| 0.2.2 | Textkarten | Erstellen, Bearbeiten, Kopieren, Verschieben, Papierkorb |
+| 0.2.3 | Fotos | Kamera/Galerie, Neustart, Kopieren, Löschen |
+| 0.2.4 | Suche, Schnellerfassung, Mehrfachauswahl | Suchbereiche, Sammelaktionen, letzte Zuordnung |
+| 0.2.5 | Sicherung, Wiederherstellung, Erinnerung | Rundlauf, fehlerhafte Datei, Vorsicherung |
+| 0.2.6 | Abschlussprüfung | Offline, Update, Migration, iPhone, Datenintegrität |
+
+Bis zur erfolgreichen Sicherungsprüfung ausschließlich Testdaten. Phase 5 vertieft Import und Regressionstests; vollständige Sicherung bereits in Phase 2. Phase 1: erneuter iPhone-Test positiv gemeldet; Offline-Kaltstart ausdrücklich bestätigen, ggf. 0.1.1 für Korrekturen. Vor Implementierung tatsächlichen Repository-Stand prüfen.

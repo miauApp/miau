@@ -1,6 +1,6 @@
 # miau. – Karteikarten-App
 
-Dokumentationsversion: 0.1.0 | 09.12.2026
+Dokumentationsversion 0.2.0 | 16.12.2026 (Planung, nicht Softwareversion)
 
 ## Ziel
 Eine eigenständige, unkomplizierte Lern-App für Jugendliche, zunächst für das iPhone. Klassische Karteikarten unterstützen selbstständiges Lernen in kurzen Einheiten.
@@ -14,5 +14,8 @@ Keine Werbung, Abonnements oder Benutzerkonten. Lokale Datenhaltung, Offline-Nut
 - ARCHITECTURE.md: vorgeschlagener technischer Aufbau
 - ROADMAP.md: Entwicklungsplan
 
+- LANGUAGE.md: freigegebene Katzensprüche
+- DATA_MODEL.md: Datenbankschema und Löschregeln
+
 ## Status
-Planungsphase. Noch kein implementierter oder getesteter App-Code. Der Name miau. ist der bisherige Arbeitstitel. Die Dokumentationsversion bezeichnet keinen veröffentlichten Softwarestand.
+App 0.1.0: GitHub Pages, Installation und Darstellung laut Nutzerin erfolgreich; erneuter iPhone-Test ohne Beanstandung. Offline-Kaltstart nicht ausdrücklich separat bestätigt. Phase 2 geplant, noch nicht implementiert. Repository: https://github.com/miauApp/miau.

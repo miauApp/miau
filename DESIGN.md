@@ -1,6 +1,6 @@
 # Design – miau.
 
-Dokumentationsversion 0.1.1 | 10.12.2026
+Dokumentationsversion 0.2.0 | 16.12.2026 (Planung, nicht Softwareversion)
 
 ## Vereinbarte Richtung
 Nordisch, modern, minimalistisch, jugendlich, nicht kindlich. Klassische Karteikarten, große Bedienelemente, wenige Menüebenen. Schwarze Katze als animierter Lernbegleiter.
@@ -40,20 +40,19 @@ miau. spricht Jugendliche direkt, locker, humorvoll und auf Augenhöhe an.
 - Keine Beschämung, kein Leistungsdruck und keine Schuldzuweisungen bei Fehlern oder Lernpausen. Humor richtet sich nicht gegen die lernende Person.
 - Die Katze entwickelt eine eigene, leicht freche Persönlichkeit und darf sich selbst für ausgesprochen cool halten.
 
-Beispiele (Entwürfe, keine abschließend freigegebenen App-Texte):
-
-| Situation | Spruch |
-|---|---|
-| Lernrunde starten | Brudi, wir ziehen das jetzt durch. |
-| Gewusst | Taff. Einfach taff. |
-| Nicht gewusst | Uff. Egal, nochmal. |
-| Lernrunde abgeschlossen | Stabil, Brudi. |
-| Alle Karten gewusst | Gehirn im Endgegner-Modus. |
-| Rückkehr nach einer Pause | Miau. Schön, dass du da bist, Brudi. |
-| Keine Karten mehr fällig | Feierabend, Legende. |
-| Katze antippen | Miau, Diggi. |
-
-Motivierende Texte werden zentral im Quellcode verwaltet und unabhängig von der Lernlogik gepflegt. Die konkrete Auswahl und Häufigkeit werden bei der praktischen Bedienprüfung abgestimmt.
+Verbindliche Spruchsammlung: LANGUAGE.md. Häufigkeit und Animationen noch abzustimmen.
 
 ## Noch offen
 Exakte Katzengrafik als verbindliches Asset, App-Symbol, Schriftfamilie, Maße, Abstände und finale Animationen. Die bisherigen Chat-Vorschauen sind Entwürfe, keine fertigen App-Dateien. Vorschlag: Systemschrift, Unterstützung reduzierter Bewegung, ausreichend große Touch-Ziele und zugängliche Beschriftungen.
+
+## Beschlossene Bedienung Phase 2
+- Luftige Fächerliste (Variante A): weiße abgerundete Zeilen, individuell wählbares pflaumenfarbenes Symbol auf heller Pflaume, Name, Anzahl und Drei-Punkte-Menü.
+- Themen optional; Auswahl „Ohne Thema“, kein künstliches Allgemein-Thema.
+- Kartenübersicht A: Vorderseite, kleines Vorschaubild bei Fotos, keine Antwortvorschau; Antippen öffnet Karte.
+- Drei-Punkte-Menü: Bearbeiten, Kopieren, Verschieben, In den Papierkorb. „Auswählen“ aktiviert Checkboxen, Anzahl, Alle auswählen und Sammelaktionen.
+- Erstellen: Fach und optionales Thema, Vorder-/Rückseite untereinander, einfacher Text, je maximal ein Foto (Kamera/Galerie), Speichern & nächste Karte / Speichern & fertig. Letzte Zuordnung bleibt erhalten.
+- Schwarze Katzenpfote als Mauszeiger; Textcursor in Eingabefeldern und Standardcursor als Rückfall (technischer Vorschlag).
+- Papierkorb zentral in Einstellungen; Wiederherstellen und endgültig löschen klar unterscheiden.
+- Suche global oder innerhalb des Fachs/Themas.
+- Einstellungsentwurf: Sicherung erstellen/wiederherstellen, Papierkorb, Speicherplatz, Über die App, Versionsverlauf, Datenschutz.
+- Vorschlag: beide Kartenseiten benötigen Inhalt; Rückfrage bei ungespeicherten Änderungen.

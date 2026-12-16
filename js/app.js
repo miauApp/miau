@@ -1,9 +1,11 @@
+import { renderSubjects } from './ui/subjects-view.js';
 import { resolveRoute, renderNavigation } from './ui/navigation.js';
 import { views } from './ui/views.js';
 const view = document.querySelector('#view');
 function render() {
   const route = resolveRoute(location.hash);
-  view.innerHTML = views[route]();
+  if (['cards','settings','trash'].includes(route)) renderSubjects(view, route);
+  else view.innerHTML = views[route]();
   document.querySelector('#navigation').innerHTML = renderNavigation(route);
   const card = document.querySelector('#demo-card');
   if (card) {

@@ -1,5 +1,5 @@
-const CACHE_NAME = 'miau-shell-0.1.0';
-const ASSETS = ['./','./index.html','./manifest.webmanifest','./css/theme.css','./css/layout.css','./css/components.css','./css/animations.css','./js/app.js','./js/ui/navigation.js','./js/ui/views.js','./assets/cat/cat.svg','./assets/icons/icon-192.png','./assets/icons/icon-512.png'];
+const CACHE_NAME = 'miau-shell-0.2.0';
+const ASSETS = ['./','./index.html','./manifest.webmanifest','./css/theme.css','./css/layout.css','./css/components.css','./css/animations.css','./js/app.js','./js/database.js','./js/subjects.js','./js/ui/subjects-view.js','./js/ui/navigation.js','./js/ui/views.js','./assets/cat/cat.svg','./assets/icons/icon-192.png','./assets/icons/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)));
 });

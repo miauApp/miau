@@ -1,6 +1,6 @@
 # Technische Architektur – miau.
 
-Dokumentationsversion 0.1.1 | 10.12.2026
+Dokumentationsversion 0.2.0 | 16.12.2026 (Planung, nicht Softwareversion)
 
 Alle folgenden technischen Details sind vorgeschlagene Architekturentscheidungen, keine bereits implementierten Eigenschaften.
 
@@ -32,6 +32,7 @@ miau/
     database.js
     cards.js
     subjects.js
+    topics.js
     learning.js
     exams.js
     statistics.js
@@ -45,7 +46,8 @@ miau/
     DESIGN.md
     ARCHITECTURE.md
     ROADMAP.md
-    data-model.md
+    DATA_MODEL.md
+    LANGUAGE.md
   tests/
     learning.test.js
     backup.test.js
@@ -63,7 +65,7 @@ Automatisierte Tests sollen die Zuordnung zu Situationen, gültige Textauswahl u
 ## Datenmodell (Entwurf)
 - Fach: stabile ID, Name.
 - Thema: stabile ID, Fach-ID, Name.
-- Karte: stabile ID, Thema-ID, Vorder-/Rückseitentext, Bildreferenzen, Erstellungs- und Änderungszeitpunkt.
+- Karte: stabile ID, Fach-ID, optionale Thema-ID, Vorder-/Rückseitentext, Bildreferenzen, Erstellungs- und Änderungszeitpunkt.
 - Bild: stabile ID, Bilddaten und Medientyp.
 - Lernstatus: Karten-ID, Fälligkeit, Intervall und algorithmusspezifische Werte.
 - Lernereignis: Karten-ID, Zeitpunkt, Bewertung; Grundlage der Statistik.
@@ -80,3 +82,6 @@ Browserdaten können durch Löschen, Geräteverlust oder Speicherbereinigung ver
 
 ## Tests und Wartbarkeit
 Reine Lernfunktionen automatisiert testen, Datenbankmigrationen und Import/Export mit Integrationstests prüfen, Oberfläche und PWA auf realem Gerät testen. Englische Bezeichner, deutsche Kommentare zu nicht offensichtlichen Entscheidungen, dokumentierte Schnittstellen. Vollständige zusammengehörige Dateien je Version, Git-Historie und Änderungsprotokoll.
+
+## Konkretisierung Phase 2 (technischer Entwurf)
+DATA_MODEL.md definiert die geplanten Speicher und Integritätsregeln. Schreiboperationen ausschließlich über zentrale Datenfunktionen; Sammelaktionen atomar. Bilder als Blob in IndexedDB, keine Base64-Daten im normalen Kartenobjekt. Sicherung als versionierte JSON-Datei mit Base64-Bildern; Größenlimits und iOS-Speicherverhalten vor Freigabe prüfen. Sicherungsdateien enthalten persönliche Daten im Klartext; nicht ins öffentliche Repository laden. Wiederherstellung erst nach validierter Datei, exportierter Vorsicherung und ausdrücklicher Bestätigung; kein vorheriges Leeren außerhalb einer Transaktion. Tests für CRUD, Kopieren, Verschieben, Papierkorb, Suche, Migration und Sicherungs-Rundlauf ergänzen.

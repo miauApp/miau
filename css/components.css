@@ -15,3 +15,12 @@ nav svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-wi
 label { display: grid; gap: 6px; font-weight: 600; } input, select, textarea { width: 100%; padding: 12px; border: 1px solid #A7AFB9; border-radius: 10px; min-height: 48px; } textarea { min-height: 100px; resize: vertical; }
 .demo-card { width: 100%; min-height: 220px; background: white; color: var(--text); flex-direction: column; gap: 20px; text-align: center; border: 1px solid var(--soft-primary); font-size: 23px; }
 .demo-card small { font-size: 14px; font-weight: 400; }
+.subject-panel { background:var(--surface); border-radius:18px; padding:14px; }
+.subject-row { display:flex; align-items:center; gap:14px; }
+.subject-info { flex:1; min-width:0; overflow-wrap:anywhere; display:grid; }
+.subject-symbol { display:inline-grid; place-items:center; width:48px; height:48px; flex:none; border-radius:12px; background:var(--soft-primary); color:var(--primary); }
+.subject-symbol svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round; }
+.subject-menu { margin-top:12px; }
+.subject-menu[hidden] { display:none; }
+.settings-link { font-size:26px; min-width:48px; min-height:48px; display:grid; place-items:center; text-decoration:none; }
+.danger { background:var(--error); color:white; }

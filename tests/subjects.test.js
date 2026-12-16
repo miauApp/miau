@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {activeSubjects,validateSubject} from '../js/subjects.js';
+const state={subjects:[{id:'a',name:'Bio',icon:'leaf'},{id:'b',name:'Mathe',icon:'math'}],trash:[{rootType:'subject',rootId:'b'}]};
+test('Papierkorb wird aus aktiven Fächern ausgeschlossen',()=>assert.deepEqual(activeSubjects(state).map(s=>s.id),['a']));
+test('Namen werden getrimmt',()=>assert.equal(validateSubject(state,'  Deutsch ','book'),'Deutsch'));
+test('Doppelte aktive Namen werden abgelehnt',()=>assert.throws(()=>validateSubject(state,' bio ','leaf')));
+test('Eigener Name bleibt beim Bearbeiten erlaubt',()=>assert.equal(validateSubject(state,'Bio','leaf','a'),'Bio'));
+test('Gelöschte Namen sind wieder verfügbar',()=>assert.equal(validateSubject(state,'Mathe','math'),'Mathe'));
+test('Leere Namen und unbekannte Symbole werden abgelehnt',()=>{assert.throws(()=>validateSubject(state,' ','book'));assert.throws(()=>validateSubject(state,'Sport','invalid'));});

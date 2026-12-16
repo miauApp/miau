@@ -19,10 +19,27 @@ try:
             url = f'http://127.0.0.1:{server.server_port}/'
             page.goto(url)
             page.get_by_role('heading', name='Bereit zum Lernen?').wait_for()
-            for label, heading in [('Karten','Meine Karten'),('Erstellen','Karte erstellen'),('Statistik','Dein Fortschritt'),('Start','Bereit zum Lernen?')]:
+            for label, heading in [('Karten','Meine Fächer'),('Erstellen','Karte erstellen'),('Statistik','Dein Fortschritt'),('Start','Bereit zum Lernen?')]:
                 page.locator('nav').get_by_role('link', name=label, exact=True).click()
                 page.get_by_role('heading', name=heading, exact=True).wait_for()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.locator('nav').get_by_role('link', name='Karten').click()
+            page.get_by_role('button', name='+ Fach hinzufügen').click()
+            page.get_by_label('Fachname').fill('Biologie')
+            page.get_by_role('button', name='Speichern', exact=True).click()
+            page.get_by_text('Biologie', exact=True).wait_for()
+            page.reload()
+            page.get_by_text('Biologie', exact=True).wait_for()
+            page.get_by_role('button', name='Menü für Biologie').click()
+            page.once('dialog', lambda dialog: dialog.accept())
+            page.get_by_role('button', name='In den Papierkorb').click()
+            page.get_by_text('Noch keine Fächer.', exact=False).wait_for()
+            page.get_by_role('link', name='Einstellungen').click()
+            page.get_by_role('link', name='Papierkorb').click()
+            page.get_by_role('button', name='Wiederherstellen').click()
+            page.get_by_role('button', name='Wiederherstellen', exact=True).first.click()
+            page.get_by_text('Der Papierkorb ist leer.').wait_for()
+            page.locator('nav').get_by_role('link', name='Start').click()
             if width == 390 and os.environ.get('MIAU_SCREENSHOT'):
                 page.screenshot(path=os.environ['MIAU_SCREENSHOT'], full_page=True)
             page.get_by_role('link', name='Lernansicht ausprobieren').click()
