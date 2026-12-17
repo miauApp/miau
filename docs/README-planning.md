@@ -19,3 +19,7 @@ Keine Werbung, Abonnements oder Benutzerkonten. Lokale Datenhaltung, Offline-Nut
 
 ## Status
 App 0.1.0: GitHub Pages, Installation und Darstellung laut Nutzerin erfolgreich; erneuter iPhone-Test ohne Beanstandung. Offline-Kaltstart nicht ausdrücklich separat bestätigt. Phase 2 geplant, noch nicht implementiert. Repository: https://github.com/miauApp/miau.
+
+
+## Fortschreibung 0.2.2 – 17.12.2026
+Softwarestand 0.2.2 als Testversion; 0.2.1 abgenommen am 17.12.2026. Praktische Abnahme 0.2.2 offen.

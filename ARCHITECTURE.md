@@ -85,3 +85,7 @@ Reine Lernfunktionen automatisiert testen, Datenbankmigrationen und Import/Expor
 
 ## Konkretisierung Phase 2 (technischer Entwurf)
 DATA_MODEL.md definiert die geplanten Speicher und Integritätsregeln. Schreiboperationen ausschließlich über zentrale Datenfunktionen; Sammelaktionen atomar. Bilder als Blob in IndexedDB, keine Base64-Daten im normalen Kartenobjekt. Sicherung als versionierte JSON-Datei mit Base64-Bildern; Größenlimits und iOS-Speicherverhalten vor Freigabe prüfen. Sicherungsdateien enthalten persönliche Daten im Klartext; nicht ins öffentliche Repository laden. Wiederherstellung erst nach validierter Datei, exportierter Vorsicherung und ausdrücklicher Bestätigung; kein vorheriges Leeren außerhalb einer Transaktion. Tests für CRUD, Kopieren, Verschieben, Papierkorb, Suche, Migration und Sicherungs-Rundlauf ergänzen.
+
+
+## Fortschreibung 0.2.2 – 17.12.2026
+0.2.2 ergänzt js/cards.js für transaktionale Kartenoperationen, js/ui/cards-view.js für Formulare und Listen, js/ui/elements.js für gemeinsame DOM-Helfer. Alle Module im Offline-Cache. Datenbank miau, Schema 1 unverändert.

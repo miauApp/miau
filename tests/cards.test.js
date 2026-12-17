@@ -1,0 +1,15 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {activeCards,validateCard,validateAssignment} from '../js/cards.js';
+const state={subjects:[{id:'a',name:'Bio'},{id:'b',name:'Mathe'}],topics:[{id:'t',subjectId:'a',name:'Vögel'}],cards:[{id:'1',subjectId:'a',topicId:'t'},{id:'2',subjectId:'a',topicId:null},{id:'3',subjectId:'b',topicId:null}],trash:[]};
+const data={subjectId:'a',topicId:'t',frontText:' Frage ',backText:' Antwort '};
+test('Textseiten werden getrimmt',()=>assert.deepEqual(validateCard(state,data),{...data,frontText:'Frage',backText:'Antwort'}));
+test('Beide Seiten erforderlich',()=>{for(const key of ['frontText','backText'])assert.throws(()=>validateCard(state,{...data,[key]:'  '}));});
+test('Thema optional',()=>assert.equal(validateCard(state,{...data,topicId:null}).topicId,null));
+test('Fremdes Thema abgelehnt',()=>assert.throws(()=>validateAssignment(state,'b','t')));
+test('Fehlendes Fach abgelehnt',()=>assert.throws(()=>validateAssignment(state,'z',null)));
+test('Fachfilter',()=>assert.deepEqual(activeCards(state,'a').map(c=>c.id),['1','2']));
+test('Themenfilter',()=>assert.deepEqual(activeCards(state,'a','t').map(c=>c.id),['1']));
+test('Ohne Thema',()=>assert.deepEqual(activeCards(state,'a',null).map(c=>c.id),['2']));
+for(const [rootType,rootId,expected] of [['subject','a',['3']],['topic','t',['2','3']],['card','1',['2','3']]])test('Papierkorb: '+rootType,()=>assert.deepEqual(activeCards({...state,trash:[{rootType,rootId}]}).map(c=>c.id),expected));
+test('Gelöschtes Thema nicht als Ziel',()=>assert.throws(()=>validateAssignment({...state,trash:[{rootType:'topic',rootId:'t'}]},'a','t')));

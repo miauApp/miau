@@ -42,7 +42,9 @@ export function purgeSubject(id) {
     const entry = state.trash.find(item => item.id === id && item.rootType === 'subject');
     if (!entry) throw new Error('Das Fach ist nicht mehr im Papierkorb.');
     // Endgültiges Löschen umfasst auch separat gelöschte Themen des Fachs.
-    if (state.cards.some(card => card.subjectId === entry.rootId)) throw new Error('Kartenlöschung ist erst in einer späteren Version verfügbar.');
+    const cardIds=new Set(state.cards.filter(c=>c.subjectId===entry.rootId).map(c=>c.id));
+    for(const id of cardIds) cards.delete(id);
+    for(const item of state.trash) if(item.rootType==='card'&&cardIds.has(item.rootId)) trash.delete(item.id);
     const ids = new Set(state.topics.filter(t => t.subjectId === entry.rootId).map(t => t.id));
     for (const topicId of ids) topics.delete(topicId);
     for (const item of state.trash) if (item.rootType === 'topic' && ids.has(item.rootId)) trash.delete(item.id);

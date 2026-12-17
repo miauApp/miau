@@ -59,3 +59,7 @@ Exakte Katzengrafik als verbindliches Asset, App-Symbol, Schriftfamilie, Maße, 
 
 ## Freigabe Themenansicht (16.12.2026)
 Navigation „Fächer“ statt „Karten“, Klassenarbeiten am Ende der Startseite. Fachansicht mit Symbol, Themenanzahl, Schnellzugriffen Neues Thema und Neue Karte, Alle Karten, Themenliste und Ohne Thema. Kartenfunktionen erst ab 0.2.2.
+
+
+## Fortschreibung 0.2.2 – 17.12.2026
+Variante C verbindlich: Fach Koralle, Thema helle Koralle, getrennte Bereiche mit 10 px Abstand, weiße Kartenseiten, pflaumenfarbene Speicherbuttons. Textkartenliste zeigt Vorderseite; Antippen wechselt die sichtbare Seite. Fotos folgen 0.2.3.

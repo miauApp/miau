@@ -28,3 +28,7 @@ JSON-Hülle: format (miau-backup), formatVersion, schemaVersion, exportedAt, dat
 
 ## Prüfungen und offene technische Details
 CRUD, optionale Themen, Kopieren ohne Historie, Verschieben mit Historie, Sammelaktionen, Papierkorb-Kaskaden und Konflikte, Bildreferenzen, Backup-Rundlauf, beschädigte Dateien, Transaktionsabbruch, Migration und Offline-Neustart. Bildgrößen, Kompression, Speichergrenzen, konkrete Konfliktdialoge und spätere Lernalgorithmusfelder noch festlegen. Kein echter Gerätetest oder Code in diesem Dokument.
+
+
+## Fortschreibung 0.2.2 – 17.12.2026
+Textkarten nutzen vorhandenen cards-Store; beide Texte nach Trimmen nicht leer, Bildreferenzen null. Logische Löschung über Papierkorbeintrag oder gelöschte Eltern. Themenverschiebung und Wiederherstellung aktualisieren zugehörige Karten atomar. Bei Themenlöschung mit Behalten wird topicId null, auch für separat gelöschte Karten. Endgültige Elternlöschung entfernt zugehörige Karten und Papierkorbeinträge.

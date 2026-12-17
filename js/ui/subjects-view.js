@@ -1,15 +1,9 @@
+import {element,button} from './elements.js';
+import {activeCards} from '../cards.js';
+import {renderCardList,renderTrashedCard} from './cards-view.js';
 import {activeTopics,saveTopic,deleteTopic,restoreTopic,purgeTopic} from '../topics.js';
 import {icons, activeSubjects, listSubjects, saveSubject, deleteSubject, restoreSubject, purgeSubject} from '../subjects.js';
 const paths = {folder:'M3 5h7l2 3h9v12H3z',layers:'M3 8l9-5 9 5-9 5z M3 12l9 5 9-5 M3 16l9 5 9-5',inbox:'M3 5h18v15H3z M3 13h5l2 3h4l2-3h5',book:'M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3z M12 6v15',math:'M4 7h8 M8 3v8 M15 15h6 M15 19h6',globe:'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20 M2 12h20 M12 2c-7 6-7 14 0 20 M12 2c7 6 7 14 0 20',leaf:'M4 20C2 5 13 3 21 3c0 12-5 18-17 17 M4 20l12-12',language:'M3 4h18v13H9l-6 4z M7 9h10 M7 13h7',music:'M9 18V5l12-2v13 M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0 M21 16a3 3 0 1 1-6 0a3 3 0 1 1 6 0',science:'M9 3h6 M10 3v7L4 20h16l-6-10V3 M7 15h10',sport:'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20 M8 9l4-3 4 3-2 5h-4z M12 6V2 M8 9L3 7 M16 9l5-2 M10 14l-4 6 M14 14l4 6',history:'M3 9h18L12 3z M5 10v9 M10 10v9 M14 10v9 M19 10v9 M3 21h18',art:'M4 17L17 4l3 3L7 20H4z',computer:'M3 4h18v13H3z M12 17v4 M7 21h10'};
-export function element(tag, text, className) {
-  const node = document.createElement(tag);
-  if (text) node.textContent = text;
-  if (className) node.className = className;
-  return node;
-}
-export function button(text, action, className='secondary') {
-  const node = element('button',text,className); node.type='button'; node.addEventListener('click',action); return node;
-}
 export function symbol(icon) {
   const node = element('span',null,'subject-symbol');
   // Nur fest definierte SVG-Pfade, niemals Nutzereingaben als HTML.
@@ -61,22 +55,23 @@ export async function renderSubjects(host, mode='cards') {
       root.insertBefore(form,status.nextSibling); input.focus();
     }
     if(mode.startsWith('subject/')) {
-      const id=mode.slice(8); const subject=activeSubjects(state).find(s=>s.id===id);
+      const [,id,filter]=mode.split('/'); const subject=activeSubjects(state).find(s=>s.id===id);
       const back=element('a','← Meine Fächer'); back.href='#cards'; root.prepend(back);
       if(!subject) { heading.textContent='Fach nicht verfügbar'; return; }
       heading.textContent=subject.name;
       const topics=activeTopics(state,id);
-      const summary=element('div',null,'subject-row'); summary.append(symbol(subject.icon),element('p',`${topics.length} Themen · 0 Karten`,'muted')); root.append(summary);
-      const actions=element('div',null,'actions'); const create=element('a','+ Neue Karte','button secondary'); create.href='#create'; actions.append(button('+ Neues Thema',()=>topicEditor(null,null,id),'primary'),create); root.append(actions);
+      if(filter){const topicId=filter==='all'?undefined:filter==='none'?null:filter; if(topicId && !topics.some(t=>t.id===topicId)){heading.textContent='Thema nicht verfügbar';return;} back.href='#subject/'+id;back.textContent='← '+subject.name;heading.textContent=filter==='all'?'Alle Karten':filter==='none'?'Ohne Thema':topics.find(t=>t.id===filter).name;renderCardList(root,state,id,topicId,refresh);return;}
+      const summary=element('div',null,'subject-row'); summary.append(symbol(subject.icon),element('p',`${topics.length} Themen · ${activeCards(state,id).length} Karten`,'muted')); root.append(summary);
+      const actions=element('div',null,'actions'); const create=element('a','+ Neue Karte','button secondary'); create.href='#create/'+id; actions.append(button('+ Neues Thema',()=>topicEditor(null,null,id),'primary'),create); root.append(actions);
       function cardRow(name,topic) {
         const panel=element('section',null,'subject-panel'); const row=element('div',null,'subject-row');
-        const info=button(name,()=>{status.textContent='Noch keine Karten. Die Kartenerstellung folgt in Version 0.2.2.';},'subject-open');
-        info.append(element('small','0 Karten')); row.append(symbol(topic?'folder':name==='Alle Karten'?'layers':'inbox'),info);
+        const info=button(name,()=>{location.hash='#subject/'+id+'/'+(topic?topic.id:name==='Alle Karten'?'all':'none');},'subject-open');
+        info.append(element('small',`${activeCards(state,id,topic?topic.id:name==='Alle Karten'?undefined:null).length} Karten`)); row.append(symbol(topic?'folder':name==='Alle Karten'?'layers':'inbox'),info);
         if(topic) {
           const menu=element('div',null,'subject-menu stack'); menu.hidden=true;
           const toggle=button('⋯',()=>{menu.hidden=!menu.hidden; toggle.setAttribute('aria-expanded',String(!menu.hidden));}); toggle.setAttribute('aria-label',`Menü für ${name}`); toggle.setAttribute('aria-expanded','false'); row.append(toggle);
           menu.append(button('Bearbeiten',()=>topicEditor(topic,null,id)),button('Verschieben',()=>topicEditor(topic,null,id,true)));
-          const remove=button('In den Papierkorb',()=>{if(confirm(`Thema „${name}“ in den Papierkorb verschieben?`)) perform(()=>deleteTopic(topic.id),remove);}); menu.append(remove); panel.append(row,menu);
+          const remove=button('In den Papierkorb',()=>{if(confirm(`Thema „${name}“ mit seinen Karten in den Papierkorb verschieben?`)) perform(()=>deleteTopic(topic.id),remove);}); if(activeCards(state,id,topic.id).length) menu.append(button('Thema löschen, Karten behalten',()=>{if(confirm('Thema löschen und Karten ohne Thema behalten?'))perform(()=>deleteTopic(topic.id,true),remove);})); menu.append(remove); panel.append(row,menu);
         } else panel.append(row);
         root.append(panel);
       }
@@ -84,20 +79,21 @@ export async function renderSubjects(host, mode='cards') {
     }
     if(mode==='trash') {
       const back=element('a','← Einstellungen'); back.href='#settings'; root.append(back);
-      const entries=state.trash.filter(item=>['subject','topic'].includes(item.rootType));
+      const entries=state.trash.filter(item=>['subject','topic','card'].includes(item.rootType));
       if(!entries.length) root.append(element('p','Der Papierkorb ist leer.','muted'));
       for(const entry of entries) {
+        if(entry.rootType==='card'){renderTrashedCard(root,state,entry,refresh);continue;}
         if(entry.rootType==='topic') {
           const topic=state.topics.find(t=>t.id===entry.rootId); if(!topic) continue;
           const panel=element('section',null,'panel stack');
           panel.append(element('h2',topic.name),element('p','Thema · '+(state.subjects.find(s=>s.id===topic.subjectId)?.name||'Unbekanntes Fach'),'muted'));
           panel.append(button('Wiederherstellen',()=>topicEditor(topic,entry,topic.subjectId)));
-          const remove=button('Endgültig löschen',()=>{if(confirm(`Thema „${topic.name}“ endgültig löschen?`)) perform(()=>purgeTopic(entry.id),remove);},'danger');
+          const remove=button('Endgültig löschen',()=>{if(confirm(`Thema „${topic.name}“ mit zugehörigen Karten endgültig löschen?`)) perform(()=>purgeTopic(entry.id),remove);},'danger');
           panel.append(remove); root.append(panel); continue;
         }
         const subject=state.subjects.find(item=>item.id===entry.rootId); if(!subject) continue;
         const panel=element('section',null,'panel stack'); panel.append(element('h2',subject.name),element('p','Fach','muted'),button('Wiederherstellen',()=>editor(subject,entry)));
-        const remove=button('Endgültig löschen',()=>{if(confirm(`„${subject.name}“ mit allen zugehörigen Themen endgültig löschen? Dies kann nicht rückgängig gemacht werden.`)) perform(()=>purgeSubject(entry.id),remove);},'danger'); panel.append(remove); root.append(panel);
+        const remove=button('Endgültig löschen',()=>{if(confirm(`„${subject.name}“ mit allen zugehörigen Themen und Karten endgültig löschen? Dies kann nicht rückgängig gemacht werden.`)) perform(()=>purgeSubject(entry.id),remove);},'danger'); panel.append(remove); root.append(panel);
       }
       return;
     }
@@ -105,12 +101,12 @@ export async function renderSubjects(host, mode='cards') {
     const subjects=activeSubjects(state);
     if(!subjects.length) root.append(element('p','Noch keine Fächer. Lege dein erstes Fach an.','muted'));
     for(const subject of subjects) {
-      const panel=element('section',null,'subject-panel'); const row=element('div',null,'subject-row'); const info=element('a',null,'subject-info subject-open'); info.href='#subject/'+subject.id; info.append(element('strong',subject.name),element('small',`${activeTopics(state,subject.id).length} Themen · 0 Karten`)); row.append(symbol(subject.icon),info);
+      const panel=element('section',null,'subject-panel'); const row=element('div',null,'subject-row'); const info=element('a',null,'subject-info subject-open'); info.href='#subject/'+subject.id; info.append(element('strong',subject.name),element('small',`${activeTopics(state,subject.id).length} Themen · ${activeCards(state,subject.id).length} Karten`)); row.append(symbol(subject.icon),info);
       const menu=element('div',null,'subject-menu stack'); menu.hidden=true;
       const toggle=button('⋯',()=>{menu.hidden=!menu.hidden; toggle.setAttribute('aria-expanded',String(!menu.hidden));}); toggle.setAttribute('aria-label',`Menü für ${subject.name}`); toggle.setAttribute('aria-expanded','false'); row.append(toggle);
       menu.append(button('Bearbeiten',()=>editor(subject)));
-      const remove=button('In den Papierkorb',()=>{if(confirm(`„${subject.name}“ mit seinen Themen in den Papierkorb verschieben?`)) perform(()=>deleteSubject(subject.id),remove);}); menu.append(remove); panel.append(row,menu); root.append(panel);
+      const remove=button('In den Papierkorb',()=>{if(confirm(`„${subject.name}“ mit seinen Themen und Karten in den Papierkorb verschieben?`)) perform(()=>deleteSubject(subject.id),remove);}); menu.append(remove); panel.append(row,menu); root.append(panel);
     }
-    root.append(element('p','Karteikarten folgen in Version 0.2.2.','muted'));
+
   } catch(error) { status.textContent='Daten konnten nicht geladen werden: '+error.message; root.append(button('Erneut versuchen',refresh)); }
 }

@@ -1,3 +1,9 @@
+## 0.2.2 – 17.12.2026
+- Textkarten erstellen, bearbeiten, kopieren, verschieben, löschen und wiederherstellen.
+- Variante C, echte Kartenzähler, Kartenlisten und Elternkaskaden.
+- Cache aktualisiert, Datenbankschema unverändert.
+- 28 Node-Tests bestanden; Browserprüfung blockiert, praktische Abnahme offen.
+
 # Änderungen
 ## 0.1.0 – 09.12.2026
 - Phase 1: Grundgerüst, fünf Ansichten, Hash-Navigation, Farbpalette, vorläufige Katze und App-Icons.

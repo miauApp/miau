@@ -22,28 +22,32 @@ export function saveTopic(subjectId,name,id=null) {
     for(const card of state.cards.filter(c=>c.topicId===id && id!==null)) cards.put({...card,subjectId,updatedAt:now});
   });
 }
-export function deleteTopic(id) {
-  return subjectTransaction((state,subjects,trash)=>{
+export function deleteTopic(id, keepCards=false) {
+  return subjectTransaction((state,subjects,trash,topics,cards)=>{
     const topic=state.topics.find(t=>t.id===id);
     if(!topic || !activeTopics(state,topic.subjectId).some(t=>t.id===id)) throw new Error('Thema nicht verfügbar.');
-    if(state.cards.some(c=>c.topicId===id)) throw new Error('Kartenlöschung folgt in Version 0.2.2.');
+    if(keepCards) for(const card of state.cards.filter(c=>c.topicId===id)) cards.put({...card,topicId:null,updatedAt:new Date().toISOString()});
     trash.add({id:crypto.randomUUID(),rootType:'topic',rootId:id,deletedAt:new Date().toISOString(),affectedIds:[id],previousAssignments:{}});
   });
 }
 export function restoreTopic(entryId,subjectId,name) {
-  return subjectTransaction((state,subjects,trash,topics)=>{
+  return subjectTransaction((state,subjects,trash,topics,cards)=>{
     const entry=state.trash.find(t=>t.id===entryId && t.rootType==='topic');
     const topic=state.topics.find(t=>t.id===entry?.rootId);
     if(!topic) throw new Error('Thema nicht verfügbar.');
     name=validateTopic(state,subjectId,name,topic.id);
-    topics.put({...topic,subjectId,name,updatedAt:new Date().toISOString()}); trash.delete(entryId);
+    topics.put({...topic,subjectId,name,updatedAt:new Date().toISOString()});
+    for(const card of state.cards.filter(c=>c.topicId===topic.id)) cards.put({...card,subjectId,updatedAt:new Date().toISOString()});
+    trash.delete(entryId);
   });
 }
 export function purgeTopic(entryId) {
-  return subjectTransaction((state,subjects,trash,topics)=>{
+  return subjectTransaction((state,subjects,trash,topics,cards)=>{
     const entry=state.trash.find(t=>t.id===entryId && t.rootType==='topic');
     if(!entry) throw new Error('Thema nicht im Papierkorb.');
-    if(state.cards.some(c=>c.topicId===entry.rootId)) throw new Error('Kartenlöschung folgt später.');
+    const ids=new Set(state.cards.filter(c=>c.topicId===entry.rootId).map(c=>c.id));
+    for(const id of ids) cards.delete(id);
+    for(const item of state.trash) if(item.rootType==='card'&&ids.has(item.rootId)) trash.delete(item.id);
     topics.delete(entry.rootId); trash.delete(entryId);
   });
 }

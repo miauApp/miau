@@ -6,9 +6,9 @@ export const navigationItems = [
 ];
 export function resolveRoute(hash) {
   const route = hash.replace(/^#/, '');
-  if (/^subject\/[a-zA-Z0-9-]+$/.test(route)) return route;
+  if (/^(subject|create)\/[a-zA-Z0-9-]+(\/[a-zA-Z0-9-]+)?$/.test(route)) return route;
   return [...navigationItems.map(item => item.id), 'learn', 'settings', 'trash'].includes(route) ? route : 'start';
 }
 export function renderNavigation(route) {
-  return navigationItems.map(({id, label, icon}) => `<a href="#${id}" ${(id === route || (id === 'cards' && route.startsWith('subject/'))) ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${label}</a>`).join('');
+  return navigationItems.map(({id, label, icon}) => `<a href="#${id}" ${(id === route || (id === 'create' && route.startsWith('create/')) || (id === 'cards' && route.startsWith('subject/'))) ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${label}</a>`).join('');
 }

@@ -48,3 +48,7 @@ Karten einschließlich Fotos bleiben nach Neustart und regulärem Update erhalte
 - F24: Globale und kontextbezogene Suche nach Fach-/Themennamen sowie Vorder- und Rückseitentext; keine OCR.
 - F25: Sicherungserinnerung standardmäßig nach 14 Tagen, nur bei Änderungen, beim Öffnen; 7/30 Tage oder deaktiviert als vorgeschlagene Alternativen.
 - F26: Vollständige Sicherung inklusive Papierkorb, Fotos, Einstellungen und Lernhistorie; Wiederherstellung ersetzt Bestand erst nach Validierung, vorheriger Sicherung und Bestätigung. Zusammenführen später als separater Import.
+
+
+## Fortschreibung 0.2.2 – 17.12.2026
+0.2.2 implementiert Textanteil F02, Kartenoperationen F04 ohne Suche/Mehrfachauswahl, F06 für Kartenansicht, Zuordnung und nächste Karte innerhalb des Formulars. Letzte Zuordnung im laufenden App-Prozess; dauerhafte Schnellerfassung folgt 0.2.4. Diktat über Systemtastatur nicht separat geprüft.

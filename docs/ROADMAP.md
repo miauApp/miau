@@ -35,3 +35,7 @@ App 0.1.0 veröffentlicht; Dokumentationsstand 0.2.0 separat. Änderungen und be
 | 0.2.6 | Abschlussprüfung | Offline, Update, Migration, iPhone, Datenintegrität |
 
 Bis zur erfolgreichen Sicherungsprüfung ausschließlich Testdaten. Phase 5 vertieft Import und Regressionstests; vollständige Sicherung bereits in Phase 2. Phase 1: erneuter iPhone-Test positiv gemeldet; Offline-Kaltstart ausdrücklich bestätigen, ggf. 0.1.1 für Korrekturen. Vor Implementierung tatsächlichen Repository-Stand prüfen.
+
+
+## Fortschreibung 0.2.2 – 17.12.2026
+0.2.1 am 17.12.2026 laut Nutzerin vollständig abgenommen (16/16 praktische Tests, iPhone, offline). 0.2.2 implementiert, automatisierte Logiktests bestanden, praktische Abnahme offen. Nächster Meilenstein nach Abnahme: 0.2.3 Fotos.

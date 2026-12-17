@@ -25,3 +25,11 @@ label { display: grid; gap: 6px; font-weight: 600; } input, select, textarea { w
 .settings-link { font-size:26px; min-width:48px; min-height:48px; display:grid; place-items:center; text-decoration:none; }
 .danger { background:var(--error); color:white; }
 .subject-open { flex:1; min-width:0; display:grid; text-align:left; justify-content:stretch; align-content:center; min-height:48px; color:var(--text); background:transparent; padding:0; text-decoration:none; overflow-wrap:anywhere; }
+.card-editor { gap: 10px; }
+.assignment { padding: 12px 16px; border-radius: 14px; color: var(--text); }
+.subject-choice { background: var(--accent); }
+.topic-choice { background: var(--soft-accent); }
+.assignment select { background: white; color: var(--text); }
+.card-side { padding: 14px; }
+.card-side textarea { background: white; color: var(--text); }
+.card-text { white-space: pre-wrap; overflow-wrap: anywhere; }

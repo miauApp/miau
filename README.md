@@ -1,5 +1,5 @@
-# miau. – Version 0.2.0
-Testversion mit Fächerverwaltung, Phase 2. Keine produktive Lern-App.
+# miau. – Version 0.2.2
+Testversion mit Fächer-, Themen- und Textkartenverwaltung, Phase 2. Keine produktive Lern-App.
 
 ## Am PC starten
 1. ZIP vollständig entpacken.
@@ -8,7 +8,7 @@ Testversion mit Fächerverwaltung, Phase 2. Keine produktive Lern-App.
 Unter Windows kann alternativ `py -m http.server 8000` funktionieren. Ein Doppelklick auf index.html genügt wegen ES-Modulen und Service Worker nicht.
 
 ## iPhone
-Den Inhalt des Ordners über einen statischen HTTPS-Host bereitstellen, etwa GitHub Pages. In Safari öffnen, Teilen → Zum Home-Bildschirm. Nach erfolgreicher Cache-Installation Flugmodus testen. Kein echtes Lernmaterial eingeben. Diese Version wurde noch nicht auf iOS geprüft.
+Den Inhalt des Ordners über einen statischen HTTPS-Host bereitstellen, etwa GitHub Pages. In Safari öffnen, Teilen → Zum Home-Bildschirm. Nach erfolgreicher Cache-Installation Flugmodus testen. Kein echtes Lernmaterial eingeben. 0.2.1 wurde am 17.12.2026 auf iPhone und offline abgenommen; 0.2.2 noch nicht.
 
 ## Tests
 Node.js (ab 20): `npm test` ohne npm install. Optionaler Browser-Test: Python mit Playwright und installiertem Chromium, `python tests/browser_test.py`; alternativ Umgebungsvariable CHROMIUM_PATH setzen. Der Browser-Test ist keine Laufzeitabhängigkeit.
@@ -18,3 +18,6 @@ Aktualisierte Planungsdateien in docs/. Technische Entscheidungen und Status in 
 
 ## Testversion 0.2.1
 Themenverwaltung und vereinbarte Navigationsänderungen. Vollständiges Paket über vorhandene Dateien hochladen, keine App-Deinstallation. Datenbankname und Schema unverändert. Praktische Update-, Offline- und iPhone-Prüfung erforderlich. Nur Testdaten.
+
+## Testversion 0.2.2
+Textkarten, Variante C, Kartenzähler und Papierkorb. Schema 1 bleibt unverändert. 28 Node-Tests bestanden; Browserprüfung blockiert. Nur Testdaten.

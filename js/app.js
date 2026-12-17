@@ -1,10 +1,12 @@
+import {renderCreate} from './ui/cards-view.js';
 import { renderSubjects } from './ui/subjects-view.js';
 import { resolveRoute, renderNavigation } from './ui/navigation.js';
 import { views } from './ui/views.js';
 const view = document.querySelector('#view');
 function render() {
   const route = resolveRoute(location.hash);
-  if (route.startsWith('subject/')) renderSubjects(view, route);
+  if (route==='create'||route.startsWith('create/')) renderCreate(view,route);
+  else if (route.startsWith('subject/')) renderSubjects(view, route);
   else if (['cards','settings','trash'].includes(route)) renderSubjects(view, route);
   else view.innerHTML = views[route]();
   document.querySelector('#navigation').innerHTML = renderNavigation(route);
@@ -21,7 +23,12 @@ function render() {
   view.focus({preventScroll: true});
   window.scrollTo(0, 0);
 }
-window.addEventListener('hashchange', render);
+let renderedHash=location.hash;
+window.addEventListener('hashchange',()=>{
+  if(view.querySelector('form[data-dirty="true"]') && !confirm('Ungespeicherte Änderungen verwerfen?')){history.replaceState(null,'',renderedHash||'#start');return;}
+  renderedHash=location.hash;render();
+});
+window.addEventListener('beforeunload',event=>{if(view.querySelector('form[data-dirty="true"]')){event.preventDefault();event.returnValue='';}});
 render();
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./service-worker.js').catch(error => console.warn('Offline-Basis nicht verfügbar:', error));
