@@ -1,4 +1,4 @@
-# miau. – Version 0.2.2
+# miau. – Version 0.2.2.1
 Testversion mit Fächer-, Themen- und Textkartenverwaltung, Phase 2. Keine produktive Lern-App.
 
 ## Am PC starten
@@ -8,7 +8,7 @@ Testversion mit Fächer-, Themen- und Textkartenverwaltung, Phase 2. Keine produ
 Unter Windows kann alternativ `py -m http.server 8000` funktionieren. Ein Doppelklick auf index.html genügt wegen ES-Modulen und Service Worker nicht.
 
 ## iPhone
-Den Inhalt des Ordners über einen statischen HTTPS-Host bereitstellen, etwa GitHub Pages. In Safari öffnen, Teilen → Zum Home-Bildschirm. Nach erfolgreicher Cache-Installation Flugmodus testen. Kein echtes Lernmaterial eingeben. 0.2.1 wurde am 17.12.2026 auf iPhone und offline abgenommen; 0.2.2 noch nicht.
+Den Inhalt des Ordners über einen statischen HTTPS-Host bereitstellen, etwa GitHub Pages. In Safari öffnen, Teilen → Zum Home-Bildschirm. Nach erfolgreicher Cache-Installation Flugmodus testen. Kein echtes Lernmaterial eingeben. 0.2.1 wurde am 17.12.2026 auf iPhone und offline abgenommen; 0.2.2 praktisch getestet: 12 bestanden, 4 Nachprüfungen. Korrekturstand 0.2.2.1 noch nicht abgenommen.
 
 ## Tests
 Node.js (ab 20): `npm test` ohne npm install. Optionaler Browser-Test: Python mit Playwright und installiertem Chromium, `python tests/browser_test.py`; alternativ Umgebungsvariable CHROMIUM_PATH setzen. Der Browser-Test ist keine Laufzeitabhängigkeit.

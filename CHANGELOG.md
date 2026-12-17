@@ -1,3 +1,9 @@
+## 0.2.2.1 – 17.12.2026
+- Kompakte Zuordnung, große Einzelkartenansicht, Pfote in aktiver Navigation.
+- Leerzeichenmeldung, Verschiebe-Regressionstest und abgewartete Ansichtsaktualisierung.
+- Tastaturabhängige Navigation und Scrollen; iPhone-Nachprüfung erforderlich.
+- 30 Node-Tests bestanden; Browserprüfung blockiert. Schema unverändert.
+
 ## 0.2.2 – 17.12.2026
 - Textkarten erstellen, bearbeiten, kopieren, verschieben, löschen und wiederherstellen.
 - Variante C, echte Kartenzähler, Kartenlisten und Elternkaskaden.
