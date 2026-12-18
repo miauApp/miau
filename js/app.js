@@ -1,7 +1,8 @@
-import {renderCreate} from './ui/cards-view.js';
-import { renderSubjects } from './ui/subjects-view.js';
-import { resolveRoute, renderNavigation } from './ui/navigation.js';
-import { views } from './ui/views.js';
+import {setupUpdates} from './updates.js?v=0.2.2.2';
+import {renderCreate} from './ui/cards-view.js?v=0.2.2.2';
+import { renderSubjects } from './ui/subjects-view.js?v=0.2.2.2';
+import { resolveRoute, renderNavigation } from './ui/navigation.js?v=0.2.2.2';
+import { views } from './ui/views.js?v=0.2.2.2';
 const view = document.querySelector('#view');
 function render() {
   const route = resolveRoute(location.hash);
@@ -30,9 +31,7 @@ window.addEventListener('hashchange',()=>{
 });
 window.addEventListener('beforeunload',event=>{if(view.querySelector('form[data-dirty="true"]')){event.preventDefault();event.returnValue='';}});
 render();
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./service-worker.js').catch(error => console.warn('Offline-Basis nicht verfügbar:', error));
-}
+setupUpdates();
 // Nur bei tatsächlich verkleinertem sichtbaren Bereich die Navigation ausblenden.
 const viewport = window.visualViewport;
 function updateKeyboardLayout() {

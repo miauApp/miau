@@ -89,3 +89,6 @@ DATA_MODEL.md definiert die geplanten Speicher und Integritätsregeln. Schreibop
 
 ## Fortschreibung 0.2.2 – 17.12.2026
 0.2.2 ergänzt js/cards.js für transaktionale Kartenoperationen, js/ui/cards-view.js für Formulare und Listen, js/ui/elements.js für gemeinsame DOM-Helfer. Alle Module im Offline-Cache. Datenbank miau, Schema 1 unverändert.
+
+## Ergänzung 0.2.2.2
+`js/card-numbers.js` enthält die Nummerierungslogik, `js/updates.js` die Update-Oberfläche. `database.js` zentralisiert Nummernvergabe und Migration innerhalb einer Transaktion. Service Worker lädt alle Shell-Dateien mit cache: reload; versionsgebundene Modul- und CSS-URLs vermeiden Mischstände. Bei jedem Release müssen Versionsparameter, Cache-Name und Assetliste gemeinsam aktualisiert werden. Der vorherige Shell-Cache bleibt als Rückfall erhalten.

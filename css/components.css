@@ -55,3 +55,24 @@ body.keyboard-open .card-editor .assignment { padding-block:0; }
 body.keyboard-open .card-editor .assignment select { min-height:44px; }
 .keyboard-dismiss { display:none; }
 body.keyboard-open .keyboard-dismiss { display:inline-flex; background:var(--soft-primary); color:var(--primary); }
+/* Farbige Auswahl bleibt auch bei geöffneter Tastatur unverändert. */
+.assignment-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.card-editor .assignment { display:block; padding:0; max-width:100%; min-width:0; }
+.card-editor .assignment select { background:transparent; border:0; width:auto; max-width:100%; padding:8px 12px; font-weight:600; min-height:44px; }
+.subject-heading { display:flex; align-items:center; gap:10px; }
+.subject-heading .subject-symbol { background:transparent; }
+.topic-panel { background:var(--soft-accent); }
+.subject-color-panel { background:var(--accent); }
+/* Eigene Zeile verhindert Überlagerungen bei langen Themen und Antworten. */
+.single-face { padding-bottom:12px; }
+.single-face .card-signature { align-self:stretch; margin-top:auto; text-align:right; color:#6E7884; font-size:12px; line-height:1.3; }
+.single-face > small:first-child { margin-top:auto; }
+body.keyboard-open header { padding-block:4px; }
+body.keyboard-open .brand { font-size:26px; }
+.card-editor .assignment { position:relative; }
+.assignment-text { display:block; padding:10px 28px 10px 12px; overflow-wrap:anywhere; min-height:44px; }
+.assignment-text::after { content:'⌄'; position:absolute; right:10px; top:10px; }
+.card-editor .assignment select { position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer; }
+.card-editor .assignment:focus-within { outline:3px solid var(--primary); outline-offset:3px; }
+.update-banner { max-width:672px; margin:8px auto; padding:16px; background:var(--surface); border:1px solid var(--soft-primary); border-radius:16px; }
+.update-banner button { margin:4px; }

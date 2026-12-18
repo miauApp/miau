@@ -1,3 +1,4 @@
+import {createNumberAllocator,migrateNumbers} from './card-numbers.js?v=0.2.2.2';
 // Die Datenbank ist unabhängig vom Offline-Cache. Migrationen nur ergänzend durchführen.
 const stores = {subjects:'id', topics:'id', cards:'id', images:'id', trash:'id', settings:'key'};
 let connection;
@@ -23,15 +24,20 @@ export function openDatabase() {
 export async function subjectTransaction(change) {
   const db = await openDatabase();
   return new Promise((resolve, reject) => {
-    const names = ['subjects','trash','topics','cards'];
-    const tx = db.transaction(names, change ? 'readwrite' : 'readonly');
+    const names = ['subjects','trash','topics','cards','settings'];
+    const tx = db.transaction(names, 'readwrite');
     const stores = Object.fromEntries(names.map(name => [name,tx.objectStore(name)]));
     const requests = names.map(name => stores[name].getAll());
     let result, failure;
     requests.at(-1).onsuccess = () => {
       try {
         result = Object.fromEntries(names.map((name,i) => [name,requests[i].result]));
-        if (change) change(result, stores.subjects, stores.trash, stores.topics, stores.cards);
+        // Migration und Nummernvergabe erfolgen atomar mit den Kartendaten.
+        const assign=createNumberAllocator(result.cards,result.settings,entry=>stores.settings.put(entry));
+        migrateNumbers(result.cards,assign,card=>stores.cards.put(card));
+        const oldCards=new Map(result.cards.map(card=>[card.id,card]));
+        const numberedCards={put(card){const updated=assign(card,oldCards.get(card.id));oldCards.set(card.id,updated);return stores.cards.put(updated);},delete(id){oldCards.delete(id);return stores.cards.delete(id);}};
+        if (change) change(result, stores.subjects, stores.trash, stores.topics, numberedCards);
       } catch (error) { failure = error; tx.abort(); }
     };
     tx.oncomplete = () => resolve(result);

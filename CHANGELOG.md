@@ -1,3 +1,9 @@
+## 0.2.2.2 – 18.12.2026
+- Updateprüfung bei Start, Rückkehr und Online-Verbindung; Hinweis mit Zustimmung, Schutz offener Formulare und vollständiger Cache-Installation.
+- Farbige kompakte Fach-/Themenauswahl, Fachansicht und korrekte Mengenangaben.
+- Beständige Kartennummern, atomare Migration und dezente Signatur auf beiden Seiten.
+- 40 Node-Tests erfolgreich; Browserprüfung durch Umgebung blockiert, iPhone-Abnahme offen.
+
 ## 0.2.2.1 – 17.12.2026
 - Kompakte Zuordnung, große Einzelkartenansicht, Pfote in aktiver Navigation.
 - Leerzeichenmeldung, Verschiebe-Regressionstest und abgewartete Ansichtsaktualisierung.

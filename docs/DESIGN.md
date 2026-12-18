@@ -66,3 +66,6 @@ Variante C verbindlich: Fach Koralle, Thema helle Koralle, getrennte Bereiche mi
 
 ## Korrekturstand 0.2.2.1
 Kompakte Fach-/Themenauswahl mit weißen Listen; Fach koralle, fett und größer, Thema hellkoralle, kein Zwischenpfeil. Große weiße Einzelkarte mit Seitenwechsel, Positionsanzeige und Blättern ohne Lernbewertung. Bei erkannter Bildschirmtastatur Navigation ausblenden; Textflächen nicht verkleinern.
+
+## Korrekturstand 0.2.2.2
+Fach und Thema als direkt antippbare korallfarbene bzw. hellkorallfarbene Auswahl nebeneinander, bei langen Namen umbrechend. Gleiches Layout bei Tastatur. Fachansicht: korallfarbener Titel mit Symbol, Themen hellkorall, Sonderbereiche weiß. Einzelansicht behält Überschrift, Gesamtzahl und Position. Signatur rechts unten auf beiden Seiten: Thema (sonst Fach) · Nummer, 12 px, #6E7884 als kontrastreichere Variante des gewünschten hellen Blaugraus.

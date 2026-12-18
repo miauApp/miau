@@ -39,3 +39,5 @@ Bis zur erfolgreichen Sicherungsprüfung ausschließlich Testdaten. Phase 5 vert
 
 ## Fortschreibung 0.2.2 – 17.12.2026
 0.2.1 am 17.12.2026 laut Nutzerin vollständig abgenommen (16/16 praktische Tests, iPhone, offline). 0.2.2 implementiert, automatisierte Logiktests bestanden, praktische Abnahme offen. Nächster Meilenstein nach Abnahme: 0.2.3 Fotos.
+
+Korrekturstand 0.2.2.2 vor 0.2.3: Update, Nummerierung, Design und iPhone-Abnahme. Fotofunktion unverändert ausstehend.

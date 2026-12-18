@@ -1,16 +1,30 @@
-const CACHE_NAME = 'miau-shell-0.2.2.1';
-const ASSETS = ['./','./index.html','./manifest.webmanifest','./css/theme.css','./css/layout.css','./css/components.css','./css/animations.css','./js/app.js','./js/database.js','./js/subjects.js','./js/topics.js','./js/cards.js','./js/ui/cards-view.js','./js/ui/elements.js','./js/ui/subjects-view.js','./js/ui/navigation.js','./js/ui/views.js','./assets/cat/cat.svg','./assets/icons/icon-192.png','./assets/icons/icon-512.png'];
-self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)));
+const CACHE_NAME = "miau-shell-0.2.2.2";
+const ASSETS = ["./index.html", "./manifest.webmanifest", "./js/updates.js?v=0.2.2.2", "./js/app.js?v=0.2.2.2", "./js/cards.js?v=0.2.2.2", "./js/subjects.js?v=0.2.2.2", "./js/topics.js?v=0.2.2.2", "./js/database.js?v=0.2.2.2", "./js/card-numbers.js?v=0.2.2.2", "./js/ui/elements.js?v=0.2.2.2", "./js/ui/views.js?v=0.2.2.2", "./js/ui/subjects-view.js?v=0.2.2.2", "./js/ui/cards-view.js?v=0.2.2.2", "./js/ui/navigation.js?v=0.2.2.2", "./css/theme.css?v=0.2.2.2", "./css/layout.css?v=0.2.2.2", "./css/animations.css?v=0.2.2.2", "./css/components.css?v=0.2.2.2", "./assets/cat/cat.svg", "./assets/icons/icon-512.png", "./assets/icons/icon-192.png"];
+// Erst nach vollständigem Download ist die neue Version installierbar.
+self.addEventListener('install',event=>{
+  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))).catch(async error=>{await caches.delete(CACHE_NAME);throw error;}));
 });
-// Nur eigene App-Caches entfernen, niemals Lerndaten oder fremde Caches.
-self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('miau-shell-') && key !== CACHE_NAME).map(key => caches.delete(key)))));
+self.addEventListener('message',event=>{
+  if(event.data?.type!=='ACTIVATE_UPDATE')return;
+  event.waitUntil((async()=>{
+    const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+    const own=clients.filter(client=>client.url.startsWith(self.registration.scope));
+    if(own.some(client=>client.id!==event.source?.id)){event.source?.postMessage({type:'UPDATE_BLOCKED'});return;}
+    await self.skipWaiting();
+  })());
 });
-self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
-  event.respondWith(caches.open(CACHE_NAME).then(async cache => {
-    if (event.request.mode === 'navigate') return (await cache.match('./index.html')) || fetch(event.request);
-    return (await cache.match(event.request)) || fetch(event.request);
-  }));
+self.addEventListener('activate',event=>{
+  // Vorherigen Cache als Rückfall für noch laufende alte Module behalten.
+  event.waitUntil((async()=>{
+    const keys=(await caches.keys()).filter(key=>key.startsWith('miau-shell-')&&key!==CACHE_NAME);
+    await Promise.all(keys.slice(0,-1).map(key=>caches.delete(key)));
+  })());
+});
+self.addEventListener('fetch',event=>{
+  if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE_NAME);
+    if(event.request.mode==='navigate')return (await cache.match('./index.html'))||fetch(event.request);
+    return (await cache.match(event.request))||(await caches.match(event.request))||fetch(event.request);
+  })());
 });

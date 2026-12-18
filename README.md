@@ -1,4 +1,4 @@
-# miau. – Version 0.2.2.1
+# miau. – Version 0.2.2.2
 Testversion mit Fächer-, Themen- und Textkartenverwaltung, Phase 2. Keine produktive Lern-App.
 
 ## Am PC starten
@@ -21,3 +21,5 @@ Themenverwaltung und vereinbarte Navigationsänderungen. Vollständiges Paket ü
 
 ## Testversion 0.2.2
 Textkarten, Variante C, Kartenzähler und Papierkorb. Schema 1 bleibt unverändert. 28 Node-Tests bestanden; Browserprüfung blockiert. Nur Testdaten.
+
+Aktueller Korrekturstand: siehe [Abnahme 0.2.2.2](docs/ABNAHME-0.2.2.2.md). Beim ersten Wechsel alle alten App- und Safari-Fenster schließen; keine Websitedaten löschen.

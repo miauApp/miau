@@ -1,20 +1,22 @@
-import {activeSubjects,listSubjects} from '../subjects.js';
-import {activeTopics} from '../topics.js';
-import {activeCards,saveCard,transferCard,deleteCard,restoreCard,purgeCard} from '../cards.js';
-import {element,button} from './elements.js';
+import {cardSignature} from '../card-numbers.js?v=0.2.2.2';
+import {activeSubjects,listSubjects} from '../subjects.js?v=0.2.2.2';
+import {activeTopics} from '../topics.js?v=0.2.2.2';
+import {activeCards,saveCard,transferCard,deleteCard,restoreCard,purgeCard} from '../cards.js?v=0.2.2.2';
+import {element,button} from './elements.js?v=0.2.2.2';
 
 let lastAssignment={};
 function option(value,text){const node=element('option',text);node.value=value;return node;}
 function assignmentFields(state,initial={}) {
   const subject=element('select'),topic=element('select');
-  const subjectLabel=element('label','Fach','assignment subject-choice');
-  const topicLabel=element('label','Thema','assignment topic-choice');
-  subjectLabel.append(subject);topicLabel.append(topic);
+  const subjectLabel=element('label',null,'assignment subject-choice');subject.setAttribute('aria-label','Fach');
+  const topicLabel=element('label',null,'assignment topic-choice');topic.setAttribute('aria-label','Thema');
+  const subjectText=element('span',null,'assignment-text'),topicText=element('span',null,'assignment-text');subjectText.setAttribute('aria-hidden','true');topicText.setAttribute('aria-hidden','true');subjectLabel.append(subjectText,subject);topicLabel.append(topicText,topic);
+  function syncLabels(){subjectText.textContent=subject.selectedOptions[0]?.textContent||'Fach auswählen';topicText.textContent=topic.selectedOptions[0]?.textContent||'Ohne Thema';}
   subject.append(option('','Fach auswählen'));
   for(const s of activeSubjects(state)) subject.append(option(s.id,s.name));
   subject.value=initial.subjectId||'';subject.required=true;
   function update(){topic.replaceChildren(option('','Ohne Thema'));for(const t of activeTopics(state,subject.value)) topic.append(option(t.id,t.name));}
-  subject.onchange=update;update();topic.value=initial.topicId||'';if(topic.selectedIndex<0)topic.value='';
+  subject.onchange=()=>{update();syncLabels();};topic.onchange=syncLabels;update();topic.value=initial.topicId||'';if(topic.selectedIndex<0)topic.value='';syncLabels();
   return {nodes:[subjectLabel,topicLabel],value:()=>({subjectId:subject.value,topicId:topic.value||null})};
 }
 export function cardEditor(root,state,initial={},mode='create',refresh=()=>{}) {
@@ -25,7 +27,7 @@ export function cardEditor(root,state,initial={},mode='create',refresh=()=>{}) {
   const fields=assignmentFields(state,initial);
   form.classList.toggle('text-editor',['create','edit'].includes(mode));
   const status=element('p',null,'form-status');status.setAttribute('role','status');
-  form.append(...fields.nodes,status);
+  const assignments=element('div',null,'assignment-row');assignments.append(...fields.nodes);form.append(assignments,status);
   const front=element('textarea'),back=element('textarea');
   const editing=['create','edit'].includes(mode);
   if(editing) for(const [label,input,value] of [['Vorderseite',front,initial.frontText],['Rückseite',back,initial.backText]]) {
@@ -110,7 +112,7 @@ function openSingleCard(root,list,state,cards,id,refresh) {
     for(const [label,mode] of [['Bearbeiten','edit'],['Kopieren','copy'],['Verschieben','move']])menu.append(button(label,()=>cardEditor(root,state,card,mode,refresh)));
     menu.append(button('In den Papierkorb',async()=>{if(confirm('Karte in den Papierkorb verschieben?'))try{await deleteCard(card.id);refresh();}catch(error){menu.append(element('p',error.message));}}));
     const face=button('',()=>{revealed=!revealed;updateFace();},'demo-card single-face');
-    function updateFace(){face.replaceChildren(element('small',revealed?'Rückseite':'Vorderseite'),element('span',revealed?card.backText:card.frontText,'card-text'),element('small','Antippen zum Umdrehen'));}
+    function updateFace(){face.replaceChildren(element('small',revealed?'Rückseite':'Vorderseite'),element('span',revealed?card.backText:card.frontText,'card-text'),element('small','Antippen zum Umdrehen'),element('small',cardSignature(state,card),'card-signature'));}
     updateFace();
     const controls=element('div',null,'single-toolbar');
     const prev=button('←',()=>{index--;revealed=false;draw();});prev.disabled=index===0;prev.setAttribute('aria-label','Vorherige Karte');
