@@ -23,17 +23,28 @@ export function cardEditor(root,state,initial={},mode='create',refresh=()=>{}) {
   previous?.remove();
   const form=element('form',null,'stack card-editor');
   const fields=assignmentFields(state,initial);
-  const status=element('p',null,'muted');status.setAttribute('role','status');
-  form.append(...fields.nodes);
+  form.classList.toggle('text-editor',['create','edit'].includes(mode));
+  const status=element('p',null,'form-status');status.setAttribute('role','status');
+  form.append(...fields.nodes,status);
   const front=element('textarea'),back=element('textarea');
   const editing=['create','edit'].includes(mode);
   if(editing) for(const [label,input,value] of [['Vorderseite',front,initial.frontText],['Rückseite',back,initial.backText]]) {
     const wrapper=element('label',label,'panel card-side');input.value=value||'';input.required=true;wrapper.append(input);form.append(wrapper);
   }
+  if(editing) {
+    const dismiss=button('Tastatur schließen',()=>document.activeElement?.blur(),'keyboard-dismiss');
+    dismiss.addEventListener('pointerdown',event=>event.preventDefault());
+    form.append(dismiss);
+  }
   form.addEventListener('input',()=>{form.dataset.dirty='true';});
   let busy=false;
   async function submit(next){
-    if(busy||!form.reportValidity())return;
+    if(busy)return;
+    if(editing && (!front.value.trim() || !back.value.trim())) {
+      status.textContent='Bitte beide Kartenseiten ausfüllen.';
+      (!front.value.trim()?front:back).focus(); status.scrollIntoView({block:'nearest'}); return;
+    }
+    if(!form.reportValidity())return;
     busy=true;const controls=[...form.querySelectorAll('button')];controls.forEach(b=>b.disabled=true);
     try {
       const target=fields.value();
@@ -44,13 +55,14 @@ export function cardEditor(root,state,initial={},mode='create',refresh=()=>{}) {
       if(!form.isConnected)return;
       form.dataset.dirty='false';
       if(next){front.value='';back.value='';status.textContent='Karte gespeichert.';front.focus();}
-      else {form.remove();refresh(target);}
-    } catch(error){status.textContent=error.message;}
+      else {form.remove();await refresh(target);}
+    } catch(error){status.textContent=error.message;status.scrollIntoView({block:'nearest'});}
     finally{busy=false;controls.forEach(b=>b.disabled=false);}
   }
   if(mode==='create')form.append(button('Speichern & nächste Karte',()=>submit(true),'primary'));
-  const save=element('button',mode==='create'?'Speichern & fertig':mode==='restore'?'Wiederherstellen':mode==='copy'?'Kopieren':mode==='move'?'Verschieben':'Speichern');save.type='submit';
-  form.append(save,button('Abbrechen',()=>{if(form.dataset.dirty!=='true'||confirm('Ungespeicherte Änderungen verwerfen?')){form.remove();if(mode==='create')refresh(fields.value());}}),status);
+  const save=element('button',mode==='create'?'Speichern & fertig':mode==='restore'?'Wiederherstellen':mode==='copy'?'Kopieren':mode==='move'?'Verschieben':'Speichern');save.type='submit';save.classList.add('primary');
+  form.append(save,button('Abbrechen',()=>{if(form.dataset.dirty!=='true'||confirm('Ungespeicherte Änderungen verwerfen?')){form.remove();if(mode==='create')refresh(fields.value());}}));
+  form.noValidate=true;
   form.onsubmit=e=>{e.preventDefault();submit(false);};
   root.insertBefore(form,root.children[1]||null);form.scrollIntoView({block:'nearest'});return form;
 }
@@ -64,12 +76,12 @@ export async function renderCreate(host,route){
 }
 export function renderCardList(root,state,subjectId,topicId,refresh){
   const list=element('section',null,'stack');root.append(list);
-  const create=element('a','+ Neue Karte','button');create.href='#create/'+subjectId+(topicId?'/'+topicId:'');list.append(create);
+  const create=element('a','+ Neue Karte','button');create.href='#create/'+subjectId+(topicId?'/'+topicId:topicId===null?'/none':'');list.append(create);
   const cards=activeCards(state,subjectId,topicId);
   if(!cards.length)list.append(element('p','Noch keine Karten.','muted'));
   for(const card of cards){
     const panel=element('section',null,'subject-panel');const row=element('div',null,'subject-row');
-    const info=button(card.frontText,()=>{const revealed=info.dataset.revealed==='true';info.dataset.revealed=String(!revealed);info.textContent=revealed?card.frontText:card.backText;info.setAttribute('aria-label',(revealed?'Vorderseite: ':'Rückseite: ')+info.textContent+' – umdrehen');},'subject-open card-text');
+    const info=button(card.frontText,()=>openSingleCard(root,list,state,cards,card.id,refresh),'subject-open card-text');
     const menu=element('div',null,'subject-menu stack');menu.hidden=true;
     const toggle=button('⋯',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden));});toggle.setAttribute('aria-label','Kartenmenü');toggle.setAttribute('aria-expanded','false');
     for(const [label,mode] of [['Bearbeiten','edit'],['Kopieren','copy'],['Verschieben','move']])menu.append(button(label,()=>cardEditor(root,state,card,mode,refresh)));
@@ -82,4 +94,27 @@ export function renderTrashedCard(root,state,entry,refresh){
   const panel=element('section',null,'panel stack');panel.append(element('h2',card.frontText,'card-text'),element('p','Karte','muted'));
   panel.append(button('Wiederherstellen',()=>cardEditor(root,state,{...card,entryId:entry.id},'restore',refresh)));
   const remove=button('Endgültig löschen',async()=>{if(!confirm('Karte endgültig löschen?'))return;remove.disabled=true;try{await purgeCard(entry.id);refresh();}catch(e){panel.append(element('p',e.message));remove.disabled=false;}},'danger');panel.append(remove);root.append(panel);
+}
+
+// Freies Blättern verändert weder Karten noch Lernfortschritt.
+function openSingleCard(root,list,state,cards,id,refresh) {
+  list.hidden=true;
+  const panel=element('section',null,'stack single-card-view');root.append(panel);panel.scrollIntoView({block:'nearest'});
+  let index=cards.findIndex(card=>card.id===id), revealed=false;
+  function draw(){
+    const card=cards[index];panel.replaceChildren();
+    const top=element('div',null,'single-toolbar');
+    top.append(button('← Übersicht',()=>{panel.remove();list.hidden=false;}),element('span',`Karte ${index+1} von ${cards.length}`,'muted'));
+    const menu=element('div',null,'stack subject-menu');menu.hidden=true;
+    const toggle=button('⋯',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden));});toggle.setAttribute('aria-label','Kartenmenü');toggle.setAttribute('aria-expanded','false');top.append(toggle);
+    for(const [label,mode] of [['Bearbeiten','edit'],['Kopieren','copy'],['Verschieben','move']])menu.append(button(label,()=>cardEditor(root,state,card,mode,refresh)));
+    menu.append(button('In den Papierkorb',async()=>{if(confirm('Karte in den Papierkorb verschieben?'))try{await deleteCard(card.id);refresh();}catch(error){menu.append(element('p',error.message));}}));
+    const face=button('',()=>{revealed=!revealed;updateFace();},'demo-card single-face');
+    function updateFace(){face.replaceChildren(element('small',revealed?'Rückseite':'Vorderseite'),element('span',revealed?card.backText:card.frontText,'card-text'),element('small','Antippen zum Umdrehen'));}
+    updateFace();
+    const controls=element('div',null,'single-toolbar');
+    const prev=button('←',()=>{index--;revealed=false;draw();});prev.disabled=index===0;prev.setAttribute('aria-label','Vorherige Karte');
+    const next=button('→',()=>{index++;revealed=false;draw();});next.disabled=index===cards.length-1;next.setAttribute('aria-label','Nächste Karte');controls.append(prev,next);
+    panel.append(top,menu,face,controls);
+  }draw();
 }

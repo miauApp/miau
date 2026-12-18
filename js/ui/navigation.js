@@ -10,5 +10,5 @@ export function resolveRoute(hash) {
   return [...navigationItems.map(item => item.id), 'learn', 'settings', 'trash'].includes(route) ? route : 'start';
 }
 export function renderNavigation(route) {
-  return navigationItems.map(({id, label, icon}) => `<a href="#${id}" ${(id === route || (id === 'create' && route.startsWith('create/')) || (id === 'cards' && route.startsWith('subject/'))) ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${label}</a>`).join('');
+  return navigationItems.map(({id, label, icon}) => `<a href="#${id}" ${(id === route || (id === 'create' && route.startsWith('create/')) || (id === 'cards' && route.startsWith('subject/'))) ? 'aria-current="page"' : ''}><span class="nav-paw" aria-hidden="true"><svg viewBox="0 0 64 64"><g fill="#202020"><ellipse cx="12" cy="25" rx="7" ry="9"/><ellipse cx="25" cy="13" rx="7" ry="9"/><ellipse cx="40" cy="13" rx="7" ry="9"/><ellipse cx="52" cy="25" rx="7" ry="9"/><path d="M32 29 C23 29 21 37 15 43 C7 55 21 59 32 53 C43 59 57 55 49 43 C43 37 41 29 32 29Z"/></g></svg></span><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${label}</a>`).join('');
 }

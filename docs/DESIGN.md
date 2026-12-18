@@ -51,7 +51,7 @@ Exakte Katzengrafik als verbindliches Asset, App-Symbol, Schriftfamilie, Maße, 
 - Kartenübersicht A: Vorderseite, kleines Vorschaubild bei Fotos, keine Antwortvorschau; Antippen öffnet Karte.
 - Drei-Punkte-Menü: Bearbeiten, Kopieren, Verschieben, In den Papierkorb. „Auswählen“ aktiviert Checkboxen, Anzahl, Alle auswählen und Sammelaktionen.
 - Erstellen: Fach und optionales Thema, Vorder-/Rückseite untereinander, einfacher Text, je maximal ein Foto (Kamera/Galerie), Speichern & nächste Karte / Speichern & fertig. Letzte Zuordnung bleibt erhalten.
-- Schwarze Katzenpfote als Mauszeiger; Textcursor in Eingabefeldern und Standardcursor als Rückfall (technischer Vorschlag).
+- Schwarze Katzenpfote bedeutet „ausgewählt“; zunächst oberhalb des aktiven Navigationssymbols. Standard-Mauszeiger bleiben erhalten.
 - Papierkorb zentral in Einstellungen; Wiederherstellen und endgültig löschen klar unterscheiden.
 - Suche global oder innerhalb des Fachs/Themas.
 - Einstellungsentwurf: Sicherung erstellen/wiederherstellen, Papierkorb, Speicherplatz, Über die App, Versionsverlauf, Datenschutz.
@@ -63,3 +63,6 @@ Navigation „Fächer“ statt „Karten“, Klassenarbeiten am Ende der Startse
 
 ## Fortschreibung 0.2.2 – 17.12.2026
 Variante C verbindlich: Fach Koralle, Thema helle Koralle, getrennte Bereiche mit 10 px Abstand, weiße Kartenseiten, pflaumenfarbene Speicherbuttons. Textkartenliste zeigt Vorderseite; Antippen wechselt die sichtbare Seite. Fotos folgen 0.2.3.
+
+## Korrekturstand 0.2.2.1
+Kompakte Fach-/Themenauswahl mit weißen Listen; Fach koralle, fett und größer, Thema hellkoralle, kein Zwischenpfeil. Große weiße Einzelkarte mit Seitenwechsel, Positionsanzeige und Blättern ohne Lernbewertung. Bei erkannter Bildschirmtastatur Navigation ausblenden; Textflächen nicht verkleinern.

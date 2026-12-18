@@ -33,3 +33,25 @@ label { display: grid; gap: 6px; font-weight: 600; } input, select, textarea { w
 .card-side { padding: 14px; }
 .card-side textarea { background: white; color: var(--text); }
 .card-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Kompakte Zuordnung und eigenständige Kartenansicht. */
+.assignment { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:10px; padding:4px 10px; }
+.assignment select { min-width:0; padding:6px; min-height:44px; }
+.card-context { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.context-subject,.context-topic { padding:10px 12px; border-radius:12px; overflow-wrap:anywhere; max-width:100%; color:var(--text); }
+.context-subject { background:var(--accent); font-size:1.15rem; font-weight:700; text-decoration:none; min-height:44px; }
+.context-topic { background:var(--soft-accent); }
+.card-list-heading { margin:0; }
+.form-status:empty, .muted:empty, [hidden] { display:none !important; }
+.form-status { color:var(--text); margin:0; }
+.single-toolbar { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.single-face { min-height:300px; padding:24px; overflow-wrap:anywhere; }
+.single-face .card-text { max-width:100%; }
+.nav-paw { height:16px; visibility:hidden; }
+nav a[aria-current="page"] .nav-paw { visibility:visible; }
+nav .nav-paw svg { width:16px; height:16px; stroke:none; }
+body.keyboard-open nav { display:none; }
+body.keyboard-open main { padding-bottom:24px; }
+body.keyboard-open .card-editor .assignment { padding-block:0; }
+body.keyboard-open .card-editor .assignment select { min-height:44px; }
+.keyboard-dismiss { display:none; }
+body.keyboard-open .keyboard-dismiss { display:inline-flex; background:var(--soft-primary); color:var(--primary); }

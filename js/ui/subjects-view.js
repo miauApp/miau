@@ -15,7 +15,7 @@ export async function renderSubjects(host, mode='cards') {
   const heading = element('h1',mode==='trash'?'Papierkorb':mode==='settings'?'Einstellungen':'Meine Fächer');
   const status = element('p',null,'muted'); status.setAttribute('role','status');
   root.append(heading,status);
-  const refresh = () => { if(root.isConnected) renderSubjects(host,mode); };
+  const refresh = () => { if(root.isConnected) return renderSubjects(host,mode); };
   async function perform(action, control) {
     control.disabled=true;
     try { await action(); refresh(); } catch(error) { status.textContent=error.message; control.disabled=false; }
@@ -60,7 +60,7 @@ export async function renderSubjects(host, mode='cards') {
       if(!subject) { heading.textContent='Fach nicht verfügbar'; return; }
       heading.textContent=subject.name;
       const topics=activeTopics(state,id);
-      if(filter){const topicId=filter==='all'?undefined:filter==='none'?null:filter; if(topicId && !topics.some(t=>t.id===topicId)){heading.textContent='Thema nicht verfügbar';return;} back.href='#subject/'+id;back.textContent='← '+subject.name;heading.textContent=filter==='all'?'Alle Karten':filter==='none'?'Ohne Thema':topics.find(t=>t.id===filter).name;renderCardList(root,state,id,topicId,refresh);return;}
+      if(filter){const topicId=filter==='all'?undefined:filter==='none'?null:filter; if(topicId && !topics.some(t=>t.id===topicId)){heading.textContent='Thema nicht verfügbar';return;} back.href='#subject/'+id;back.textContent='← '+subject.name;back.className='context-subject';const context=element('div',null,'card-context');const topicName=filter==='all'?'Alle Karten':filter==='none'?'Ohne Thema':topics.find(t=>t.id===filter).name;context.append(back,element('span',topicName,'context-topic'));root.prepend(context);heading.textContent='Karteikarten';heading.className='card-list-heading';status.textContent=`${activeCards(state,id,topicId).length} Karten`;renderCardList(root,state,id,topicId,refresh);return;}
       const summary=element('div',null,'subject-row'); summary.append(symbol(subject.icon),element('p',`${topics.length} Themen · ${activeCards(state,id).length} Karten`,'muted')); root.append(summary);
       const actions=element('div',null,'actions'); const create=element('a','+ Neue Karte','button secondary'); create.href='#create/'+id; actions.append(button('+ Neues Thema',()=>topicEditor(null,null,id),'primary'),create); root.append(actions);
       function cardRow(name,topic) {

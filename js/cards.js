@@ -32,11 +32,14 @@ export function saveCard(data,id=null) {
     cards.put({...old,...validateCard(state,data),id:id||crypto.randomUUID(),frontImageId:null,backImageId:null,createdAt:old?.createdAt||now,updatedAt:now});
   });
 }
+// Eine Verschiebung behält die Identität; nur eine Kopie erhält eine neue ID.
+export function transferredCard(state,id,subjectId,topicId,copyId=null,now=new Date().toISOString()) {
+  const old=requireCard(state,id); validateAssignment(state,subjectId,topicId);
+  return {...old,subjectId,topicId:topicId||null,id:copyId||id,createdAt:copyId?now:old.createdAt,updatedAt:now};
+}
 export function transferCard(id,subjectId,topicId,copy=false) {
   return subjectTransaction((state,subjects,trash,topics,cards)=>{
-    const old=requireCard(state,id); validateAssignment(state,subjectId,topicId);
-    const now=new Date().toISOString();
-    cards.put({...old,subjectId,topicId:topicId||null,id:copy?crypto.randomUUID():id,createdAt:copy?now:old.createdAt,updatedAt:now});
+    cards.put(transferredCard(state,id,subjectId,topicId,copy?crypto.randomUUID():null));
   });
 }
 export function deleteCard(id) {
