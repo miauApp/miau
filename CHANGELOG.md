@@ -1,3 +1,8 @@
+## 0.2.2.4 – 19.12.2026
+- Freigegebene Katze mit 14 Bewegungen, Ruhephasen, Antippen und 81 Sprüchen integriert.
+- Hintergrund und reduzierte Bewegung berücksichtigt; Offline-Cache erweitert.
+- 43 Node-Tests und drei bestehende Layoutprüfungen bestanden; HTTP-Integration und iPhone-Abnahme offen.
+
 ## 0.2.2.3 – 19.12.2026
 - Fachnavigation: hellgrauer Rücksprung und korallfarbener Fachname nebeneinander.
 - Fächerübersicht: weiße Kacheln, hellkorallfarbene Symbolflächen, pflaumenfarbene Icons.

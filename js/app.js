@@ -1,10 +1,13 @@
-import {setupUpdates} from './updates.js?v=0.2.2.3';
-import {renderCreate} from './ui/cards-view.js?v=0.2.2.3';
-import { renderSubjects } from './ui/subjects-view.js?v=0.2.2.3';
-import { resolveRoute, renderNavigation } from './ui/navigation.js?v=0.2.2.3';
-import { views } from './ui/views.js?v=0.2.2.3';
+import {mountCat} from './cat.js?v=0.2.2.4';
+import {setupUpdates} from './updates.js?v=0.2.2.4';
+import {renderCreate} from './ui/cards-view.js?v=0.2.2.4';
+import { renderSubjects } from './ui/subjects-view.js?v=0.2.2.4';
+import { resolveRoute, renderNavigation } from './ui/navigation.js?v=0.2.2.4';
+import { views } from './ui/views.js?v=0.2.2.4';
 const view = document.querySelector('#view');
+let disposeCat = () => {};
 function render() {
+  disposeCat();
   const route = resolveRoute(location.hash);
   if (route==='create'||route.startsWith('create/')) renderCreate(view,route);
   else if (route.startsWith('subject/')) renderSubjects(view, route);
@@ -21,6 +24,7 @@ function render() {
       card.setAttribute('aria-label', revealed ? 'Rückseite: Paris. Karte umdrehen' : 'Vorderseite: Was ist die Hauptstadt von Frankreich? Karte umdrehen');
     });
   }
+  disposeCat = mountCat(view.querySelector('[data-mascot]'));
   view.focus({preventScroll: true});
   window.scrollTo(0, 0);
 }

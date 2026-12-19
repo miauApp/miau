@@ -44,3 +44,6 @@ Korrekturstand 0.2.2.2 vor 0.2.3: Update, Nummerierung, Design und iPhone-Abnahm
 
 ## Korrekturstand 0.2.2.3
 Reines UI-Update; Datenbankschema, Datenoperationen und Update-Mechanismus unverändert (nur Versionsreferenzen erneuert). Einzelansicht verwendet CSS-Flex/Grid, dynamische Viewport-Einheiten und :has(); moderne Safari-Version erforderlich (ab iOS 15.4). Kartenmenü als überlagerndes, scrollbar begrenztes Menü. Formulare behalten Seiten-Scrolling. 41 Node-Tests und isolierte CSS-Layoutprüfungen bei 320×568, 390×844, 1280×900 bestanden. Vollständige Browserintegration scheitert an ERR_BLOCKED_BY_ADMINISTRATOR bei lokalem HTTP. Praktische iPhone-Abnahme und Aktualisierung 0.2.2.2 → 0.2.2.3 offen. Laut Nutzerin acht von neun praktischen Prüfbereichen des Vorgängers bestanden.
+
+## Ergänzung 0.2.2.4
+Katzenlabor 06 integriert: `js/cat-art.js` (SVG), `js/cat-motion.js` (Bewegungen), `js/cat.js` (Lebenszyklus), `js/content/messages.js` (81 Sprüche). Startseite, lokale Ressourcen, keine Datenbankmigration. Abnahme und offene Prüfungen: docs/ABNAHME-0.2.2.4.md.

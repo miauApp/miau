@@ -1,4 +1,4 @@
-# miau. – Version 0.2.2.3
+# miau. – Version 0.2.2.4
 Testversion mit Fächer-, Themen- und Textkartenverwaltung, Phase 2. Keine produktive Lern-App.
 
 ## Am PC starten
@@ -26,3 +26,6 @@ Aktueller Korrekturstand: siehe [Abnahme 0.2.2.2](docs/ABNAHME-0.2.2.2.md). Beim
 
 ## Korrekturstand 0.2.2.3
 Drei vereinbarte Designkorrekturen; keine fachlichen Datenänderungen. 41 Node-Tests und drei isolierte Chromium-Layoutprüfungen bestanden. Vollständiger Browser-Test durch lokale HTTP-Sperre blockiert. Siehe [Abnahme 0.2.2.3](docs/ABNAHME-0.2.2.3.md). Layouttest: `python tests/layout_test.py` (Playwright/Chromium).
+
+## Katzenintegration 0.2.2.4
+Siehe [Abnahme](docs/ABNAHME-0.2.2.4.md). Katze auf der Startseite; keine Datenbankmigration.

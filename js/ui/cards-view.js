@@ -1,8 +1,9 @@
-import {cardSignature} from '../card-numbers.js?v=0.2.2.3';
-import {activeSubjects,listSubjects} from '../subjects.js?v=0.2.2.3';
-import {activeTopics} from '../topics.js?v=0.2.2.3';
-import {activeCards,saveCard,transferCard,deleteCard,restoreCard,purgeCard} from '../cards.js?v=0.2.2.3';
-import {element,button} from './elements.js?v=0.2.2.3';
+import {savedMessage} from '../cat.js?v=0.2.2.4';
+import {cardSignature} from '../card-numbers.js?v=0.2.2.4';
+import {activeSubjects,listSubjects} from '../subjects.js?v=0.2.2.4';
+import {activeTopics} from '../topics.js?v=0.2.2.4';
+import {activeCards,saveCard,transferCard,deleteCard,restoreCard,purgeCard} from '../cards.js?v=0.2.2.4';
+import {element,button} from './elements.js?v=0.2.2.4';
 
 let lastAssignment={};
 function option(value,text){const node=element('option',text);node.value=value;return node;}
@@ -56,7 +57,7 @@ export function cardEditor(root,state,initial={},mode='create',refresh=()=>{}) {
       if(mode==='create')lastAssignment=target;
       if(!form.isConnected)return;
       form.dataset.dirty='false';
-      if(next){front.value='';back.value='';status.textContent='Karte gespeichert.';front.focus();}
+      if(next){front.value='';back.value='';status.textContent='Karte gespeichert. '+savedMessage();front.focus();}
       else {form.remove();await refresh(target);}
     } catch(error){status.textContent=error.message;status.scrollIntoView({block:'nearest'});}
     finally{busy=false;controls.forEach(b=>b.disabled=false);}

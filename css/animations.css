@@ -1,2 +1,8 @@
-/* Animationen der Katze folgen in Phase 6. */
+/* Katzenlabor 06: lokal begrenzte SVG-Regeln. */
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.mascot .mascot-svg *{transform-box:fill-box;transform-origin:center}.mascot #body{transform-origin:center bottom}.mascot #head{transform-origin:center bottom}.mascot #tail{transform-origin:left bottom}.mascot #leftPaw,.mascot #rightPaw{transform-origin:center top}.mascot #whole{transform-origin:center bottom}.mascot #hearts,.mascot #zzz,.mascot #yawn,.mascot #hindLegs{opacity:0}.mascot #reach{transform-box:view-box;transform-origin:70px 78px}.mascot #tongue,.mascot #touchedEyes,.mascot #stretchPose,.mascot #whiskers{opacity:0}.mascot #yawn{transform-origin:center top}
+.mascot {min-width:0; text-align:center; width: min(100%, 220px); margin-inline:auto;}
+.mascot-svg {width:100%; max-width:180px; overflow:visible; cursor:pointer; touch-action:manipulation;}
+.mascot-svg:focus-visible {outline:3px solid #E77E83;}
+.mascot-speech {font-size:.85rem; min-height:2.8em; margin:0; overflow-wrap:anywhere;}

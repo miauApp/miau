@@ -72,3 +72,6 @@ Fach und Thema als direkt antippbare korallfarbene bzw. hellkorallfarbene Auswah
 
 ## Korrekturstand 0.2.2.3 – verbindlich
 Fachansicht: „Meine Fächer“ mit Pfeil auf Hellgrau (#E5E7EB), daneben Fachname mit Symbol auf Koralle. Fächerübersicht: weiße Kacheln, helle Koralle für Symbolflächen, Pflaume für Icons (Variante C). Diese Regel ersetzt frühere Angaben zur Fächerübersicht; Themen- und Kartenlisten bleiben unverändert. Einzelkarte nutzt die verfügbare dynamische Fensterhöhe; Inhalt scrollt innerhalb der Karte, Pfeile bleiben außerhalb. Bei Formularen bleibt die normale Seitenansicht erhalten.
+
+## Ergänzung 0.2.2.4
+Katzenlabor 06 integriert: `js/cat-art.js` (SVG), `js/cat-motion.js` (Bewegungen), `js/cat.js` (Lebenszyklus), `js/content/messages.js` (81 Sprüche). Startseite, lokale Ressourcen, keine Datenbankmigration. Abnahme und offene Prüfungen: docs/ABNAHME-0.2.2.4.md.
