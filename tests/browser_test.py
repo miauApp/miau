@@ -28,7 +28,10 @@ try:
             page.get_by_label('Fachname').fill('Biologie')
             page.get_by_role('button', name='Speichern', exact=True).click()
             page.get_by_text('Biologie', exact=True).wait_for()
+            assert page.locator('.subject-overview-panel').evaluate('(e)=>getComputedStyle(e).backgroundColor') == 'rgb(255, 255, 255)'
             page.get_by_role('link', name='Biologie', exact=False).click()
+            page.locator('.subject-context').wait_for()
+            assert page.locator('.context-back').bounding_box()['x'] < page.locator('.subject-heading').bounding_box()['x']
             page.get_by_role('button', name='+ Neues Thema').click()
             page.get_by_label('Themenname').fill('Vögel')
             page.get_by_role('button', name='Speichern', exact=True).click()
@@ -43,7 +46,7 @@ try:
             page.get_by_text('Karte gespeichert.', exact=True).wait_for()
             assert page.get_by_label('Vorderseite').input_value() == ''
             page.get_by_label('Vorderseite').fill('Zweite Frage')
-            page.get_by_label('Rückseite').fill('Zweite Antwort')
+            page.get_by_label('Rückseite').fill('Langer Text ' * 500)
             page.get_by_role('button', name='Speichern & fertig').click()
             page.get_by_role('button', name='Vögel', exact=False).click()
             page.get_by_role('button', name='Frage', exact=True).click()
@@ -51,6 +54,12 @@ try:
             page.locator('.single-face').get_by_text('Antwort', exact=True).wait_for()
             page.get_by_role('button', name='Nächste Karte').click()
             page.locator('.single-face').get_by_text('Zweite Frage', exact=True).wait_for()
+            page.locator('.single-face').click()
+            assert page.locator('.single-face').evaluate('(e)=>e.scrollHeight > e.clientHeight')
+            assert page.locator('.single-controls').evaluate('(e)=>e.getBoundingClientRect().bottom <= document.querySelector("nav").getBoundingClientRect().top')
+            assert page.evaluate('document.documentElement.scrollHeight <= innerHeight')
+            page.locator('.single-face').evaluate('(e)=>e.scrollTop=e.scrollHeight')
+            assert page.locator('.single-face').evaluate('(e)=>e.scrollTop > 0')
             page.get_by_role('button', name='← Übersicht').click()
             page.reload()
             page.get_by_role('button', name='Frage', exact=True).wait_for()

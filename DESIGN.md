@@ -69,3 +69,6 @@ Kompakte Fach-/Themenauswahl mit weißen Listen; Fach koralle, fett und größer
 
 ## Korrekturstand 0.2.2.2
 Fach und Thema als direkt antippbare korallfarbene bzw. hellkorallfarbene Auswahl nebeneinander, bei langen Namen umbrechend. Gleiches Layout bei Tastatur. Fachansicht: korallfarbener Titel mit Symbol, Themen hellkorall, Sonderbereiche weiß. Einzelansicht behält Überschrift, Gesamtzahl und Position. Signatur rechts unten auf beiden Seiten: Thema (sonst Fach) · Nummer, 12 px, #6E7884 als kontrastreichere Variante des gewünschten hellen Blaugraus.
+
+## Korrekturstand 0.2.2.3 – verbindlich
+Fachansicht: „Meine Fächer“ mit Pfeil auf Hellgrau (#E5E7EB), daneben Fachname mit Symbol auf Koralle. Fächerübersicht: weiße Kacheln, helle Koralle für Symbolflächen, Pflaume für Icons (Variante C). Diese Regel ersetzt frühere Angaben zur Fächerübersicht; Themen- und Kartenlisten bleiben unverändert. Einzelkarte nutzt die verfügbare dynamische Fensterhöhe; Inhalt scrollt innerhalb der Karte, Pfeile bleiben außerhalb. Bei Formularen bleibt die normale Seitenansicht erhalten.

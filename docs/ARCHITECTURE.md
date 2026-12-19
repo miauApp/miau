@@ -92,3 +92,6 @@ DATA_MODEL.md definiert die geplanten Speicher und Integritätsregeln. Schreibop
 
 ## Ergänzung 0.2.2.2
 `js/card-numbers.js` enthält die Nummerierungslogik, `js/updates.js` die Update-Oberfläche. `database.js` zentralisiert Nummernvergabe und Migration innerhalb einer Transaktion. Service Worker lädt alle Shell-Dateien mit cache: reload; versionsgebundene Modul- und CSS-URLs vermeiden Mischstände. Bei jedem Release müssen Versionsparameter, Cache-Name und Assetliste gemeinsam aktualisiert werden. Der vorherige Shell-Cache bleibt als Rückfall erhalten.
+
+## Korrekturstand 0.2.2.3
+Reines UI-Update; Datenbankschema, Datenoperationen und Update-Mechanismus unverändert (nur Versionsreferenzen erneuert). Einzelansicht verwendet CSS-Flex/Grid, dynamische Viewport-Einheiten und :has(); moderne Safari-Version erforderlich (ab iOS 15.4). Kartenmenü als überlagerndes, scrollbar begrenztes Menü. Formulare behalten Seiten-Scrolling. 41 Node-Tests und isolierte CSS-Layoutprüfungen bei 320×568, 390×844, 1280×900 bestanden. Vollständige Browserintegration scheitert an ERR_BLOCKED_BY_ADMINISTRATOR bei lokalem HTTP. Praktische iPhone-Abnahme und Aktualisierung 0.2.2.2 → 0.2.2.3 offen. Laut Nutzerin acht von neun praktischen Prüfbereichen des Vorgängers bestanden.

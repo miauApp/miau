@@ -1,9 +1,9 @@
 const quantity=(n,singular,plural)=>`${n} ${n===1?singular:plural}`;
-import {element,button} from './elements.js?v=0.2.2.2';
-import {activeCards} from '../cards.js?v=0.2.2.2';
-import {renderCardList,renderTrashedCard} from './cards-view.js?v=0.2.2.2';
-import {activeTopics,saveTopic,deleteTopic,restoreTopic,purgeTopic} from '../topics.js?v=0.2.2.2';
-import {icons, activeSubjects, listSubjects, saveSubject, deleteSubject, restoreSubject, purgeSubject} from '../subjects.js?v=0.2.2.2';
+import {element,button} from './elements.js?v=0.2.2.3';
+import {activeCards} from '../cards.js?v=0.2.2.3';
+import {renderCardList,renderTrashedCard} from './cards-view.js?v=0.2.2.3';
+import {activeTopics,saveTopic,deleteTopic,restoreTopic,purgeTopic} from '../topics.js?v=0.2.2.3';
+import {icons, activeSubjects, listSubjects, saveSubject, deleteSubject, restoreSubject, purgeSubject} from '../subjects.js?v=0.2.2.3';
 const paths = {folder:'M3 5h7l2 3h9v12H3z',layers:'M3 8l9-5 9 5-9 5z M3 12l9 5 9-5 M3 16l9 5 9-5',inbox:'M3 5h18v15H3z M3 13h5l2 3h4l2-3h5',book:'M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3z M12 6v15',math:'M4 7h8 M8 3v8 M15 15h6 M15 19h6',globe:'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20 M2 12h20 M12 2c-7 6-7 14 0 20 M12 2c7 6 7 14 0 20',leaf:'M4 20C2 5 13 3 21 3c0 12-5 18-17 17 M4 20l12-12',language:'M3 4h18v13H9l-6 4z M7 9h10 M7 13h7',music:'M9 18V5l12-2v13 M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0 M21 16a3 3 0 1 1-6 0a3 3 0 1 1 6 0',science:'M9 3h6 M10 3v7L4 20h16l-6-10V3 M7 15h10',sport:'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20 M8 9l4-3 4 3-2 5h-4z M12 6V2 M8 9L3 7 M16 9l5-2 M10 14l-4 6 M14 14l4 6',history:'M3 9h18L12 3z M5 10v9 M10 10v9 M14 10v9 M19 10v9 M3 21h18',art:'M4 17L17 4l3 3L7 20H4z',computer:'M3 4h18v13H3z M12 17v4 M7 21h10'};
 export function symbol(icon) {
   const node = element('span',null,'subject-symbol');
@@ -62,7 +62,7 @@ export async function renderSubjects(host, mode='cards') {
       heading.textContent=subject.name;
       const topics=activeTopics(state,id);
       if(filter){const topicId=filter==='all'?undefined:filter==='none'?null:filter; if(topicId && !topics.some(t=>t.id===topicId)){heading.textContent='Thema nicht verfügbar';return;} back.href='#subject/'+id;back.textContent='← '+subject.name;back.className='context-subject';const context=element('div',null,'card-context');const topicName=filter==='all'?'Alle Karten':filter==='none'?'Ohne Thema':topics.find(t=>t.id===filter).name;context.append(back,element('span',topicName,'context-topic'));root.prepend(context);heading.textContent='Karteikarten';heading.className='card-list-heading';status.textContent=quantity(activeCards(state,id,topicId).length,'Karte','Karten');renderCardList(root,state,id,topicId,refresh);return;}
-      heading.classList.add('context-subject','subject-heading');heading.prepend(symbol(subject.icon)); const summary=element('div',null,'subject-row'); summary.append(element('p',`${quantity(topics.length,'Thema','Themen')} · ${quantity(activeCards(state,id).length,'Karte','Karten')}`,'muted')); root.append(summary);
+      heading.classList.add('context-subject','subject-heading');heading.prepend(symbol(subject.icon)); back.className='context-back'; const context=element('div',null,'card-context subject-context'); context.append(back,heading); root.prepend(context); const summary=element('div',null,'subject-row'); summary.append(element('p',`${quantity(topics.length,'Thema','Themen')} · ${quantity(activeCards(state,id).length,'Karte','Karten')}`,'muted')); root.append(summary);
       const actions=element('div',null,'actions'); const create=element('a','+ Neue Karte','button secondary'); create.href='#create/'+id; actions.append(button('+ Neues Thema',()=>topicEditor(null,null,id),'primary'),create); root.append(actions);
       function cardRow(name,topic) {
         const panel=element('section',null,'subject-panel'); const row=element('div',null,'subject-row');
@@ -103,7 +103,7 @@ export async function renderSubjects(host, mode='cards') {
     const subjects=activeSubjects(state);
     if(!subjects.length) root.append(element('p','Noch keine Fächer. Lege dein erstes Fach an.','muted'));
     for(const subject of subjects) {
-      const panel=element('section',null,'subject-panel'); const row=element('div',null,'subject-row'); panel.classList.add('subject-color-panel'); const info=element('a',null,'subject-info subject-open'); info.href='#subject/'+subject.id; info.append(element('strong',subject.name),element('small',`${quantity(activeTopics(state,subject.id).length,'Thema','Themen')} · ${quantity(activeCards(state,subject.id).length,'Karte','Karten')}`)); row.append(symbol(subject.icon),info);
+      const panel=element('section',null,'subject-panel'); const row=element('div',null,'subject-row'); panel.classList.add('subject-overview-panel'); const info=element('a',null,'subject-info subject-open'); info.href='#subject/'+subject.id; info.append(element('strong',subject.name),element('small',`${quantity(activeTopics(state,subject.id).length,'Thema','Themen')} · ${quantity(activeCards(state,subject.id).length,'Karte','Karten')}`)); row.append(symbol(subject.icon),info);
       const menu=element('div',null,'subject-menu stack'); menu.hidden=true;
       const toggle=button('⋯',()=>{menu.hidden=!menu.hidden; toggle.setAttribute('aria-expanded',String(!menu.hidden));}); toggle.setAttribute('aria-label',`Menü für ${subject.name}`); toggle.setAttribute('aria-expanded','false'); row.append(toggle);
       menu.append(button('Bearbeiten',()=>editor(subject)));

@@ -1,8 +1,8 @@
-import {setupUpdates} from './updates.js?v=0.2.2.2';
-import {renderCreate} from './ui/cards-view.js?v=0.2.2.2';
-import { renderSubjects } from './ui/subjects-view.js?v=0.2.2.2';
-import { resolveRoute, renderNavigation } from './ui/navigation.js?v=0.2.2.2';
-import { views } from './ui/views.js?v=0.2.2.2';
+import {setupUpdates} from './updates.js?v=0.2.2.3';
+import {renderCreate} from './ui/cards-view.js?v=0.2.2.3';
+import { renderSubjects } from './ui/subjects-view.js?v=0.2.2.3';
+import { resolveRoute, renderNavigation } from './ui/navigation.js?v=0.2.2.3';
+import { views } from './ui/views.js?v=0.2.2.3';
 const view = document.querySelector('#view');
 function render() {
   const route = resolveRoute(location.hash);

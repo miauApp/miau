@@ -1,3 +1,10 @@
+## 0.2.2.3 – 19.12.2026
+- Fachnavigation: hellgrauer Rücksprung und korallfarbener Fachname nebeneinander.
+- Fächerübersicht: weiße Kacheln, hellkorallfarbene Symbolflächen, pflaumenfarbene Icons.
+- Einzelkarte: verfügbare dynamische Fensterhöhe, interne Scrollfläche, separate Pfeile; Kartenmenü über der Karte.
+- Datenmodell, Kartennummerierung und Update-Logik unverändert; Ressourcen und Cache versioniert.
+- 41 Node-Tests und drei isolierte Chromium-Layoutprüfungen bestanden. HTTP-Integration blockiert; iPhone und echter Versionswechsel offen.
+
 ## 0.2.2.2 – 18.12.2026
 - Updateprüfung bei Start, Rückkehr und Online-Verbindung; Hinweis mit Zustimmung, Schutz offener Formulare und vollständiger Cache-Installation.
 - Farbige kompakte Fach-/Themenauswahl, Fachansicht und korrekte Mengenangaben.

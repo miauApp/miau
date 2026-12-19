@@ -1,8 +1,8 @@
-import {cardSignature} from '../card-numbers.js?v=0.2.2.2';
-import {activeSubjects,listSubjects} from '../subjects.js?v=0.2.2.2';
-import {activeTopics} from '../topics.js?v=0.2.2.2';
-import {activeCards,saveCard,transferCard,deleteCard,restoreCard,purgeCard} from '../cards.js?v=0.2.2.2';
-import {element,button} from './elements.js?v=0.2.2.2';
+import {cardSignature} from '../card-numbers.js?v=0.2.2.3';
+import {activeSubjects,listSubjects} from '../subjects.js?v=0.2.2.3';
+import {activeTopics} from '../topics.js?v=0.2.2.3';
+import {activeCards,saveCard,transferCard,deleteCard,restoreCard,purgeCard} from '../cards.js?v=0.2.2.3';
+import {element,button} from './elements.js?v=0.2.2.3';
 
 let lastAssignment={};
 function option(value,text){const node=element('option',text);node.value=value;return node;}
@@ -101,7 +101,7 @@ export function renderTrashedCard(root,state,entry,refresh){
 // Freies Blättern verändert weder Karten noch Lernfortschritt.
 function openSingleCard(root,list,state,cards,id,refresh) {
   list.hidden=true;
-  const panel=element('section',null,'stack single-card-view');root.append(panel);panel.scrollIntoView({block:'nearest'});
+  const panel=element('section',null,'stack single-card-view');root.append(panel);window.scrollTo(0,0);
   let index=cards.findIndex(card=>card.id===id), revealed=false;
   function draw(){
     const card=cards[index];panel.replaceChildren();
@@ -114,7 +114,7 @@ function openSingleCard(root,list,state,cards,id,refresh) {
     const face=button('',()=>{revealed=!revealed;updateFace();},'demo-card single-face');
     function updateFace(){face.replaceChildren(element('small',revealed?'Rückseite':'Vorderseite'),element('span',revealed?card.backText:card.frontText,'card-text'),element('small','Antippen zum Umdrehen'),element('small',cardSignature(state,card),'card-signature'));}
     updateFace();
-    const controls=element('div',null,'single-toolbar');
+    const controls=element('div',null,'single-toolbar single-controls');
     const prev=button('←',()=>{index--;revealed=false;draw();});prev.disabled=index===0;prev.setAttribute('aria-label','Vorherige Karte');
     const next=button('→',()=>{index++;revealed=false;draw();});next.disabled=index===cards.length-1;next.setAttribute('aria-label','Nächste Karte');controls.append(prev,next);
     panel.append(top,menu,face,controls);

@@ -41,3 +41,6 @@ Bis zur erfolgreichen Sicherungsprüfung ausschließlich Testdaten. Phase 5 vert
 0.2.1 am 17.12.2026 laut Nutzerin vollständig abgenommen (16/16 praktische Tests, iPhone, offline). 0.2.2 implementiert, automatisierte Logiktests bestanden, praktische Abnahme offen. Nächster Meilenstein nach Abnahme: 0.2.3 Fotos.
 
 Korrekturstand 0.2.2.2 vor 0.2.3: Update, Nummerierung, Design und iPhone-Abnahme. Fotofunktion unverändert ausstehend.
+
+## Korrekturstand 0.2.2.3
+Reines UI-Update; Datenbankschema, Datenoperationen und Update-Mechanismus unverändert (nur Versionsreferenzen erneuert). Einzelansicht verwendet CSS-Flex/Grid, dynamische Viewport-Einheiten und :has(); moderne Safari-Version erforderlich (ab iOS 15.4). Kartenmenü als überlagerndes, scrollbar begrenztes Menü. Formulare behalten Seiten-Scrolling. 41 Node-Tests und isolierte CSS-Layoutprüfungen bei 320×568, 390×844, 1280×900 bestanden. Vollständige Browserintegration scheitert an ERR_BLOCKED_BY_ADMINISTRATOR bei lokalem HTTP. Praktische iPhone-Abnahme und Aktualisierung 0.2.2.2 → 0.2.2.3 offen. Laut Nutzerin acht von neun praktischen Prüfbereichen des Vorgängers bestanden.

@@ -62,7 +62,7 @@ body.keyboard-open .keyboard-dismiss { display:inline-flex; background:var(--sof
 .subject-heading { display:flex; align-items:center; gap:10px; }
 .subject-heading .subject-symbol { background:transparent; }
 .topic-panel { background:var(--soft-accent); }
-.subject-color-panel { background:var(--accent); }
+.subject-overview-panel .subject-symbol { background:var(--soft-accent); color:var(--primary); }
 /* Eigene Zeile verhindert Überlagerungen bei langen Themen und Antworten. */
 .single-face { padding-bottom:12px; }
 .single-face .card-signature { align-self:stretch; margin-top:auto; text-align:right; color:#6E7884; font-size:12px; line-height:1.3; }
@@ -76,3 +76,34 @@ body.keyboard-open .brand { font-size:26px; }
 .card-editor .assignment:focus-within { outline:3px solid var(--primary); outline-offset:3px; }
 .update-banner { max-width:672px; margin:8px auto; padding:16px; background:var(--surface); border:1px solid var(--soft-primary); border-radius:16px; }
 .update-banner button { margin:4px; }
+
+/* Fachnavigation: dieselben kompakten Balken wie in der Kartenliste. */
+.subject-context { flex-wrap:nowrap; align-items:stretch; }
+.context-back { display:flex; align-items:center; min-height:44px; padding:10px 12px; border-radius:12px; background:#E5E7EB; color:var(--text); text-decoration:none; font-weight:600; flex:none; }
+.subject-context .subject-heading { min-width:0; margin:0; gap:6px; }
+.subject-context .subject-symbol { width:28px; height:28px; }
+.subject-context .subject-symbol svg { width:22px; height:22px; }
+/* Nur beim freien Blättern: Karteninhalt statt gesamter Seite scrollen. */
+body:has(.single-card-view):not(:has(main form)) { height:100vh; height:100dvh; display:flex; flex-direction:column; }
+body:has(.single-card-view):not(:has(main form)) > header { flex:none; width:100%; }
+body:has(.single-card-view):not(:has(main form)) > main { flex:1; min-height:0; width:100%; padding-bottom:12px; }
+body:has(.single-card-view):not(:has(main form)) > nav { position:static; flex:none; width:100%; }
+body:has(.single-card-view):not(:has(main form)) main > .stack { height:100%; display:flex; flex-direction:column; gap:8px; }
+body:has(.single-card-view):not(:has(main form)) main > .stack > .card-context { flex:none; max-height:25%; overflow:auto; }
+body:has(.single-card-view):not(:has(main form)) main > .stack > h1,
+body:has(.single-card-view):not(:has(main form)) main > .stack > p { flex:none; margin:0; }
+.single-card-view { position:relative; flex:1; min-height:0; grid-template-rows:auto minmax(0,1fr) auto; gap:8px; }
+.single-card-view .single-face { min-height:0; height:100%; overflow-y:auto; overscroll-behavior:contain; justify-content:flex-start; gap:12px; padding:12px 20px; }
+.single-face > * { flex-shrink:0; }
+.single-card-view .subject-menu { position:absolute; z-index:2; top:48px; right:0; max-height:calc(100% - 104px); overflow:auto; background:var(--surface); padding:10px; border-radius:12px; box-shadow:0 4px 16px #0002; }
+.single-controls { flex-wrap:nowrap; }
+/* Formulare behalten die bisherige, frei scrollbare Seitenansicht. */
+body:has(main form) .single-card-view { grid-template-rows:auto auto auto; }
+body:has(main form) .single-card-view .single-face { min-height:300px; height:auto; }
+@media (max-height:650px) {
+  body:has(.single-card-view):not(:has(main form)) > header { padding-block:calc(4px + env(safe-area-inset-top)) 4px; }
+  body:has(.single-card-view):not(:has(main form)) > main { padding-top:4px; padding-bottom:4px; }
+  .single-card-view .single-face { padding:8px 12px; gap:8px; }
+}
+/* Ein Update-Hinweis darf die Kartensteuerung nicht aus dem Fenster drücken. */
+body:has(.single-card-view):not(:has(main form)) > .update-banner { flex:none; max-height:25%; overflow:auto; width:calc(100% - 32px); }
