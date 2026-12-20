@@ -1,6 +1,6 @@
-import {subjectTransaction} from './database.js?v=0.2.2.4';
-import {activeSubjects} from './subjects.js?v=0.2.2.4';
-import {activeTopics} from './topics.js?v=0.2.2.4';
+import {subjectTransaction} from './database.js?v=0.2.2.5';
+import {activeSubjects} from './subjects.js?v=0.2.2.5';
+import {activeTopics} from './topics.js?v=0.2.2.5';
 
 // Gelöschte Eltern verbergen ihre Karten, ohne deren Identität zu verändern.
 export function activeCards(state, subjectId, topicId = undefined) {
@@ -25,12 +25,15 @@ function requireCard(state,id) {
   if(!card) throw new Error('Karte nicht verfügbar.');
   return card;
 }
-export function saveCard(data,id=null) {
-  return subjectTransaction((state,subjects,trash,topics,cards)=>{
+export async function saveCard(data,id=null) {
+  let milestone=false;
+  await subjectTransaction((state,subjects,trash,topics,cards,settings)=>{
     const old=id?requireCard(state,id):null;
     const now=new Date().toISOString();
     cards.put({...old,...validateCard(state,data),id:id||crypto.randomUUID(),frontImageId:null,backImageId:null,createdAt:old?.createdAt||now,updatedAt:now});
+    if(!id){const value=(state.settings.find(s=>s.key==='created-card-count')?.value||0)+1; settings.put({key:'created-card-count',value}); milestone=value%5===0;}
   });
+  return {milestone};
 }
 // Eine Verschiebung behält die Identität; nur eine Kopie erhält eine neue ID.
 export function transferredCard(state,id,subjectId,topicId,copyId=null,now=new Date().toISOString()) {

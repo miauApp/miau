@@ -1,15 +1,16 @@
-import {catArt} from './cat-art.js?v=0.2.2.4';
-import {moves,durations,createMotion} from './cat-motion.js?v=0.2.2.4';
-import {createMessagePicker} from './content/messages.js?v=0.2.2.4';
+import {catArt} from './cat-art.js?v=0.2.2.5';
+import {moves,durations,createMotion} from './cat-motion.js?v=0.2.2.5';
+import {createMessagePicker} from './content/messages.js?v=0.2.2.5';
 const pick = createMessagePicker();
 let opened = false;
-export function mountCat(root) {
+export function mountCat(root, celebration=false) {
   if (!root) return () => {};
   root.innerHTML = catArt + '<p class="mascot-speech" aria-live="polite"></p>';
   const $ = id => root.querySelector('#'+id);
   const speech = root.querySelector('.mascot-speech');
   const {animateTail,animateStretch} = createMotion($);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let lastTap;
   let active=[], generation=0, timer, disposed=false;
   const choose = list => list[Math.floor(Math.random()*list.length)];
   function stop() {
@@ -34,14 +35,26 @@ export function mountCat(root) {
     await Promise.allSettled(active.map(a=>a.finished));
     if(token===generation){active=[];schedule();}
   }
-  function tap(){if(document.hidden)return;speech.textContent=pick('tap');play(choose(['Pfote zum Bildschirm','Herzchen','Kopf schief']));}
+  function tap(){if(document.hidden)return;speech.textContent=pick('tap');lastTap=choose(Object.keys(moves).filter(name=>name!==lastTap));play(lastTap);}
   function visibility(){stop();schedule();}
   $('cat').addEventListener('click',tap);
   $('cat').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap();}});
   document.addEventListener('visibilitychange',visibility);
   reduced.addEventListener?.('change',visibility);
-  if(!opened){speech.textContent=pick('open');opened=true;}
+  if(celebration){speech.textContent=pick('saved');play(choose(Object.keys(moves)));}
+  else if(!opened){speech.textContent=pick('open');opened=true;}
   schedule();
   return ()=>{disposed=true;stop();document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener?.('change',visibility);};
 }
 export function savedMessage(){return pick('saved');}
+
+// Ein kurzer Auftritt bleibt unabhängig von der Navigation und blockiert keine Eingabe.
+let dismissCelebration=()=>{};
+export function clearCelebration(){dismissCelebration();}
+export function celebrateSaved(){
+  dismissCelebration();
+  const root=document.createElement('aside');root.className='mascot mascot-celebration';
+  document.body.append(root);const dispose=mountCat(root,true);
+  const timer=setTimeout(()=>dismissCelebration(),5000);
+  dismissCelebration=()=>{clearTimeout(timer);dispose();root.remove();};
+}

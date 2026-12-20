@@ -46,3 +46,10 @@
 - Datenbankversion bleibt 1; vorhandene Stores werden weiterverwendet. Fachlöschung blendet Themen aus, endgültige Fachlöschung entfernt auch separat gelöschte Themen nach Bestätigung.
 - 16 Node-Tests bestanden; Browserprüfung durch Administratorrichtlinie blockiert. iPhone, Update und Offline praktisch prüfen.
 - Kartenansichten noch Platzhalter; Löschvarianten für Themen mit Karten folgen mit Kartenverwaltung. Nur Testdaten.
+
+## 0.2.2.5
+- Alle 14 Katzenbewegungen per Antippen, ohne direkte Wiederholung.
+- Jede fünfte neu erstellte Textkarte: fünf Sekunden Katzenauftritt; Zähler atomar mit Karte gespeichert, beginnt bei null ab diesem Update.
+- JSON-Sicherung und atomare Wiederherstellung aller aktuellen Speicher, mit Dateiprüfung und bestätigter Vorsicherung. Keine Schemaänderung.
+- Fotos und gesonderte Spracheingabe zurückgestellt. Lernfunktion als nächster Schwerpunkt.
+- iPhone-Dateidownload, Wiederherstellung und visuelle Prüfung noch offen; keine automatische Sicherungserinnerung in dieser Version.

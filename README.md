@@ -29,3 +29,6 @@ Drei vereinbarte Designkorrekturen; keine fachlichen Datenänderungen. 41 Node-T
 
 ## Katzenintegration 0.2.2.4
 Siehe [Abnahme](docs/ABNAHME-0.2.2.4.md). Katze auf der Startseite; keine Datenbankmigration.
+
+### Version 0.2.2.5
+Einstellungen → Datensicherung: JSON herunterladen oder nach bestätigter Vorsicherung wiederherstellen. Sicherungen privat aufbewahren. Vor Nutzung mit echten Daten den Rundlauf auf dem iPhone mit Testkarten prüfen. Fotos und separate Spracheingabe sind zurückgestellt.

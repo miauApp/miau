@@ -1,4 +1,4 @@
-import {createNumberAllocator,migrateNumbers} from './card-numbers.js?v=0.2.2.4';
+import {createNumberAllocator,migrateNumbers} from './card-numbers.js?v=0.2.2.5';
 // Die Datenbank ist unabhängig vom Offline-Cache. Migrationen nur ergänzend durchführen.
 const stores = {subjects:'id', topics:'id', cards:'id', images:'id', trash:'id', settings:'key'};
 let connection;
@@ -37,7 +37,7 @@ export async function subjectTransaction(change) {
         migrateNumbers(result.cards,assign,card=>stores.cards.put(card));
         const oldCards=new Map(result.cards.map(card=>[card.id,card]));
         const numberedCards={put(card){const updated=assign(card,oldCards.get(card.id));oldCards.set(card.id,updated);return stores.cards.put(updated);},delete(id){oldCards.delete(id);return stores.cards.delete(id);}};
-        if (change) change(result, stores.subjects, stores.trash, stores.topics, numberedCards);
+        if (change) change(result, stores.subjects, stores.trash, stores.topics, numberedCards, stores.settings);
       } catch (error) { failure = error; tx.abort(); }
     };
     tx.oncomplete = () => resolve(result);

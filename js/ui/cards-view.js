@@ -1,9 +1,9 @@
-import {savedMessage} from '../cat.js?v=0.2.2.4';
-import {cardSignature} from '../card-numbers.js?v=0.2.2.4';
-import {activeSubjects,listSubjects} from '../subjects.js?v=0.2.2.4';
-import {activeTopics} from '../topics.js?v=0.2.2.4';
-import {activeCards,saveCard,transferCard,deleteCard,restoreCard,purgeCard} from '../cards.js?v=0.2.2.4';
-import {element,button} from './elements.js?v=0.2.2.4';
+import {celebrateSaved} from '../cat.js?v=0.2.2.5';
+import {cardSignature} from '../card-numbers.js?v=0.2.2.5';
+import {activeSubjects,listSubjects} from '../subjects.js?v=0.2.2.5';
+import {activeTopics} from '../topics.js?v=0.2.2.5';
+import {activeCards,saveCard,transferCard,deleteCard,restoreCard,purgeCard} from '../cards.js?v=0.2.2.5';
+import {element,button} from './elements.js?v=0.2.2.5';
 
 let lastAssignment={};
 function option(value,text){const node=element('option',text);node.value=value;return node;}
@@ -51,13 +51,15 @@ export function cardEditor(root,state,initial={},mode='create',refresh=()=>{}) {
     busy=true;const controls=[...form.querySelectorAll('button')];controls.forEach(b=>b.disabled=true);
     try {
       const target=fields.value();
-      if(editing) await saveCard({...target,frontText:front.value,backText:back.value},mode==='edit'?initial.id:null);
+      let result;
+      if(editing) result=await saveCard({...target,frontText:front.value,backText:back.value},mode==='edit'?initial.id:null);
       else if(mode==='restore') await restoreCard(initial.entryId,target.subjectId,target.topicId);
       else await transferCard(initial.id,target.subjectId,target.topicId,mode==='copy');
       if(mode==='create')lastAssignment=target;
+      if(result?.milestone)celebrateSaved();
       if(!form.isConnected)return;
       form.dataset.dirty='false';
-      if(next){front.value='';back.value='';status.textContent='Karte gespeichert. '+savedMessage();front.focus();}
+      if(next){front.value='';back.value='';status.textContent='Karte gespeichert.';front.focus();}
       else {form.remove();await refresh(target);}
     } catch(error){status.textContent=error.message;status.scrollIntoView({block:'nearest'});}
     finally{busy=false;controls.forEach(b=>b.disabled=false);}

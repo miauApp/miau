@@ -35,3 +35,6 @@ Reines UI-Update; Datenbankschema, Datenoperationen und Update-Mechanismus unver
 
 ## Ergänzung 0.2.2.4
 Katzenlabor 06 integriert: `js/cat-art.js` (SVG), `js/cat-motion.js` (Bewegungen), `js/cat.js` (Lebenszyklus), `js/content/messages.js` (81 Sprüche). Startseite, lokale Ressourcen, keine Datenbankmigration. Abnahme und offene Prüfungen: docs/ABNAHME-0.2.2.4.md.
+
+## 0.2.2.5
+Sicherungsformat 1, Schema 1; nur Textkarten, Bilder werden abgelehnt. Alle sechs Stores in einer Transaktion gelesen bzw. ersetzt. JSON-Datei im Klartext, maximal 20 MB beim Import. Download kann nicht als gespeichert verifiziert werden; Nutzerbestätigung erforderlich. Zähler für neue Karten in settings, keine Migration. Katze auf Startseite unverändert, kurzer Auftritt nach jedem fünften erfolgreichen Neuerstellen. Browser-/iPhone- und echter IndexedDB-Rundlauftest noch offen.

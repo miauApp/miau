@@ -47,3 +47,6 @@ Reines UI-Update; Datenbankschema, Datenoperationen und Update-Mechanismus unver
 
 ## Ergänzung 0.2.2.4
 Katzenlabor 06 integriert: `js/cat-art.js` (SVG), `js/cat-motion.js` (Bewegungen), `js/cat.js` (Lebenszyklus), `js/content/messages.js` (81 Sprüche). Startseite, lokale Ressourcen, keine Datenbankmigration. Abnahme und offene Prüfungen: docs/ABNAHME-0.2.2.4.md.
+
+## Aktualisierung 0.2.2.5
+0.2.2.5: Katzenanpassungen und Sicherung/Wiederherstellung für Textkarten. Danach 0.3 Lernfunktion, 0.4 Klassenarbeiten, 0.5 Statistik, 0.6 Kartenimport, 1.0 Alltagsversion. Fotos, gesonderte Spracheingabe, erweiterte Suche, Sammelbearbeitung und Erinnerungen zurückgestellt.
