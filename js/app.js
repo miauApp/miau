@@ -1,36 +1,35 @@
-import {mountCat,clearCelebration} from './cat.js?v=0.2.2.6';
-import {setupUpdates} from './updates.js?v=0.2.2.6';
-import {renderCreate} from './ui/cards-view.js?v=0.2.2.6';
-import { renderSubjects } from './ui/subjects-view.js?v=0.2.2.6';
-import { resolveRoute, renderNavigation } from './ui/navigation.js?v=0.2.2.6';
-import { views } from './ui/views.js?v=0.2.2.6';
+import {renderLearning,showCounts} from './ui/learning-view.js?v=0.3.0-beta.2';
+import {mountCat,clearCelebration} from './cat.js?v=0.3.0-beta.2';
+import {setupUpdates} from './updates.js?v=0.3.0-beta.2';
+import {renderCreate} from './ui/cards-view.js?v=0.3.0-beta.2';
+import { renderSubjects } from './ui/subjects-view.js?v=0.3.0-beta.2';
+import { resolveRoute, renderNavigation } from './ui/navigation.js?v=0.3.0-beta.2';
+import { views } from './ui/views.js?v=0.3.0-beta.2';
 const view = document.querySelector('#view');
 let disposeCat = () => {};
 function render() {
   disposeCat();
+  document.body.classList.remove('studying');
+  view.replaceChildren();
   const route = resolveRoute(location.hash);
   if(route==='start')clearCelebration();
-  if (route==='create'||route.startsWith('create/')) renderCreate(view,route);
+  if (route==='learn') renderLearning(view);
+  else if (route==='create'||route.startsWith('create/')) renderCreate(view,route);
   else if (route.startsWith('subject/')) renderSubjects(view, route);
   else if (['cards','settings','trash'].includes(route)) renderSubjects(view, route);
   else view.innerHTML = views[route]();
   document.querySelector('#navigation').innerHTML = renderNavigation(route);
-  const card = document.querySelector('#demo-card');
-  if (card) {
-    let revealed = false;
-    card.addEventListener('click', () => {
-      revealed = !revealed;
-      document.querySelector('#card-side').textContent = revealed ? 'Rückseite' : 'Vorderseite';
-      document.querySelector('#card-text').textContent = revealed ? 'Paris' : 'Was ist die Hauptstadt von Frankreich?';
-      card.setAttribute('aria-label', revealed ? 'Rückseite: Paris. Karte umdrehen' : 'Vorderseite: Was ist die Hauptstadt von Frankreich? Karte umdrehen');
-    });
-  }
+  if (route==='start') showCounts(view);
   disposeCat = mountCat(view.querySelector('[data-mascot]'));
   view.focus({preventScroll: true});
   window.scrollTo(0, 0);
 }
 let renderedHash=location.hash;
 window.addEventListener('hashchange',()=>{
+  if(document.body.classList.contains('studying') && !view.querySelector('dialog[data-finished]') &&
+     !confirm('Lernrunde beenden? Gespeicherte Bewertungen bleiben erhalten.')){
+    history.replaceState(null,'',renderedHash);return;
+  }
   if(view.querySelector('form[data-dirty="true"]') && !confirm('Ungespeicherte Änderungen verwerfen?')){history.replaceState(null,'',renderedHash||'#start');return;}
   renderedHash=location.hash;render();
 });

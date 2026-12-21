@@ -1,3 +1,18 @@
+## 0.3.0-beta.2 – 21.12.2026
+
+- Lernansicht gemäß Studie 02 anstelle der Beispielkarte. Getrennte Anzeige neuer Karten und fälliger Wiederholungen.
+- Auswahl von Fach, Thema und Rundengröße mit optionalem Fokus auf schwierige Karten.
+- Sofortiges Speichern, Rücknahme einschließlich letzter Bewertung, Abbruch und freiwillige Folgerunde.
+- Regeln und Sicherungsprüfung um die Rundengröße ergänzt. Datenbankschema 2 bleibt erhalten.
+- Neue Module und CSS im Offline-Cache. 71 Node-Tests, Chromium-Integration und Update bestanden. iPhone-Prüfung offen.
+
+## 0.3.0-beta.1 – 21.12.2026
+
+- Lernplanung, zentrale Parameter, lokale Historie und Prüfungstermin als optionaler Eingang.
+- Schema und Sicherungsformat 2 mit Übernahme von Version 1. Vor dem Update sichern.
+- Offline-Cache erweitert, Browserprüfungen aktualisiert. Details in docs/BETA-1.md.
+- Lernansicht weiterhin Demo. Abnahme am echten iPhone offen.
+
 ## 0.2.2.6 – 21.12.2026
 - Katzenauftritt nach jeder fünften neuen Karte unten rechts, oberhalb der Navigation, unabhängig von Seiten-Scrolling; sichtbarer Viewport berücksichtigt.
 - Auftrittsdauer drei Sekunden; Startkatze und Bewegungsdefinitionen unverändert.

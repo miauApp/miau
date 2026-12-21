@@ -35,3 +35,9 @@ Textkarten nutzen vorhandenen cards-Store; beide Texte nach Trimmen nicht leer, 
 
 ## Ergänzung 0.2.2.2
 Karten erhalten `number` (positive Ganzzahl). Nummernkreis: Themen-ID, sonst Fach-ID. `settings` speichert je Kreis den höchsten vergebenen Wert unter `card-number:topic:<id>` bzw. `card-number:subject:<id>`. Bestehende Karten einschließlich Papierkorb werden bei der ersten Datentransaktion chronologisch nach createdAt, bei Gleichstand nach ID nummeriert. Migration, Zähler und Kartenänderungen laufen in derselben IndexedDB-Transaktion; keine Löschung und keine neue Object Store-Struktur (Schema bleibt 1). Kopieren und Wechsel des Nummernkreises vergeben neue Nummern, Bearbeiten und Wiederherstellen im selben Kreis behalten sie. Verschieben eines gesamten Themas behält dessen Nummernkreis. Zähler bleiben nach endgültiger Löschung erhalten. Künftige Sicherungen müssen settings einschließen.
+
+## Stand 0.3.0-beta.1
+Die konkrete Speicherung in docs/BETA-1.md hat Vorrang vor den früheren Entwürfen. Lernzustand und Ereignisse liegen gemeinsam im Speicher learning.
+
+## Beta 2
+Die Einstellung round-size wird beim Rundenstart im Speicher settings abgelegt und mit Format 2 gesichert. Zulässig sind die in rules.sizes aufgeführten Werte. Fehlt der Eintrag, gilt rules.defaultSize. Der Lernstand bleibt beim Verschieben erhalten und wird bei einer Kopie nicht übernommen.

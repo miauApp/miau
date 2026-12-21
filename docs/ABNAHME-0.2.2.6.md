@@ -1,4 +1,6 @@
 # Abnahme 0.2.2.6
+Nachtrag zur ursprünglichen Prüfliste. Die Nutzerin hat 0.2.2.6 einschließlich Offlinebetrieb und abgebrochener Wiederherstellung abgenommen. Die folgende Liste zeigt den Stand vor der praktischen Prüfung.
+
 Stand 21.12.2026: 53 Node-Tests und drei isolierte Layoutprüfungen bestanden; Browserintegration durch lokale HTTP-Sperre blockiert. Praktische Tests offen.
 
 - [ ] Update ohne Verlust vorhandener Karten, Nummern und Papierkorb.

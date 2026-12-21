@@ -1,0 +1,205 @@
+import {subjectTransaction} from '../database.js?v=0.3.0-beta.2';
+import {activeSubjects} from '../subjects.js?v=0.3.0-beta.2';
+import {activeTopics} from '../topics.js?v=0.3.0-beta.2';
+import {counts,prepareRound,rateCard,rememberSize,undoRating} from '../learning/session.js?v=0.3.0-beta.2';
+import {rules} from '../learning/config.js?v=0.3.0-beta.2';
+import {element,button} from './elements.js?v=0.3.0-beta.2';
+
+const quantity=(n,one,many)=>n+' '+(n===1?one:many);
+const summary=({due,fresh})=>quantity(due,'Wiederholung fällig','Wiederholungen fällig')+
+  ' · '+quantity(fresh,'neue Karte','neue Karten');
+
+export async function showCounts(root) {
+  const title=root.querySelector('#due-count'), detail=root.querySelector('#new-count');
+  try {
+    const {due,fresh}=counts(await subjectTransaction(null,true));
+    title.textContent=quantity(due,'Wiederholung fällig','Wiederholungen fällig');
+    detail.textContent=quantity(fresh,'neue Karte','neue Karten');
+  } catch { title.textContent='Karten konnten nicht geladen werden.'; }
+}
+
+export async function renderLearning(root,preferred={}) {
+  document.body.classList.remove('studying');
+  const panel=element('section',null,'panel stack learning-options');
+  root.replaceChildren(element('h1','Lernrunde auswählen'),panel);
+  window.scrollTo(0,0);
+  try {
+    const state=await subjectTransaction(null,true);
+    if (!panel.isConnected) return;
+    const subjects=activeSubjects(state);
+    if (!subjects.length) {
+      const link=element('a','Fach anlegen','button');
+      link.href='#cards';
+      panel.append(element('p','Lege zuerst ein Fach und eine Karte an.'),link);
+      return;
+    }
+    function field(name) {
+      const label=element('label',name), select=element('select');
+      label.append(select);
+      panel.append(label);
+      return select;
+    }
+    const subject=field('Fach'), topic=field('Thema'), size=field('Karten pro Runde');
+    for (const item of subjects) subject.add(new Option(item.name,item.id));
+    if (subjects.some(s=>s.id===preferred.subjectId)) subject.value=preferred.subjectId;
+    for (const n of rules.sizes) size.add(new Option(String(n),String(n)));
+    size.value=String(state.settings.find(s=>s.key==='round-size')?.value ?? rules.defaultSize);
+    const focusLabel=element('label',null,'practice-filter'),focus=element('input');
+    focus.type='checkbox';
+    focus.checked=Boolean(preferred.focused);
+    focusLabel.append(focus,'Schwierige Karten gezielt üben');
+    const info=element('p',null,'muted');
+    info.setAttribute('role','status');
+    const start=button('Lernrunde starten',begin,'primary');
+    panel.append(focusLabel,info,start);
+    const options=()=>({subjectId:subject.value,topicId:topic.value==='all'?undefined:topic.value==='none'?null:topic.value,
+      size:Number(size.value),focused:focus.checked});
+    function update() {
+      const scope=options(), totals=counts(state,scope);
+      const n=prepareRound(state,scope).ids.length;
+      info.textContent=scope.focused ? quantity(totals.difficult,'schwierige Karte fällig','schwierige Karten fällig') : summary(totals);
+      start.disabled=!n;
+      start.textContent=n?'Runde starten · '+quantity(n,'Karte','Karten'):'Gerade keine Karten verfügbar';
+    }
+    function listTopics(selected) {
+      topic.replaceChildren(new Option('Alle Themen','all'),new Option('Ohne Thema','none'));
+      for (const item of activeTopics(state,subject.value)) topic.add(new Option(item.name,item.id));
+      if (selected===null) topic.value='none';
+      else if (selected && [...topic.options].some(o=>o.value===selected)) topic.value=selected;
+      update();
+    }
+    subject.onchange=()=>listTopics();
+    topic.onchange=size.onchange=focus.onchange=update;
+    listTopics(preferred.topicId);
+    async function begin() {
+      const scope=options();
+      const controls=[start,subject,topic,size,focus];
+      controls.forEach(node=>node.disabled=true);
+      try {
+        await rememberSize(scope.size);
+        const snapshot=await subjectTransaction(null,true);
+        if (!panel.isConnected) return;
+        const session=prepareRound(snapshot,scope);
+        if (!session.ids.length) return renderLearning(root,scope);
+        displayRound(root,snapshot,scope,session);
+      } catch(error) {
+        controls.forEach(node=>node.disabled=false);
+        info.textContent=error.message;
+      }
+    }
+  } catch(error) { panel.textContent=error.message; }
+}
+
+function displayRound(root,state,scope,session) {
+  const cards=new Map(state.cards.map(card=>[card.id,card]));
+  const saved=[];
+  let revealed=false, busy=false;
+  document.body.classList.add('studying');
+  // Nur feste Bedienelemente im HTML. Kartentexte und Namen sind reine Textknoten.
+  root.innerHTML=`<div class="study">
+    <div class="study-head"><strong>miau<span>.</span></strong><button id="stop">Beenden</button></div>
+    <div class="study-tags"><b></b><span></span></div>
+    <section><div><i id="bar"></i></div><span id="count" aria-live="polite"></span></section>
+    <article><button id="card"><div id="content"></div></button><button id="hint"></button></article>
+    <footer hidden><button data-rating="again">Nochmal<br>bitte</button><button data-rating="partial">Teils,<br>teils</button><button data-rating="known">Kann ich!</button></footer>
+    <button id="undo">↶ &nbsp; Bewertung zurücknehmen</button>
+    <dialog aria-labelledby="dialog-title"><h2 id="dialog-title"></h2><p></p><div></div></dialog>
+  </div>`;
+  const frame=root.firstElementChild, find=selector=>frame.querySelector(selector);
+  const card=find('#card'), content=find('#content'), dialog=find('dialog');
+  const total=session.ids.length;
+  window.scrollTo(0,0);
+
+  function draw() {
+    const index=saved.length;
+    const item=cards.get(session.ids[index]);
+    find('.study-tags b').textContent=state.subjects.find(s=>s.id===item.subjectId).name;
+    find('.study-tags span').textContent=state.topics.find(t=>t.id===item.topicId)?.name ?? 'Ohne Thema';
+    find('#bar').style.width=(index+1)*100/total+'%';
+    find('#count').textContent='Karte '+(index+1)+' von '+total;
+    card.classList.toggle('back',revealed);
+    content.textContent='';
+    if (revealed) {
+      const answer=element('div',null,'answer');
+      answer.append(element('p',item.backText));
+      content.append(element('small',item.frontText),answer);
+    } else content.textContent=item.frontText;
+    find('#hint').textContent=revealed?'Zurück zur Frage':'Zum Umdrehen tippen';
+    find('footer').hidden=!revealed;
+    find('#undo').disabled=!index;
+    card.scrollTop=0;
+    card.focus({preventScroll:true});
+  }
+  async function commit(change) {
+    if (busy) return;
+    busy=true;
+    try { await change(); }
+    catch(error) { if(frame.isConnected) window.alert(error.message); }
+    finally { busy=false; }
+  }
+  function undo() {
+    if (!saved.length) return;
+    commit(async()=>{
+      await undoRating(session,saved.length-1,saved.at(-1));
+      if (!frame.isConnected) return;
+      saved.pop();
+      dialog.close();
+      revealed=true;
+      draw();
+    });
+  }
+  function finish(done) {
+    if (!frame.isConnected) return;
+    dialog.toggleAttribute('data-finished',done);
+    find('h2').textContent=done?'Runde geschafft!':'Runde beenden?';
+    find('dialog p').textContent=done?'Du hast '+quantity(total,'Karte','Karten')+' bearbeitet.':'Deine bisherigen Bewertungen bleiben gespeichert.';
+    const actions=find('dialog div');
+    const exit=button('Zur Auswahl',()=>{if(!busy) renderLearning(root,scope);});
+    const back=button(done?'Letzte Bewertung zurücknehmen':'Weiterlernen',done?undo:()=>dialog.close());
+    actions.replaceChildren();
+    if (done) {
+      actions.append(exit,back);
+      // Erst anbieten, wenn tatsächlich eine weitere Runde möglich ist.
+      subjectTransaction(null,true).then(snapshot=>{
+        if (!dialog.open || !exit.isConnected) return;
+        if (!prepareRound(snapshot,scope).ids.length) {
+          find('dialog p').append(' Für diese Auswahl ist gerade nichts mehr fällig.');
+          return;
+        }
+        const next=button('Nächste Runde',()=>commit(async()=>{
+          const latest=await subjectTransaction(null,true);
+          if (!frame.isConnected) return;
+          const nextSession=prepareRound(latest,scope);
+          if (nextSession.ids.length) displayRound(root,latest,scope,nextSession);
+          else renderLearning(root,scope);
+        }));
+        next.id='restart';
+        actions.prepend(next);
+      }).catch(()=>{
+        if (exit.isConnected) find('dialog p').append(' Bitte öffne die Auswahl erneut.');
+      });
+    } else {
+      back.id='restart';
+      actions.append(back,exit);
+    }
+    dialog.oncancel=event=>{if(done || busy) event.preventDefault();};
+    dialog.showModal();
+  }
+  find('#stop').onclick=()=>{if(!busy) finish(false);};
+  find('#undo').onclick=undo;
+  card.onclick=find('#hint').onclick=()=>{if(!busy){revealed=!revealed;draw();}};
+  for (const rating of frame.querySelectorAll('[data-rating]')) {
+    rating.onclick=()=>{
+      if (!revealed || dialog.open || saved.length>=total) return;
+      commit(async()=>{
+        const event=await rateCard(session,saved.length,rating.dataset.rating);
+        if (!frame.isConnected) return;
+        saved.push(event);
+        revealed=false;
+        if (saved.length===total) finish(true);
+        else draw();
+      });
+    };
+  }
+  draw();
+}

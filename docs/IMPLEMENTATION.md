@@ -41,3 +41,19 @@ Sicherungsformat 1, Schema 1; nur Textkarten, Bilder werden abgelehnt. Alle sech
 
 ## 0.2.2.6
 0.2.2.5 vollständig praktisch abgenommen (10/10). Katzenauftritt: fixed, Position aus VisualViewport und tatsächlicher Navigationskante; ResizeObserver sowie Scroll-/Resize-Ereignisse werden beim Entfernen bereinigt. Bei ausgeblendeter Navigation gilt der sichtbare Viewport. Drei Sekunden, unveränderte Bewegungsdefinitionen (längere Animationen können beim Entfernen enden). Dateinamen aus exportedAt in lokaler Zeit, mit Sekunden und Millisekunden; JSON-Zeitpunkt bleibt UTC. 53 Node-Tests und isolierte Layouttests bei 320×568, 390×844, 1280×900 bestanden. Browserintegration blockiert durch ERR_BLOCKED_BY_ADMINISTRATOR; tatsächliches iPhone-Viewport-, Update- und Offline-Verhalten erneut praktisch prüfen. Keine Migration oder neue Laufzeitabhängigkeit.
+## 0.3.0-beta.1 – 21.12.2026
+
+- Lernplanung, zentrale Parameter, lokale Historie und Prüfungstermin als optionaler Eingang.
+- Schema und Sicherungsformat 2 mit Übernahme von Version 1. Vor dem Update sichern.
+- Offline-Cache erweitert, Browserprüfungen aktualisiert. Details in docs/BETA-1.md.
+- Lernansicht weiterhin Demo. Abnahme am echten iPhone offen.
+
+## 0.3.0-beta.2 – 21.12.2026
+
+- Lernansicht gemäß Studie 02 anstelle der Beispielkarte. Getrennte Anzeige neuer Karten und fälliger Wiederholungen.
+- Auswahl von Fach, Thema und Rundengröße mit optionalem Fokus auf schwierige Karten.
+- Sofortiges Speichern, Rücknahme einschließlich letzter Bewertung, Abbruch und freiwillige Folgerunde.
+- Regeln und Sicherungsprüfung um die Rundengröße ergänzt. Datenbankschema 2 bleibt erhalten.
+- Neue Module und CSS im Offline-Cache. 71 Node-Tests, Chromium-Integration und Update bestanden. iPhone-Prüfung offen.
+
+js/ui/learning-view.js übernimmt die Auswahl, die aktive Ansicht und den Dialog. Dynamische Texte gelangen nur über Textknoten in die Ansicht. CSS liegt in css/learning.css. js/learning/session.js hält die fachlichen Änderungen getrennt. undoRating prüft Runde, Position, Zeitpunkt und Bewertung und entfernt nur den letzten Eintrag in einer Transaktion. Ohne älteren Eintrag wird die Karte wieder neu. Die Konfiguration bleibt in js/learning/config.js.
