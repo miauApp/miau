@@ -75,3 +75,6 @@ Fachansicht: „Meine Fächer“ mit Pfeil auf Hellgrau (#E5E7EB), daneben Fachn
 
 ## Ergänzung 0.2.2.4
 Katzenlabor 06 integriert: `js/cat-art.js` (SVG), `js/cat-motion.js` (Bewegungen), `js/cat.js` (Lebenszyklus), `js/content/messages.js` (81 Sprüche). Startseite, lokale Ressourcen, keine Datenbankmigration. Abnahme und offene Prüfungen: docs/ABNAHME-0.2.2.4.md.
+
+## Korrektur 0.2.2.6
+Katzenauftritt nach jeder fünften neu erstellten Karte: drei Sekunden unten rechts im sichtbaren Bereich, oberhalb der Navigation, ohne Eingaben zu blockieren. Startkatze und übriges Design unverändert.

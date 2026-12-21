@@ -38,3 +38,6 @@ Katzenlabor 06 integriert: `js/cat-art.js` (SVG), `js/cat-motion.js` (Bewegungen
 
 ## 0.2.2.5
 Sicherungsformat 1, Schema 1; nur Textkarten, Bilder werden abgelehnt. Alle sechs Stores in einer Transaktion gelesen bzw. ersetzt. JSON-Datei im Klartext, maximal 20 MB beim Import. Download kann nicht als gespeichert verifiziert werden; Nutzerbestätigung erforderlich. Zähler für neue Karten in settings, keine Migration. Katze auf Startseite unverändert, kurzer Auftritt nach jedem fünften erfolgreichen Neuerstellen. Browser-/iPhone- und echter IndexedDB-Rundlauftest noch offen.
+
+## 0.2.2.6
+0.2.2.5 vollständig praktisch abgenommen (10/10). Katzenauftritt: fixed, Position aus VisualViewport und tatsächlicher Navigationskante; ResizeObserver sowie Scroll-/Resize-Ereignisse werden beim Entfernen bereinigt. Bei ausgeblendeter Navigation gilt der sichtbare Viewport. Drei Sekunden, unveränderte Bewegungsdefinitionen (längere Animationen können beim Entfernen enden). Dateinamen aus exportedAt in lokaler Zeit, mit Sekunden und Millisekunden; JSON-Zeitpunkt bleibt UTC. 53 Node-Tests und isolierte Layouttests bei 320×568, 390×844, 1280×900 bestanden. Browserintegration blockiert durch ERR_BLOCKED_BY_ADMINISTRATOR; tatsächliches iPhone-Viewport-, Update- und Offline-Verhalten erneut praktisch prüfen. Keine Migration oder neue Laufzeitabhängigkeit.

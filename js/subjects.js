@@ -1,4 +1,4 @@
-import { subjectTransaction } from './database.js?v=0.2.2.5';
+import { subjectTransaction } from './database.js?v=0.2.2.6';
 export const icons = {'book':'Buch','math':'Mathematik','globe':'Geografie','leaf':'Biologie','language':'Sprache','music':'Musik','science':'Naturwissenschaft','sport':'Sport','history':'Geschichte','art':'Kunst','computer':'Informatik'};
 export function activeSubjects(state) {
   const deleted = new Set(state.trash.filter(item => item.rootType === 'subject').map(item => item.rootId));

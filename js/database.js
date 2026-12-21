@@ -1,4 +1,4 @@
-import {createNumberAllocator,migrateNumbers} from './card-numbers.js?v=0.2.2.5';
+import {createNumberAllocator,migrateNumbers} from './card-numbers.js?v=0.2.2.6';
 // Die Datenbank ist unabhängig vom Offline-Cache. Migrationen nur ergänzend durchführen.
 const stores = {subjects:'id', topics:'id', cards:'id', images:'id', trash:'id', settings:'key'};
 let connection;

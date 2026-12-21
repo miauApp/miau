@@ -1,6 +1,6 @@
-import {subjectTransaction} from './database.js?v=0.2.2.5';
-import {activeSubjects} from './subjects.js?v=0.2.2.5';
-import {activeTopics} from './topics.js?v=0.2.2.5';
+import {subjectTransaction} from './database.js?v=0.2.2.6';
+import {activeSubjects} from './subjects.js?v=0.2.2.6';
+import {activeTopics} from './topics.js?v=0.2.2.6';
 
 // Gelöschte Eltern verbergen ihre Karten, ohne deren Identität zu verändern.
 export function activeCards(state, subjectId, topicId = undefined) {

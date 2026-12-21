@@ -1,3 +1,11 @@
+## 0.2.2.6 – 21.12.2026
+- Katzenauftritt nach jeder fünften neuen Karte unten rechts, oberhalb der Navigation, unabhängig von Seiten-Scrolling; sichtbarer Viewport berücksichtigt.
+- Auftrittsdauer drei Sekunden; Startkatze und Bewegungsdefinitionen unverändert.
+- Sicherung und Vorsicherung mit lokalem Datum und Uhrzeit am Anfang; Sekunden und Millisekunden bleiben zur Unterscheidung erhalten.
+- Cache und Modulreferenzen aktualisiert; Datenbankschema und Sicherungsformat unverändert.
+- Vorgänger 0.2.2.5: 10/10 Praxistests bestanden. 53 Node-Tests und drei isolierte Layoutprüfungen für 0.2.2.6 bestanden; Browserintegration blockiert, iPhone-Abnahme offen.
+- Danach 0.3.0 Lernfunktion; Foto- und Spracheingabe zurückgestellt.
+
 ## 0.2.2.4 – 19.12.2026
 - Freigegebene Katze mit 14 Bewegungen, Ruhephasen, Antippen und 81 Sprüchen integriert.
 - Hintergrund und reduzierte Bewegung berücksichtigt; Offline-Cache erweitert.

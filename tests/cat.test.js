@@ -14,3 +14,12 @@ test('Alle 14 Bewegungen besitzen Dauer und vorhandene SVG-Ziele',()=>{
  assert.equal(Object.keys(moves).length,14);
  for(const [name,tracks] of Object.entries(moves)){assert.ok(durations[name]>0);for(const [id] of tracks)assert.ok(catArt.includes(`id="${id}"`));}
 });
+
+import {celebrationDuration,celebrationInsets} from '../js/cat.js';
+test('Kartenauftritt dauert drei Sekunden',()=>assert.equal(celebrationDuration,3000));
+test('Kartenauftritt bleibt über der Navigation',()=>{
+ assert.deepEqual(celebrationInsets({offsetTop:0,offsetLeft:0,width:390,height:844},760,390,844),{right:12,bottom:96});
+});
+test('Kartenauftritt folgt sichtbarem Bereich bei Tastatur und Scrollversatz',()=>{
+ assert.deepEqual(celebrationInsets({offsetTop:120,offsetLeft:0,width:390,height:400},Infinity,390,844),{right:12,bottom:336});
+});

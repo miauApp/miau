@@ -1,4 +1,4 @@
-# miau. – Version 0.2.2.4
+# miau. – Version 0.2.2.6
 Testversion mit Fächer-, Themen- und Textkartenverwaltung, Phase 2. Keine produktive Lern-App.
 
 ## Am PC starten
@@ -32,3 +32,6 @@ Siehe [Abnahme](docs/ABNAHME-0.2.2.4.md). Katze auf der Startseite; keine Datenb
 
 ### Version 0.2.2.5
 Einstellungen → Datensicherung: JSON herunterladen oder nach bestätigter Vorsicherung wiederherstellen. Sicherungen privat aufbewahren. Vor Nutzung mit echten Daten den Rundlauf auf dem iPhone mit Testkarten prüfen. Fotos und separate Spracheingabe sind zurückgestellt.
+
+## Version 0.2.2.6
+Vorgänger 0.2.2.5: 10/10 Praxistests bestanden, einschließlich Offline-Test (Nutzerin, 21.12.2026). Katzenauftritt unten rechts oberhalb der Navigation, drei Sekunden; Sicherungsnamen beginnen mit lokalem Datum und Uhrzeit. Schema und Sicherungsformat unverändert. 53 Node-Tests und drei isolierte Layoutprüfungen bestanden; vollständige Browserintegration blockiert. Neue praktische Abnahme: [Checkliste](docs/ABNAHME-0.2.2.6.md). Nächster Schritt 0.3.0 Lernfunktion; Foto- und Spracheingabe zurückgestellt.

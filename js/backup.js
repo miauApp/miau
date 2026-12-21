@@ -1,4 +1,4 @@
-import {openDatabase} from './database.js?v=0.2.2.5';
+import {openDatabase} from './database.js?v=0.2.2.6';
 const names=['subjects','topics','cards','images','trash','settings'];
 const validText=v=>typeof v==='string'&&v.trim().length>0;
 const integer=v=>Number.isSafeInteger(v)&&v>=0;
@@ -30,4 +30,12 @@ export async function readBackup(){
 export async function restoreBackup(file){
   const data=validateBackup(file),db=await openDatabase();
   return new Promise((resolve,reject)=>{const tx=db.transaction(names,'readwrite');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error||new Error('Wiederherstellung abgebrochen.'));try{for(const n of names){const store=tx.objectStore(n);store.clear();for(const row of data[n])store.add(row);}}catch(error){tx.abort();reject(error);}});
+}
+
+// Lokale Uhrzeit, mit Sekunden und Millisekunden zur Unterscheidung naher Exporte.
+export function backupFilename(date = new Date(), precaution = false) {
+  const pad = (value, length = 2) => String(value).padStart(length, '0');
+  const day = `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`;
+  const time = `${pad(date.getHours())}-${pad(date.getMinutes())}-${pad(date.getSeconds())}-${pad(date.getMilliseconds(),3)}`;
+  return `${day}_${time}_miau-${precaution?'vorsicherung':'sicherung'}.json`;
 }

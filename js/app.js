@@ -1,9 +1,9 @@
-import {mountCat,clearCelebration} from './cat.js?v=0.2.2.5';
-import {setupUpdates} from './updates.js?v=0.2.2.5';
-import {renderCreate} from './ui/cards-view.js?v=0.2.2.5';
-import { renderSubjects } from './ui/subjects-view.js?v=0.2.2.5';
-import { resolveRoute, renderNavigation } from './ui/navigation.js?v=0.2.2.5';
-import { views } from './ui/views.js?v=0.2.2.5';
+import {mountCat,clearCelebration} from './cat.js?v=0.2.2.6';
+import {setupUpdates} from './updates.js?v=0.2.2.6';
+import {renderCreate} from './ui/cards-view.js?v=0.2.2.6';
+import { renderSubjects } from './ui/subjects-view.js?v=0.2.2.6';
+import { resolveRoute, renderNavigation } from './ui/navigation.js?v=0.2.2.6';
+import { views } from './ui/views.js?v=0.2.2.6';
 const view = document.querySelector('#view');
 let disposeCat = () => {};
 function render() {

@@ -22,6 +22,13 @@ with sync_playwright() as p:
         assert page.locator('.subject-overview-panel .subject-symbol').evaluate('(e)=>getComputedStyle(e).backgroundColor') == 'rgb(249, 223, 224)'
         assert page.locator('.subject-overview-panel .subject-symbol').evaluate('(e)=>getComputedStyle(e).color') == 'rgb(121, 83, 110)'
         assert page.locator('.subject-heading').bounding_box()['x'] >= page.locator('.context-back').bounding_box()['x'] + page.locator('.context-back').bounding_box()['width']
+        page.set_content(f'<style>{css}</style><main style="height:2400px"></main><nav id="navigation"><a>Start</a><a>Fächer</a><a>Erstellen</a><a>Statistik</a></nav><aside class="mascot mascot-celebration">Katze</aside>')
+        page.evaluate("document.querySelector('.mascot-celebration').style.bottom = (innerHeight-document.querySelector('nav').getBoundingClientRect().top+12)+'px'")
+        before = page.locator('.mascot-celebration').bounding_box()
+        page.evaluate('scrollTo(0,1000)')
+        assert page.locator('.mascot-celebration').bounding_box() == before
+        assert before['y'] + before['height'] <= page.locator('nav').bounding_box()['y']
+        assert abs(before['x'] + before['width'] - (width-12)) < 1
         print(f'OK: {width} × {height}')
         page.close()
     browser.close()

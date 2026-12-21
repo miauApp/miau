@@ -1,6 +1,6 @@
-import {catArt} from './cat-art.js?v=0.2.2.5';
-import {moves,durations,createMotion} from './cat-motion.js?v=0.2.2.5';
-import {createMessagePicker} from './content/messages.js?v=0.2.2.5';
+import {catArt} from './cat-art.js?v=0.2.2.6';
+import {moves,durations,createMotion} from './cat-motion.js?v=0.2.2.6';
+import {createMessagePicker} from './content/messages.js?v=0.2.2.6';
 const pick = createMessagePicker();
 let opened = false;
 export function mountCat(root, celebration=false) {
@@ -49,12 +49,45 @@ export function mountCat(root, celebration=false) {
 export function savedMessage(){return pick('saved');}
 
 // Ein kurzer Auftritt bleibt unabhängig von der Navigation und blockiert keine Eingabe.
+export const celebrationDuration = 3000;
+
+// Koordinaten relativ zum Layout-Viewport, auch bei eingeblendeter Tastatur.
+export function celebrationInsets(viewport, navigationTop, layoutWidth, layoutHeight) {
+  const visibleBottom = viewport.offsetTop + viewport.height;
+  const bottom = Math.min(visibleBottom, navigationTop);
+  return {right: Math.max(12, layoutWidth - viewport.offsetLeft - viewport.width + 12),
+    bottom: Math.max(12, layoutHeight - bottom + 12)};
+}
 let dismissCelebration=()=>{};
 export function clearCelebration(){dismissCelebration();}
 export function celebrateSaved(){
   dismissCelebration();
   const root=document.createElement('aside');root.className='mascot mascot-celebration';
   document.body.append(root);const dispose=mountCat(root,true);
-  const timer=setTimeout(()=>dismissCelebration(),5000);
-  dismissCelebration=()=>{clearTimeout(timer);dispose();root.remove();};
+  const viewport=window.visualViewport;
+  const nav=document.querySelector('#navigation');
+  function position(){
+    const visible=viewport||{offsetTop:0,offsetLeft:0,width:window.innerWidth,height:window.innerHeight};
+    const rect=nav?.getBoundingClientRect();
+    const navTop=rect?.height && rect.top>=visible.offsetTop ? rect.top : Infinity;
+    const insets=celebrationInsets(visible,navTop,window.innerWidth,window.innerHeight);
+    root.style.right=`${insets.right}px`;
+    root.style.bottom=`${insets.bottom}px`;
+  }
+  const observer=new ResizeObserver(position);
+  if(nav)observer.observe(nav);
+  viewport?.addEventListener('resize',position);
+  viewport?.addEventListener('scroll',position);
+  window.addEventListener('resize',position);
+  window.addEventListener('scroll',position);
+  position();
+  const timer=setTimeout(()=>dismissCelebration(),celebrationDuration);
+  dismissCelebration=()=>{
+    clearTimeout(timer);observer.disconnect();
+    viewport?.removeEventListener('resize',position);
+    viewport?.removeEventListener('scroll',position);
+    window.removeEventListener('resize',position);
+    window.removeEventListener('scroll',position);
+    dispose();root.remove();dismissCelebration=()=>{};
+  };
 }

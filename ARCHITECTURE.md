@@ -98,3 +98,6 @@ Reines UI-Update; Datenbankschema, Datenoperationen und Update-Mechanismus unver
 
 ## Ergänzung 0.2.2.4
 Katzenlabor 06 integriert: `js/cat-art.js` (SVG), `js/cat-motion.js` (Bewegungen), `js/cat.js` (Lebenszyklus), `js/content/messages.js` (81 Sprüche). Startseite, lokale Ressourcen, keine Datenbankmigration. Abnahme und offene Prüfungen: docs/ABNAHME-0.2.2.4.md.
+
+## Korrektur 0.2.2.6
+Katzenauftritt verwendet die sichtbare Viewport-Geometrie und Navigationskante; Listener werden nach drei Sekunden bereinigt. Sicherungsdateinamen werden zentral in backup.js gebildet; Format und Datenbank unverändert.

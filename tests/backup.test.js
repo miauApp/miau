@@ -8,3 +8,11 @@ test('Unbekannte Versionen werden abgelehnt',()=>{const f=fixture();f.formatVers
 test('Fehlende Eltern werden abgelehnt',()=>{const f=fixture();f.data.subjects=[];assert.throws(()=>validateBackup(f));});
 test('Doppelte IDs werden abgelehnt',()=>{const f=fixture();f.data.cards.push(f.data.cards[0]);assert.throws(()=>validateBackup(f));});
 test('Ungültiger Zähler wird abgelehnt',()=>{const f=fixture();f.data.settings[0].value=-1;assert.throws(()=>validateBackup(f));});
+
+import {backupFilename} from '../js/backup.js';
+test('Sicherung beginnt mit lokalem Datum und Uhrzeit',()=>{
+ assert.equal(backupFilename(new Date(2026,0,2,3,4,5,6)),'2026-01-02_03-04-05-006_miau-sicherung.json');
+});
+test('Vorsicherung ist eindeutig benannt',()=>{
+ assert.equal(backupFilename(new Date(2026,11,21,7,17,0),true),'2026-12-21_07-17-00-000_miau-vorsicherung.json');
+});

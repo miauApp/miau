@@ -50,3 +50,6 @@ Katzenlabor 06 integriert: `js/cat-art.js` (SVG), `js/cat-motion.js` (Bewegungen
 
 ## Aktualisierung 0.2.2.5
 0.2.2.5: Katzenanpassungen und Sicherung/Wiederherstellung für Textkarten. Danach 0.3 Lernfunktion, 0.4 Klassenarbeiten, 0.5 Statistik, 0.6 Kartenimport, 1.0 Alltagsversion. Fotos, gesonderte Spracheingabe, erweiterte Suche, Sammelbearbeitung und Erinnerungen zurückgestellt.
+
+## Aktualisierung 0.2.2.6 – 21.12.2026
+0.2.2.5: 10/10 Praxistests bestanden. 0.2.2.6: Katzenposition, Dauer, Sicherungsnamen; praktische Abschlussprüfung offen. Anschließend 0.3.0 mit Lernfunktion. Foto- und gesonderte Spracheingabe vorerst zurückgestellt.
