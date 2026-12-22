@@ -1,7 +1,8 @@
-import {subjectTransaction} from '../database.js?v=0.3.0-beta.2';
-import {activeCards} from '../cards.js?v=0.3.0-beta.2';
-import {evaluate,planRound,localDay,available} from './scheduler.js?v=0.3.0-beta.2';
-import {rules} from './config.js?v=0.3.0-beta.2';
+import {completeRound} from './motivation.js?v=0.3.0-beta.3';
+import {subjectTransaction} from '../database.js?v=0.3.0-beta.3';
+import {activeCards} from '../cards.js?v=0.3.0-beta.3';
+import {evaluate,planRound,localDay,available} from './scheduler.js?v=0.3.0-beta.3';
+import {rules} from './config.js?v=0.3.0-beta.3';
 
 // Die letzte Leistung wird je Lernbereich ermittelt. Die globale Nummer verhindert doppelte Bewertungen.
 export function prepareRound(state, {subjectId,topicId,...options}) {
@@ -36,7 +37,12 @@ export async function rateCard(session,index,rating,seconds=0,at=new Date()) {
       throw new Error('Die Runde hat sich geändert.');
     const events=state.learning.find(row=>row.id===id)?.events ?? [];
     saved=evaluate(events,{rating,round:session.round,short:session.short,seconds,at});
-    learning.put({id,events:[...events,saved]});
+    const row={id,events:[...events,saved]};
+    if (index===session.ids.length-1) {
+      const learningRows=state.learning.filter(item=>item.id!==id).concat(row);
+      saved.reaction=completeRound({...state,learning:learningRows},session,saved);
+    }
+    learning.put(row);
   },true);
   return saved;
 }

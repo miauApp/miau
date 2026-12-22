@@ -1,9 +1,21 @@
-import {subjectTransaction} from '../database.js?v=0.3.0-beta.2';
-import {activeSubjects} from '../subjects.js?v=0.3.0-beta.2';
-import {activeTopics} from '../topics.js?v=0.3.0-beta.2';
-import {counts,prepareRound,rateCard,rememberSize,undoRating} from '../learning/session.js?v=0.3.0-beta.2';
-import {rules} from '../learning/config.js?v=0.3.0-beta.2';
-import {element,button} from './elements.js?v=0.3.0-beta.2';
+import {recommendation,studyClock} from '../learning/motivation.js?v=0.3.0-beta.3';
+import {mountCat} from '../cat.js?v=0.3.0-beta.3';
+
+function advice(state,scope) {
+  const {rounds,daily,total}=recommendation(state,scope);
+  if (total>=rules.dailySeconds) return 'Tagesziel geschafft! Du kannst freiwillig weiterlernen.';
+  if (!rounds) return '';
+  const count=n=>quantity(n,'Runde','Runden');
+  return daily>rounds ? 'Heute noch etwa '+count(daily)+', davon jetzt '+count(rounds)+'.' :
+    'Für heute empfehlen wir noch etwa '+count(rounds)+'.';
+}
+
+import {subjectTransaction} from '../database.js?v=0.3.0-beta.3';
+import {activeSubjects} from '../subjects.js?v=0.3.0-beta.3';
+import {activeTopics} from '../topics.js?v=0.3.0-beta.3';
+import {counts,prepareRound,rateCard,rememberSize,undoRating} from '../learning/session.js?v=0.3.0-beta.3';
+import {rules} from '../learning/config.js?v=0.3.0-beta.3';
+import {element,button} from './elements.js?v=0.3.0-beta.3';
 
 const quantity=(n,one,many)=>n+' '+(n===1?one:many);
 const summary=({due,fresh})=>quantity(due,'Wiederholung fällig','Wiederholungen fällig')+
@@ -58,6 +70,7 @@ export async function renderLearning(root,preferred={}) {
       const scope=options(), totals=counts(state,scope);
       const n=prepareRound(state,scope).ids.length;
       info.textContent=scope.focused ? quantity(totals.difficult,'schwierige Karte fällig','schwierige Karten fällig') : summary(totals);
+      if (n) info.append(element('span',advice(state,scope),'learning-advice'));
       start.disabled=!n;
       start.textContent=n?'Runde starten · '+quantity(n,'Karte','Karten'):'Gerade keine Karten verfügbar';
     }
@@ -108,6 +121,29 @@ function displayRound(root,state,scope,session) {
   const frame=root.firstElementChild, find=selector=>frame.querySelector(selector);
   const card=find('#card'), content=find('#content'), dialog=find('dialog');
   const total=session.ids.length;
+  const clock=studyClock();
+  let dismissCat=()=>{}, shown=false;
+  function syncClock() {
+    if (document.hidden || dialog.open || busy || !frame.isConnected) clock.pause();
+    else clock.resume();
+  }
+  document.addEventListener('visibilitychange',syncClock);
+  window.addEventListener('pagehide',clock.pause);
+  window.addEventListener('pageshow',syncClock);
+  frame.addEventListener('pointerdown',clock.touch);
+  frame.addEventListener('keydown',clock.touch);
+  card.addEventListener('scroll',clock.touch,true);
+  const observer=new MutationObserver(()=>{
+    if (frame.isConnected) return;
+    observer.disconnect();
+    dismissCat();
+    document.removeEventListener('visibilitychange',syncClock);
+    window.removeEventListener('pagehide',clock.pause);
+    window.removeEventListener('pageshow',syncClock);
+  });
+  observer.observe(root,{childList:true});
+  dialog.onclose=()=>{dismissCat(); syncClock();};
+  syncClock();
   window.scrollTo(0,0);
 
   function draw() {
@@ -133,16 +169,17 @@ function displayRound(root,state,scope,session) {
   async function commit(change) {
     if (busy) return;
     busy=true;
+    clock.pause();
     try { await change(); }
     catch(error) { if(frame.isConnected) window.alert(error.message); }
-    finally { busy=false; }
+    finally { busy=false; syncClock(); }
   }
   function undo() {
     if (!saved.length) return;
     commit(async()=>{
       await undoRating(session,saved.length-1,saved.at(-1));
       if (!frame.isConnected) return;
-      saved.pop();
+      clock.reset(saved.pop().seconds);
       dialog.close();
       revealed=true;
       draw();
@@ -150,22 +187,47 @@ function displayRound(root,state,scope,session) {
   }
   function finish(done) {
     if (!frame.isConnected) return;
+    clock.pause();
+    dismissCat();
+    dialog.querySelector('aside')?.remove();
     dialog.toggleAttribute('data-finished',done);
     find('h2').textContent=done?'Runde geschafft!':'Runde beenden?';
-    find('dialog p').textContent=done?'Du hast '+quantity(total,'Karte','Karten')+' bearbeitet.':'Deine bisherigen Bewertungen bleiben gespeichert.';
+    find('dialog > p').textContent=done?'Du hast '+quantity(total,'Karte','Karten')+' bearbeitet.':'Deine bisherigen Bewertungen bleiben gespeichert.';
     const actions=find('dialog div');
     const exit=button('Zur Auswahl',()=>{if(!busy) renderLearning(root,scope);});
     const back=button(done?'Letzte Bewertung zurücknehmen':'Weiterlernen',done?undo:()=>dialog.close());
     actions.replaceChildren();
     if (done) {
+      const last=saved.at(-1);
+      const note=find('dialog > p');
+      const paused=saved.filter(e=>e.pausedOn===last.day).length;
+      if (paused) note.append(' '+quantity(paused,'Karte pausiert','Karten pausieren')+' bis morgen.');
+      if (last.goalReached) note.append(' Tagesziel geschafft! Für heute reicht’s.');
+      else if (last.breakOffered) note.append(' Zeit für eine Pause? Du kannst auch weiterlernen.');
+      if (last.reaction && !shown) {
+        shown=true;
+        const cat=element('aside',null,'mascot');
+        note.before(cat);
+        dismissCat=mountCat(cat,last.reaction);
+        const level=['small','medium','large'].indexOf(last.reaction);
+        if (level>=0) note.append(' Heute schon '+rules.milestones[level]+' Antworten!');
+        if (last.reaction==='first') note.append(' Eine knifflige Karte geknackt!');
+        if (last.reaction==='secure') note.append(' Eine knifflige Karte wieder gewusst!');
+        if (last.reaction==='all') note.append(' Alle Karten dieser Auswahl einmal bearbeitet!');
+      }
+      if (last.breakOffered || last.goalReached) {
+        exit.textContent=last.goalReached?'Für heute fertig':'Pause machen';
+        exit.id='restart';
+      }
       actions.append(exit,back);
       // Erst anbieten, wenn tatsächlich eine weitere Runde möglich ist.
       subjectTransaction(null,true).then(snapshot=>{
         if (!dialog.open || !exit.isConnected) return;
         if (!prepareRound(snapshot,scope).ids.length) {
-          find('dialog p').append(' Für diese Auswahl ist gerade nichts mehr fällig.');
+          if (!last.goalReached && !last.breakOffered) find('dialog > p').append(' Für diese Auswahl ist gerade nichts mehr fällig.');
           return;
         }
+        if (!last.goalReached && !last.breakOffered) note.append(' '+advice(snapshot,scope));
         const next=button('Nächste Runde',()=>commit(async()=>{
           const latest=await subjectTransaction(null,true);
           if (!frame.isConnected) return;
@@ -173,10 +235,10 @@ function displayRound(root,state,scope,session) {
           if (nextSession.ids.length) displayRound(root,latest,scope,nextSession);
           else renderLearning(root,scope);
         }));
-        next.id='restart';
-        actions.prepend(next);
+        if (last.breakOffered || last.goalReached) exit.after(next);
+        else { next.id='restart'; actions.prepend(next); }
       }).catch(()=>{
-        if (exit.isConnected) find('dialog p').append(' Bitte öffne die Auswahl erneut.');
+        if (exit.isConnected) find('dialog > p').append(' Bitte öffne die Auswahl erneut.');
       });
     } else {
       back.id='restart';
@@ -192,7 +254,8 @@ function displayRound(root,state,scope,session) {
     rating.onclick=()=>{
       if (!revealed || dialog.open || saved.length>=total) return;
       commit(async()=>{
-        const event=await rateCard(session,saved.length,rating.dataset.rating);
+        const event=await rateCard(session,saved.length,rating.dataset.rating,clock.read());
+        clock.reset();
         if (!frame.isConnected) return;
         saved.push(event);
         revealed=false;

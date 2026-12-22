@@ -1,10 +1,10 @@
-import {renderLearning,showCounts} from './ui/learning-view.js?v=0.3.0-beta.2';
-import {mountCat,clearCelebration} from './cat.js?v=0.3.0-beta.2';
-import {setupUpdates} from './updates.js?v=0.3.0-beta.2';
-import {renderCreate} from './ui/cards-view.js?v=0.3.0-beta.2';
-import { renderSubjects } from './ui/subjects-view.js?v=0.3.0-beta.2';
-import { resolveRoute, renderNavigation } from './ui/navigation.js?v=0.3.0-beta.2';
-import { views } from './ui/views.js?v=0.3.0-beta.2';
+import {renderLearning,showCounts} from './ui/learning-view.js?v=0.3.0-beta.3';
+import {mountCat,clearCelebration} from './cat.js?v=0.3.0-beta.3';
+import {setupUpdates} from './updates.js?v=0.3.0-beta.3';
+import {renderCreate} from './ui/cards-view.js?v=0.3.0-beta.3';
+import { renderSubjects } from './ui/subjects-view.js?v=0.3.0-beta.3';
+import { resolveRoute, renderNavigation } from './ui/navigation.js?v=0.3.0-beta.3';
+import { views } from './ui/views.js?v=0.3.0-beta.3';
 const view = document.querySelector('#view');
 let disposeCat = () => {};
 function render() {

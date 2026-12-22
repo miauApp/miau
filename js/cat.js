@@ -1,8 +1,8 @@
-import {catArt} from './cat-art.js?v=0.3.0-beta.2';
-import {moves,durations,createMotion} from './cat-motion.js?v=0.3.0-beta.2';
-import {createMessagePicker} from './content/messages.js?v=0.3.0-beta.2';
+import {catArt} from './cat-art.js?v=0.3.0-beta.3';
+import {moves,durations,createMotion} from './cat-motion.js?v=0.3.0-beta.3';
+import {createMessagePicker,rewards} from './content/messages.js?v=0.3.0-beta.3';
 const pick = createMessagePicker();
-let opened = false;
+let opened = false, previousReward;
 export function mountCat(root, celebration=false) {
   if (!root) return () => {};
   root.innerHTML = catArt + '<p class="mascot-speech" aria-live="polite"></p>';
@@ -19,7 +19,7 @@ export function mountCat(root, celebration=false) {
   }
   function schedule() {
     clearTimeout(timer);
-    if(disposed || document.hidden || reduced.matches) return;
+    if(typeof celebration==='string' || disposed || document.hidden || reduced.matches) return;
     timer=setTimeout(()=>{
       const names=Object.keys(moves).filter(n=>n!=='Schockreaktion'||Math.random()<.25);
       if(Math.random()<.12) speech.textContent=pick('idle');
@@ -37,6 +37,14 @@ export function mountCat(root, celebration=false) {
   }
   function tap(){if(document.hidden)return;speech.textContent=pick('tap');lastTap=choose(Object.keys(moves).filter(name=>name!==lastTap));play(lastTap);}
   function visibility(){stop();schedule();}
+  if (typeof celebration==='string') {
+    const [names,lines]=rewards[celebration];
+    speech.textContent=previousReward=choose(lines.filter(line=>line!==previousReward));
+    $('cat').setAttribute('aria-hidden','true');
+    $('cat').removeAttribute('tabindex');
+    play(choose(names));
+    return ()=>{disposed=true;stop();};
+  }
   $('cat').addEventListener('click',tap);
   $('cat').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap();}});
   document.addEventListener('visibilitychange',visibility);

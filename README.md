@@ -1,5 +1,5 @@
-# miau. – 0.3.0-beta.2
-Lernrunden mit echten Textkarten. Vor dem direkten Update von 0.2.2.6 eine Sicherung erstellen und prüfen. [Anleitung und iPhone-Prüfliste](docs/BETA-2.md). Die neue Datenbank lässt sich mit 0.2.2.6 nicht mehr öffnen.
+# miau. – 0.3.0-beta.3
+Vor dem Update von Beta 2 eine private Sicherung erstellen. [Anleitung und iPhone-Prüfliste](docs/BETA-3.md).
 
 ## Am PC starten
 1. ZIP vollständig entpacken.
@@ -8,7 +8,7 @@ Lernrunden mit echten Textkarten. Vor dem direkten Update von 0.2.2.6 eine Siche
 Unter Windows kann alternativ `py -m http.server 8000` funktionieren. Ein Doppelklick auf index.html genügt wegen ES-Modulen und Service Worker nicht.
 
 ## iPhone
-Den Inhalt des Ordners über einen statischen HTTPS-Host bereitstellen, etwa GitHub Pages. In Safari öffnen, Teilen → Zum Home-Bildschirm. Nach erfolgreicher Cache-Installation Flugmodus testen. Kein echtes Lernmaterial eingeben. Der aktuelle Prüfstand steht in docs/BETA-2.md.
+Den Inhalt des Ordners über einen statischen HTTPS-Host bereitstellen, etwa GitHub Pages. In Safari öffnen, Teilen → Zum Home-Bildschirm. Nach erfolgreicher Cache-Installation Flugmodus testen. Regelmäßig privat sichern. Der aktuelle Prüfstand steht in docs/BETA-3.md.
 
 ## Tests
 Node.js (ab 20): `npm ci`, anschließend `npm test`. Optionaler Browser-Test: Python mit Playwright und installiertem Chromium, `python tests/browser_test.py`; alternativ Umgebungsvariable CHROMIUM_PATH setzen. Der Browser-Test ist keine Laufzeitabhängigkeit.

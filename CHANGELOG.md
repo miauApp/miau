@@ -1,3 +1,10 @@
+## 0.3.0-beta.3 – 22.12.2026
+
+- Aktive Lernzeit, Empfehlungen nach Thema, freiwillige Pausen und Tagesabschluss.
+- Bestehende Katzenanimationen bei Fortschritten und Meilensteinen.
+- Offline-Cache und Sicherungsprüfung erweitert. Datenbankschema 2 bleibt erhalten.
+- Abnahme und Grenzen in docs/BETA-3.md.
+
 ## 0.3.0-beta.2 – 21.12.2026
 
 - Lernansicht gemäß Studie 02 anstelle der Beispielkarte. Getrennte Anzeige neuer Karten und fälliger Wiederholungen.

@@ -57,3 +57,11 @@ Sicherungsformat 1, Schema 1; nur Textkarten, Bilder werden abgelehnt. Alle sech
 - Neue Module und CSS im Offline-Cache. 71 Node-Tests, Chromium-Integration und Update bestanden. iPhone-Prüfung offen.
 
 js/ui/learning-view.js übernimmt die Auswahl, die aktive Ansicht und den Dialog. Dynamische Texte gelangen nur über Textknoten in die Ansicht. CSS liegt in css/learning.css. js/learning/session.js hält die fachlichen Änderungen getrennt. undoRating prüft Runde, Position, Zeitpunkt und Bewertung und entfernt nur den letzten Eintrag in einer Transaktion. Ohne älteren Eintrag wird die Karte wieder neu. Die Konfiguration bleibt in js/learning/config.js.
+
+## 0.3.0-beta.3 – 22.12.2026
+
+Die Zeitmessung in js/learning/motivation.js nutzt eine monotone Uhr. Die Oberfläche pausiert bei Hintergrund, Dialog und Speicherung. Die letzte Bewertung speichert completed, reaction und gegebenenfalls breakOffered oder goalReached im bestehenden Ereignis. Rücknahme entfernt diese Angaben zusammen mit der Bewertung. Kein neues Datenbankschema. Neue Felder sind für alte Sicherungen optional.
+
+js/learning/config.js bündelt die Schwellen. Die Empfehlung gewichtet die letzten 30 Zeitproben je Thema anhand der verfügbaren Karten. Für den Tagesbedarf zählt der beobachtete Anteil noch unsicherer Antworten mit höchstens 50 Prozent Zusatzbedarf. Die aktuelle Einheit ist auf verfügbare Karten begrenzt. Die Auswahlregeln von Beta 2 bleiben unverändert.
+
+Vorrang haben Tagesabschluss und Pausenangebot. Danach folgen Festigung, erster Erfolg, höchster überschrittener Mengenmeilenstein, vollständiger Durchgang und Kartenpause. Zwei vollständige ruhige Runden zwischen regulären Auftritten. Übersprungene Reaktionen werden nicht nachgeholt. Kartenpausen werden unabhängig davon erklärt. Die vorhandenen Animationen verwenden eine Auswahl der Texte aus LANGUAGE.md. Testdetails in BETA-3.md.

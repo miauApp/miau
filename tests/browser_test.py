@@ -83,6 +83,8 @@ try:
                 page.screenshot(path=os.environ['MIAU_SCREENSHOT'], full_page=True)
             page.get_by_role('link', name='Lernrunde auswählen').click()
             page.get_by_role('button',name='Runde starten · 2 Karten').click()
+            # Verkürzte Schwellen nur in diesem Browserfenster.
+            page.evaluate("async()=>{(await import('./js/learning/config.js?v=0.3.0-beta.3')).rules.sessionSeconds=0.001}")
             assert not page.locator('footer').is_visible()
             page.locator('#stop').click()
             page.get_by_text('Weiterlernen').click()
@@ -105,8 +107,13 @@ try:
             page.locator('[data-rating=known]').click()
             page.get_by_text('Runde geschafft!').wait_for()
             page.get_by_text('Nächste Runde').wait_for()
+            page.get_by_text('Pause machen').wait_for()
+            assert page.locator('dialog .mascot-svg').count()==1
+            assert page.locator('dialog').evaluate('(e)=>e.scrollWidth<=e.clientWidth')
             page.get_by_text('Letzte Bewertung zurücknehmen').click()
             page.locator('[data-rating=known]').click()
+            page.get_by_text('Nächste Runde').wait_for()
+            assert page.locator('dialog .mascot-svg').count()==0
             page.get_by_text('Nächste Runde').click()
             page.get_by_text('Karte 1 von 1').wait_for()
             page.locator('#stop').click()
@@ -116,13 +123,19 @@ try:
             page.wait_for_function('navigator.serviceWorker.controller !== null')
             context.set_offline(True)
             page.reload()
+            if width==390:
+                page.evaluate("async()=>{(await import('./js/learning/config.js?v=0.3.0-beta.3')).rules.dailySeconds=0.001}")
             page.get_by_role('button',name='Runde starten · 1 Karte').click()
             page.locator('#card').click()
             page.locator('[data-rating=known]').click()
-            page.get_by_text('Für diese Auswahl',exact=False).wait_for()
-            assert not page.locator('#restart').count()
+            if width==390:
+                page.get_by_text('Für heute fertig').wait_for()
+                assert page.locator('dialog .mascot-svg').count()==1
+            else:
+                page.get_by_text('Für diese Auswahl',exact=False).wait_for()
+                assert not page.locator('#restart').count()
             page.get_by_text('Runde geschafft!').wait_for()
-            page.get_by_text('Zur Auswahl').click()
+            page.get_by_text('Für heute fertig' if width==390 else 'Zur Auswahl').click()
             page.locator('nav').get_by_role('link', name='Start').click()
             page.get_by_role('heading', name='Bereit zum Lernen?').wait_for()
             assert not errors, errors

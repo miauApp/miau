@@ -72,3 +72,13 @@ body.studying main {padding:0}
   .study #undo,.study #hint {min-height:36px;margin:0;padding:2px}
   .study #card {padding:8px 14px}
 }
+.learning-advice {display:block;margin-top:6px;color:var(--primary);font-weight:600}
+.study dialog .mascot {display:flex;align-items:center;width:100%;gap:8px;justify-content:center}
+.study dialog .mascot-svg {width:86px;flex:none;cursor:default}
+.study dialog .mascot-speech {min-height:0;margin:0;line-height:1.35}
+.study dialog {max-height:92dvh;overflow:auto}
+@media (max-height:650px) {
+  .study dialog {padding:14px}
+  .study dialog p {margin:6px 0;line-height:1.35}
+  .study dialog .mascot-svg {width:64px}
+}

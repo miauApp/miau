@@ -6,6 +6,10 @@ export function validHistory(events) {
     if (!event || typeof event.at !== 'string' || !Number.isFinite(Date.parse(event.at)) ||
         !Number.isFinite(event.seconds) || event.seconds < 0 ||
         !['again','partial','known'].includes(event.rating)) return false;
+    if (['completed','breakOffered','goalReached'].some(key=>
+      event[key]!==undefined && typeof event[key]!=='boolean')) return false;
+    if (event.reaction!=null && !['first','secure','small','medium','large','rest','all','break','goal'].includes(event.reaction)) return false;
+    if ((event.breakOffered || event.goalReached || event.reaction) && !event.completed) return false;
     const {day,round,stage,interval,dueDay,dueRound,streak,misses,lastSuccess,pausedOn}=event;
     if (![day,round,stage,interval,dueDay,dueRound,streak,misses].every(Number.isSafeInteger) ||
         round <= (previous?.round ?? 0) || dueRound <= round || dueDay < day ||

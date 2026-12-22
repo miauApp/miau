@@ -1,9 +1,9 @@
-import {celebrateSaved} from '../cat.js?v=0.3.0-beta.2';
-import {cardSignature} from '../card-numbers.js?v=0.3.0-beta.2';
-import {activeSubjects,listSubjects} from '../subjects.js?v=0.3.0-beta.2';
-import {activeTopics} from '../topics.js?v=0.3.0-beta.2';
-import {activeCards,saveCard,transferCard,deleteCard,restoreCard,purgeCard} from '../cards.js?v=0.3.0-beta.2';
-import {element,button} from './elements.js?v=0.3.0-beta.2';
+import {celebrateSaved} from '../cat.js?v=0.3.0-beta.3';
+import {cardSignature} from '../card-numbers.js?v=0.3.0-beta.3';
+import {activeSubjects,listSubjects} from '../subjects.js?v=0.3.0-beta.3';
+import {activeTopics} from '../topics.js?v=0.3.0-beta.3';
+import {activeCards,saveCard,transferCard,deleteCard,restoreCard,purgeCard} from '../cards.js?v=0.3.0-beta.3';
+import {element,button} from './elements.js?v=0.3.0-beta.3';
 
 let lastAssignment={};
 function option(value,text){const node=element('option',text);node.value=value;return node;}

@@ -106,3 +106,16 @@ export function createMessagePicker(random = Math.random) {
     return last = choices[Math.floor(random()*choices.length)];
   };
 }
+
+// Auswahl aus den freigegebenen Sprüchen für den Lernabschluss.
+export const rewards = {
+  first: [['Herzchen'], ['Stabil, Diggi.', 'Bro hat einfach Wissen.']],
+  secure: [['Männchen','Herzchen'], ['Ehrenlos gut.', 'Bro ist ein Gamechanger.']],
+  small: [['Pfote zum Bildschirm'], ['Stabil, Brudi.', 'Wild.']],
+  medium: [['Männchen'], ['Sheeeesh.', 'Das war schon ziemlich slay.']],
+  large: [['Herumrollen'], ['Ich würde applaudieren, aber ich habe Pfoten.', 'Siuuu!']],
+  rest: [['Kopf schief'], ['Passiert den besten Katzen.', 'Uff. Die Karte ist Ragebait.']],
+  all: [['Herumrollen','Männchen'], ['Sheesh. Einfach durchgezogen.', 'Bildungsauftrag erfüllt.']],
+  break: [['Gähnen','Strecken'], ['Vallah, jetzt wird gechillt.', 'Vallah, ich brauch Urlaub.']],
+  goal: [['Herzchen','Herumrollen'], ['Siuuu! Feierabend.', 'Das war ehrenlos stabil.']]
+};

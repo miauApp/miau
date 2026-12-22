@@ -9,5 +9,5 @@ export const rules = {
   examFactors: [[1,0],[3,0.35],[7,0.6],[14,0.8]],
   targetLead: 3, latestLead: 2,
   secondsPerCard: 30, sessionSeconds: 600, dailySeconds: 1800,
-  inactivitySeconds: 120, milestones: [10,25,50], quietRounds: 2
+  inactivitySeconds: 120, sampleSize: 30, maxRepeatShare: 0.5, milestones: [10,25,50], quietRounds: 2
 };

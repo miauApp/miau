@@ -1,6 +1,6 @@
-import {openDatabase} from './database.js?v=0.3.0-beta.2';
-import {validHistory} from './learning/history.js?v=0.3.0-beta.2';
-import {rules} from './learning/config.js?v=0.3.0-beta.2';
+import {openDatabase} from './database.js?v=0.3.0-beta.3';
+import {validHistory} from './learning/history.js?v=0.3.0-beta.3';
+import {rules} from './learning/config.js?v=0.3.0-beta.3';
 const legacyNames=['subjects','topics','cards','images','trash','settings'];
 const names=[...legacyNames,'learning'];
 const validText=v=>typeof v==='string'&&v.trim().length>0;
