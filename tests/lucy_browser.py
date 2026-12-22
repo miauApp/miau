@@ -20,10 +20,10 @@ try:
             url = f'http://127.0.0.1:{server.server_port}/'
             page.goto(url)
             page.evaluate("""async()=>{
-              const subjects=await import('./js/subjects.js?v=0.3.0-beta.4');
+              const subjects=await import('./js/subjects.js?v=0.3.0-beta.5');
               await subjects.saveSubject('Biologie','leaf');
               const subjectId=(await subjects.listSubjects()).subjects[0].id;
-              const cards=await import('./js/cards.js?v=0.3.0-beta.4');
+              const cards=await import('./js/cards.js?v=0.3.0-beta.5');
               for(let i=1;i<=11;i++) await cards.saveCard({subjectId,frontText:'Frage '+i,backText:'Antwort'});
             }""")
             page.reload()
@@ -46,6 +46,13 @@ try:
             assert 'Schon 10 Karten geübt!' in page.locator('dialog .mascot-speech').inner_text()
             assert page.locator('dialog .mascot-svg').bounding_box()['width']==(83 if width==320 else 112)
             assert page.locator('dialog').evaluate('(d)=>d.scrollWidth<=d.clientWidth && d.scrollHeight<=d.clientHeight')
+            page.get_by_text('Nächste Runde').click()
+            page.locator('#card').click()
+            page.locator('[data-rating=known]').click()
+            page.locator('dialog').get_by_text('Stark! Jetzt kannst du über dich hinauswachsen.').wait_for()
+            assert page.locator('dialog').get_by_text('Nächste Runde').count()==0
+            page.get_by_text('Weiter geht’s!',exact=True).click()
+            page.get_by_text('Karte 1 von 5').wait_for()
             assert not errors, errors
             context.close()
             print('Lucy OK',width,height)

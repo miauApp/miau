@@ -1,5 +1,5 @@
-# miau. – 0.3.0-beta.4
-Vor dem Update von Beta 3 eine private Sicherung erstellen. [Anleitung und iPhone-Prüfliste](docs/BETA-4.md).
+# miau. – 0.3.0-beta.5
+Vor dem Update von Beta 4 eine private Sicherung erstellen. [Anleitung und iPhone-Prüfliste](docs/BETA-5.md).
 
 ## Am PC starten
 1. ZIP vollständig entpacken.

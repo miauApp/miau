@@ -1,3 +1,9 @@
+## 0.3.0-beta.5 – 22.12.2026
+
+- Freiwillige Zusatzrunden mit gemischter Auswahl und Vorrang für reguläre Karten.
+- Separate Zusatzbewertungen mit Rücknahme, Lernzeit und Lucys Tagesmarken.
+- Prüfungen und offene Geräteabnahme siehe docs/BETA-5.md.
+
 ## 0.3.0-beta.4 – 22.12.2026
 
 - Lucy auf der Startseite mit 17 wechselnden Sprüchen. Nullangaben entfallen.

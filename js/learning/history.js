@@ -1,5 +1,5 @@
 // Gespeicherte Abstände bleiben auch nach späterer Anpassung der Regeln lesbar.
-export function validHistory(events) {
+export function validHistory(events,practice=false) {
   if (!Array.isArray(events) || !events.length) return false;
   let previous;
   for (const event of events) {
@@ -10,6 +10,14 @@ export function validHistory(events) {
       event[key]!==undefined && typeof event[key]!=='boolean')) return false;
     if (event.reaction!=null && !['first','secure','small','medium','large','rest','all','break','goal'].includes(event.reaction)) return false;
     if ((event.breakOffered || event.goalReached || event.reaction) && !event.completed) return false;
+    if (practice) {
+      if (!Number.isSafeInteger(event.round) || event.round>=(previous?.round ?? 0) ||
+          !Number.isSafeInteger(event.day) || Math.abs(Date.parse(event.at)/86400000-event.day)>2 ||
+          Object.keys(event).some(key=>!['at','day','round','rating','seconds','completed','breakOffered','goalReached','reaction'].includes(key)) ||
+          (event.reaction!=null && !['small','medium','large','break','goal'].includes(event.reaction))) return false;
+      previous=event;
+      continue;
+    }
     const {day,round,stage,interval,dueDay,dueRound,streak,misses,lastSuccess,pausedOn}=event;
     if (![day,round,stage,interval,dueDay,dueRound,streak,misses].every(Number.isSafeInteger) ||
         round <= (previous?.round ?? 0) || dueRound <= round || dueDay < day ||

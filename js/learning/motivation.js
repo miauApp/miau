@@ -1,6 +1,6 @@
-import {rules} from './config.js?v=0.3.0-beta.4';
-import {localDay,available} from './scheduler.js?v=0.3.0-beta.4';
-import {activeCards} from '../cards.js?v=0.3.0-beta.4';
+import {rules} from './config.js?v=0.3.0-beta.5';
+import {localDay,available} from './scheduler.js?v=0.3.0-beta.5';
+import {activeCards} from '../cards.js?v=0.3.0-beta.5';
 
 // Nur sichtbare Abschnitte einer Karte zählen. Bei langem Stillstand
 // endet die Messung an der letzten Interaktion plus Inaktivitätsgrenze.
@@ -21,8 +21,8 @@ export function studyClock(now=()=>performance.now()) {
 }
 
 function today(state,day) {
-  return state.learning.flatMap(row=>row.events.filter(e=>e.day===day))
-    .sort((a,b)=>a.round-b.round || Date.parse(a.at)-Date.parse(b.at));
+  return state.learning.flatMap(row=>row.events.concat(row.practice ?? []).filter(e=>e.day===day))
+    .sort((a,b)=>Date.parse(a.at)-Date.parse(b.at) || Math.abs(a.round)-Math.abs(b.round));
 }
 
 function timeBudget(events,now) {

@@ -84,7 +84,7 @@ try:
             page.get_by_role('link', name='Lernrunde auswählen').click()
             page.get_by_role('button',name='Los geht’s').click()
             # Verkürzte Schwellen nur in diesem Browserfenster.
-            page.evaluate("async()=>{(await import('./js/learning/config.js?v=0.3.0-beta.4')).rules.sessionSeconds=0.001}")
+            page.evaluate("async()=>{(await import('./js/learning/config.js?v=0.3.0-beta.5')).rules.sessionSeconds=0.001}")
             assert not page.locator('footer').is_visible()
             page.locator('#stop').click()
             page.get_by_text('Weiterlernen').click()
@@ -124,7 +124,7 @@ try:
             context.set_offline(True)
             page.reload()
             if width==390:
-                page.evaluate("async()=>{(await import('./js/learning/config.js?v=0.3.0-beta.4')).rules.dailySeconds=0.001}")
+                page.evaluate("async()=>{(await import('./js/learning/config.js?v=0.3.0-beta.5')).rules.dailySeconds=0.001}")
             page.get_by_role('button',name='Los geht’s').click()
             page.locator('#card').click()
             page.locator('[data-rating=known]').click()

@@ -1,6 +1,6 @@
-import {readBackup,restoreBackup,validateBackup,backupFilename} from '../backup.js?v=0.3.0-beta.4';
-import {listSubjects} from '../subjects.js?v=0.3.0-beta.4';
-import {element,button} from './elements.js?v=0.3.0-beta.4';
+import {readBackup,restoreBackup,validateBackup,backupFilename} from '../backup.js?v=0.3.0-beta.5';
+import {listSubjects} from '../subjects.js?v=0.3.0-beta.5';
+import {element,button} from './elements.js?v=0.3.0-beta.5';
 export function renderBackup(root){
   const panel=element('section',null,'panel stack'),status=element('p',null,'muted');status.setAttribute('role','status');
   const file=element('input');file.type='file';file.accept='.json,application/json';

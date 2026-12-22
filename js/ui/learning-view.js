@@ -1,13 +1,13 @@
-import {recommendation,studyClock} from '../learning/motivation.js?v=0.3.0-beta.4';
-import {mountCat} from '../cat.js?v=0.3.0-beta.4';
+import {recommendation,studyClock} from '../learning/motivation.js?v=0.3.0-beta.5';
+import {mountCat} from '../cat.js?v=0.3.0-beta.5';
 
-import {pickLucyLine,celebrationText} from '../content/messages.js?v=0.3.0-beta.4';
-import {subjectTransaction} from '../database.js?v=0.3.0-beta.4';
-import {activeSubjects} from '../subjects.js?v=0.3.0-beta.4';
-import {activeTopics} from '../topics.js?v=0.3.0-beta.4';
-import {counts,prepareRound,rateCard,rememberSize,undoRating} from '../learning/session.js?v=0.3.0-beta.4';
-import {rules} from '../learning/config.js?v=0.3.0-beta.4';
-import {element,button} from './elements.js?v=0.3.0-beta.4';
+import {pickLucyLine,celebrationText} from '../content/messages.js?v=0.3.0-beta.5';
+import {subjectTransaction} from '../database.js?v=0.3.0-beta.5';
+import {activeSubjects} from '../subjects.js?v=0.3.0-beta.5';
+import {activeTopics} from '../topics.js?v=0.3.0-beta.5';
+import {counts,prepareChoice,rateCard,rememberSize,undoRating} from '../learning/session.js?v=0.3.0-beta.5';
+import {rules} from '../learning/config.js?v=0.3.0-beta.5';
+import {element,button} from './elements.js?v=0.3.0-beta.5';
 
 const quantity=(n,one,many)=>n+' '+(n===1?one:many);
 
@@ -29,12 +29,13 @@ function summary({due,fresh}) {
 export async function showCounts(root) {
   const title=root.querySelector('#due-count'), detail=root.querySelector('#new-count');
   try {
-    const {due,fresh}=counts(await subjectTransaction(null,true));
+    const state=await subjectTransaction(null,true);
+    const {due,fresh}=counts(state);
     if (!title.isConnected) return;
     const line=root.querySelector('#lucy-line');
     const freshText=quantity(fresh,'neue Karte','neue Karten');
     title.textContent=due ? quantity(due,'Karte','Karten') :
-      fresh ? freshText : 'Gerade keine Karten zum Üben';
+      fresh ? freshText : prepareChoice(state,{}).practice ? 'Stark! Jetzt kannst du über dich hinauswachsen.' : 'Gerade keine Karten zum Üben';
     line.hidden=!due && !fresh;
     if (!line.hidden) line.textContent=pickLucyLine();
     detail.hidden=!due || !fresh;
@@ -78,9 +79,19 @@ export async function renderLearning(root,preferred={}) {
     panel.append(focusLabel,info,start);
     const options=()=>({subjectId:subject.value,topicId:topic.value==='all'?undefined:topic.value==='none'?null:topic.value,
       size:Number(size.value),focused:focus.checked});
+    let offeredPractice=false;
     function update() {
       const scope=options(), totals=counts(state,scope);
-      const n=prepareRound(state,scope).ids.length;
+      const choice=prepareChoice(state,scope);
+      const n=choice.ids.length;
+      offeredPractice=Boolean(choice.practice);
+      if (choice.practice) {
+        info.hidden=false;
+        info.textContent='Stark! Jetzt kannst du über dich hinauswachsen.';
+        start.disabled=false;
+        start.textContent='Weiter geht’s!';
+        return;
+      }
       info.textContent=scope.focused ?
         (n ? quantity(totals.difficult,'schwierige Karte','schwierige Karten')+' zum Üben' : '') : summary(totals);
       info.hidden=!n;
@@ -106,8 +117,8 @@ export async function renderLearning(root,preferred={}) {
         await rememberSize(scope.size);
         const snapshot=await subjectTransaction(null,true);
         if (!panel.isConnected) return;
-        const session=prepareRound(snapshot,scope);
-        if (!session.ids.length) return renderLearning(root,scope);
+        const session=prepareChoice(snapshot,scope);
+        if (!session.ids.length || (session.practice && !offeredPractice)) return renderLearning(root,scope);
         displayRound(root,snapshot,scope,session);
       } catch(error) {
         controls.forEach(node=>node.disabled=false);
@@ -235,15 +246,18 @@ function displayRound(root,state,scope,session) {
       // Erst anbieten, wenn tatsächlich eine weitere Runde möglich ist.
       subjectTransaction(null,true).then(snapshot=>{
         if (!dialog.open || !exit.isConnected) return;
-        if (!prepareRound(snapshot,scope).ids.length) {
+        const choice=prepareChoice(snapshot,scope);
+        if (!choice.ids.length) {
           if (!last.goalReached && !last.breakOffered) addLine('Für diese Auswahl ist gerade alles geschafft.');
           return;
         }
-        if (!last.goalReached && !last.breakOffered) addLine(advice(snapshot,scope,true));
-        const next=button('Nächste Runde',()=>commit(async()=>{
+        if (choice.practice) addLine('Stark! Jetzt kannst du über dich hinauswachsen.');
+        else if (!last.goalReached && !last.breakOffered) addLine(advice(snapshot,scope,true));
+        const next=button(choice.practice?'Weiter geht’s!':'Nächste Runde',()=>commit(async()=>{
           const latest=await subjectTransaction(null,true);
           if (!frame.isConnected) return;
-          const nextSession=prepareRound(latest,scope);
+          const nextSession=prepareChoice(latest,scope);
+          if (nextSession.practice && !choice.practice) return renderLearning(root,scope);
           if (nextSession.ids.length) displayRound(root,latest,scope,nextSession);
           else renderLearning(root,scope);
         }));

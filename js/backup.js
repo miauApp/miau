@@ -1,6 +1,6 @@
-import {openDatabase} from './database.js?v=0.3.0-beta.4';
-import {validHistory} from './learning/history.js?v=0.3.0-beta.4';
-import {rules} from './learning/config.js?v=0.3.0-beta.4';
+import {openDatabase} from './database.js?v=0.3.0-beta.5';
+import {validHistory} from './learning/history.js?v=0.3.0-beta.5';
+import {rules} from './learning/config.js?v=0.3.0-beta.5';
 const legacyNames=['subjects','topics','cards','images','trash','settings'];
 const names=[...legacyNames,'learning'];
 const validText=v=>typeof v==='string'&&v.trim().length>0;
@@ -29,7 +29,8 @@ export function validateBackup(file){
     if(!(s.key==='created-card-count'||s.key.startsWith('card-number:'))||!integer(s.value))fail();
   }
   if(file.formatVersion===2) {
-    for(const row of d.learning) if(!roots.card.has(row.id)||!validHistory(row.events))fail();
+    for(const row of d.learning) if(!roots.card.has(row.id)||!validHistory(row.events)||
+      (row.practice!==undefined && !validHistory(row.practice,true)))fail();
   }
   return d;
 }

@@ -1,6 +1,6 @@
 // Startwerte für den Praxistest. Gespeicherte Fälligkeiten gelten bis zur nächsten Bewertung.
 export const rules = {
-  sizes: [3,5,10,15,20], defaultSize: 5,
+  sizes: [3,5,10,15,20], defaultSize: 5, practiceShare: 0.6,
   points: {again:0, partial:0.5, known:1},
   newShares: [[0.8,0.6],[0.5,0.4],[0,0.2]],
   days: [1,3,7,14,30,60],

@@ -1,8 +1,9 @@
-import {completeRound} from './motivation.js?v=0.3.0-beta.4';
-import {subjectTransaction} from '../database.js?v=0.3.0-beta.4';
-import {activeCards} from '../cards.js?v=0.3.0-beta.4';
-import {evaluate,planRound,localDay,available} from './scheduler.js?v=0.3.0-beta.4';
-import {rules} from './config.js?v=0.3.0-beta.4';
+import {practiceCards,nextPracticeRound,checkPractice} from './practice.js?v=0.3.0-beta.5';
+import {completeRound} from './motivation.js?v=0.3.0-beta.5';
+import {subjectTransaction} from '../database.js?v=0.3.0-beta.5';
+import {activeCards} from '../cards.js?v=0.3.0-beta.5';
+import {evaluate,planRound,localDay,available} from './scheduler.js?v=0.3.0-beta.5';
+import {rules} from './config.js?v=0.3.0-beta.5';
 
 // Die letzte Leistung wird je Lernbereich ermittelt. Die globale Nummer verhindert doppelte Bewertungen.
 export function prepareRound(state, {subjectId,topicId,...options}) {
@@ -20,6 +21,15 @@ export function prepareRound(state, {subjectId,topicId,...options}) {
     short:options.remainingRounds<=rules.shortUnitRounds || !hasMore};
 }
 
+// Nur nach ausdrücklicher Auswahl eine Zusatzrunde zulassen.
+export function prepareChoice(state,scope) {
+  const regular=prepareRound(state,scope);
+  if (regular.ids.length) return regular;
+  const cards=activeCards(state,scope.subjectId,scope.topicId);
+  const ids=practiceCards(cards,state,scope);
+  return {...regular,ids,practice:ids.length>0,regularRound:regular.round,round:nextPracticeRound(state)};
+}
+
 export async function startRound(options) {
   return prepareRound(await subjectTransaction(null,true),options);
 }
@@ -31,13 +41,26 @@ export async function rateCard(session,index,rating,seconds=0,at=new Date()) {
     const id=session.ids[index];
     if (!activeCards(state,session.subjectId,session.topicId).some(card=>card.id===id))
       throw new Error('Karte nicht verfügbar.');
+    const existing=state.learning.find(row=>row.id===id);
+    if (session.practice) {
+      checkPractice(state,session,index);
+      const day=localDay(at);
+      if (!existing || existing.events.at(-1).pausedOn===day || !Object.hasOwn(rules.points,rating) ||
+          !Number.isFinite(seconds) || seconds<0) throw new Error('Bewertung ist nicht möglich.');
+      saved={at:at.toISOString(),day,round:session.round,rating,seconds};
+      existing.practice ??= [];
+      existing.practice.push(saved);
+      if (index===session.ids.length-1) saved.reaction=completeRound(state,session,saved);
+      learning.put(existing);
+      return;
+    }
     const current=state.learning.filter(row=>row.events.at(-1).round===session.round);
     if (current.length!==index || current.some(row=>!session.ids.slice(0,index).includes(row.id)) ||
         state.learning.some(row=>row.events.at(-1).round>session.round))
       throw new Error('Die Runde hat sich geändert.');
     const events=state.learning.find(row=>row.id===id)?.events ?? [];
     saved=evaluate(events,{rating,round:session.round,short:session.short,seconds,at});
-    const row={id,events:[...events,saved]};
+    const row={...existing,id,events:[...events,saved]};
     if (index===session.ids.length-1) {
       const learningRows=state.learning.filter(item=>item.id!==id).concat(row);
       saved.reaction=completeRound({...state,learning:learningRows},session,saved);
@@ -78,7 +101,18 @@ export function rememberSize(size) {
 export function undoRating(session,index,expected) {
   return subjectTransaction((state,subjects,trash,topics,cards,settings,learning)=>{
     const id=session.ids[index];
-    const events=state.learning.find(row=>row.id===id)?.events;
+    const row=state.learning.find(item=>item.id===id);
+    if (session.practice) {
+      checkPractice(state,session,index+1);
+      const last=row?.practice?.at(-1);
+      if (!last || last.at!==expected.at || last.rating!==expected.rating || last.round!==expected.round)
+        throw new Error('Die Runde hat sich geändert.');
+      row.practice.pop();
+      if (!row.practice.length) delete row.practice;
+      learning.put(row);
+      return;
+    }
+    const events=row?.events;
     const latest=events?.at(-1);
     const current=state.learning.filter(row=>row.events.at(-1).round===session.round);
     if (!latest || latest.round!==session.round || latest.at!==expected.at ||
@@ -86,6 +120,6 @@ export function undoRating(session,index,expected) {
         current.length!==index+1 || current.some(row=>!session.ids.slice(0,index+1).includes(row.id)))
       throw new Error('Die Runde hat sich geändert. Bitte öffne die Auswahl erneut.');
     if (events.length===1) learning.delete(id);
-    else learning.put({id,events:events.slice(0,-1)});
+    else learning.put({...row,events:events.slice(0,-1)});
   },true);
 }
