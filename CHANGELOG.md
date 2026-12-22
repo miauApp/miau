@@ -1,3 +1,9 @@
+## 0.3.0-beta.4 – 22.12.2026
+
+- Lucy auf der Startseite mit 17 wechselnden Sprüchen. Nullangaben entfallen.
+- Kurze Empfehlung, „Los geht’s“ und kompakter Abschluss mit größerer Lucy.
+- Unveränderte Lernregeln und Datenspeicherung. Tests und Hinweise in docs/BETA-4.md.
+
 ## 0.3.0-beta.3 – 22.12.2026
 
 - Aktive Lernzeit, Empfehlungen nach Thema, freiwillige Pausen und Tagesabschluss.

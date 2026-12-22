@@ -23,3 +23,15 @@ test('Kartenauftritt bleibt über der Navigation',()=>{
 test('Kartenauftritt folgt sichtbarem Bereich bei Tastatur und Scrollversatz',()=>{
  assert.deepEqual(celebrationInsets({offsetTop:120,offsetLeft:0,width:390,height:400},Infinity,390,844),{right:12,bottom:336});
 });
+
+import {lucyLines,pickLucyLine,celebrationText} from '../js/content/messages.js';
+test('17 unterschiedliche Lucy-Sprüche ohne direkte Wiederholung',()=>{
+  assert.equal(new Set(lucyLines).size,17);
+  assert.ok(lucyLines.every(line=>line.includes('Lucy')));
+  assert.notEqual(pickLucyLine(()=>0),pickLucyLine(()=>0));
+});
+test('Lucy nennt den konfigurierten Meilenstein',()=>{
+  for (const [index,key] of ['small','medium','large'].entries())
+    assert.equal(celebrationText(key,[10,25,50]),'Schon '+[10,25,50][index]+' Karten geübt!');
+  assert.equal(celebrationText('break',[10,25,50]),'');
+});

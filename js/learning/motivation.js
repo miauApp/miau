@@ -1,6 +1,6 @@
-import {rules} from './config.js?v=0.3.0-beta.3';
-import {localDay,available} from './scheduler.js?v=0.3.0-beta.3';
-import {activeCards} from '../cards.js?v=0.3.0-beta.3';
+import {rules} from './config.js?v=0.3.0-beta.4';
+import {localDay,available} from './scheduler.js?v=0.3.0-beta.4';
+import {activeCards} from '../cards.js?v=0.3.0-beta.4';
 
 // Nur sichtbare Abschnitte einer Karte zählen. Bei langem Stillstand
 // endet die Messung an der letzten Interaktion plus Inaktivitätsgrenze.

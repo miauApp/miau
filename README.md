@@ -1,5 +1,5 @@
-# miau. – 0.3.0-beta.3
-Vor dem Update von Beta 2 eine private Sicherung erstellen. [Anleitung und iPhone-Prüfliste](docs/BETA-3.md).
+# miau. – 0.3.0-beta.4
+Vor dem Update von Beta 3 eine private Sicherung erstellen. [Anleitung und iPhone-Prüfliste](docs/BETA-4.md).
 
 ## Am PC starten
 1. ZIP vollständig entpacken.
@@ -8,7 +8,7 @@ Vor dem Update von Beta 2 eine private Sicherung erstellen. [Anleitung und iPhon
 Unter Windows kann alternativ `py -m http.server 8000` funktionieren. Ein Doppelklick auf index.html genügt wegen ES-Modulen und Service Worker nicht.
 
 ## iPhone
-Den Inhalt des Ordners über einen statischen HTTPS-Host bereitstellen, etwa GitHub Pages. In Safari öffnen, Teilen → Zum Home-Bildschirm. Nach erfolgreicher Cache-Installation Flugmodus testen. Regelmäßig privat sichern. Der aktuelle Prüfstand steht in docs/BETA-3.md.
+Den Inhalt des Ordners über einen statischen HTTPS-Host bereitstellen, etwa GitHub Pages. In Safari öffnen, Teilen → Zum Home-Bildschirm. Nach erfolgreicher Cache-Installation Flugmodus testen. Regelmäßig privat sichern. Der aktuelle Prüfstand steht in docs/BETA-4.md.
 
 ## Tests
 Node.js (ab 20): `npm ci`, anschließend `npm test`. Optionaler Browser-Test: Python mit Playwright und installiertem Chromium, `python tests/browser_test.py`; alternativ Umgebungsvariable CHROMIUM_PATH setzen. Der Browser-Test ist keine Laufzeitabhängigkeit.

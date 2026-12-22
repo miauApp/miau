@@ -65,3 +65,7 @@ Die Zeitmessung in js/learning/motivation.js nutzt eine monotone Uhr. Die Oberfl
 js/learning/config.js bündelt die Schwellen. Die Empfehlung gewichtet die letzten 30 Zeitproben je Thema anhand der verfügbaren Karten. Für den Tagesbedarf zählt der beobachtete Anteil noch unsicherer Antworten mit höchstens 50 Prozent Zusatzbedarf. Die aktuelle Einheit ist auf verfügbare Karten begrenzt. Die Auswahlregeln von Beta 2 bleiben unverändert.
 
 Vorrang haben Tagesabschluss und Pausenangebot. Danach folgen Festigung, erster Erfolg, höchster überschrittener Mengenmeilenstein, vollständiger Durchgang und Kartenpause. Zwei vollständige ruhige Runden zwischen regulären Auftritten. Übersprungene Reaktionen werden nicht nachgeholt. Kartenpausen werden unabhängig davon erklärt. Die vorhandenen Animationen verwenden eine Auswahl der Texte aus LANGUAGE.md. Testdetails in BETA-3.md.
+
+## 0.3.0-beta.4
+
+Lucy, Rundenabschluss und Abnahme sind in [BETA-4.md](BETA-4.md) dokumentiert.

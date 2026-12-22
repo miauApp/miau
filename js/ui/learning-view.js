@@ -1,32 +1,44 @@
-import {recommendation,studyClock} from '../learning/motivation.js?v=0.3.0-beta.3';
-import {mountCat} from '../cat.js?v=0.3.0-beta.3';
+import {recommendation,studyClock} from '../learning/motivation.js?v=0.3.0-beta.4';
+import {mountCat} from '../cat.js?v=0.3.0-beta.4';
 
-function advice(state,scope) {
-  const {rounds,daily,total}=recommendation(state,scope);
-  if (total>=rules.dailySeconds) return 'Tagesziel geschafft! Du kannst freiwillig weiterlernen.';
-  if (!rounds) return '';
-  const count=n=>quantity(n,'Runde','Runden');
-  return daily>rounds ? 'Heute noch etwa '+count(daily)+', davon jetzt '+count(rounds)+'.' :
-    'Für heute empfehlen wir noch etwa '+count(rounds)+'.';
-}
-
-import {subjectTransaction} from '../database.js?v=0.3.0-beta.3';
-import {activeSubjects} from '../subjects.js?v=0.3.0-beta.3';
-import {activeTopics} from '../topics.js?v=0.3.0-beta.3';
-import {counts,prepareRound,rateCard,rememberSize,undoRating} from '../learning/session.js?v=0.3.0-beta.3';
-import {rules} from '../learning/config.js?v=0.3.0-beta.3';
-import {element,button} from './elements.js?v=0.3.0-beta.3';
+import {pickLucyLine,celebrationText} from '../content/messages.js?v=0.3.0-beta.4';
+import {subjectTransaction} from '../database.js?v=0.3.0-beta.4';
+import {activeSubjects} from '../subjects.js?v=0.3.0-beta.4';
+import {activeTopics} from '../topics.js?v=0.3.0-beta.4';
+import {counts,prepareRound,rateCard,rememberSize,undoRating} from '../learning/session.js?v=0.3.0-beta.4';
+import {rules} from '../learning/config.js?v=0.3.0-beta.4';
+import {element,button} from './elements.js?v=0.3.0-beta.4';
 
 const quantity=(n,one,many)=>n+' '+(n===1?one:many);
-const summary=({due,fresh})=>quantity(due,'Wiederholung fällig','Wiederholungen fällig')+
-  ' · '+quantity(fresh,'neue Karte','neue Karten');
+
+function advice(state,scope,finished=false) {
+  const {rounds,total}=recommendation(state,scope);
+  if (total>=rules.dailySeconds) return 'Tagesziel geschafft!';
+  if (!rounds) return '';
+  const count=quantity(rounds,'Runde','Runden');
+  return finished ? 'Wie wär’s mit noch '+count+'?' : 'Wir empfehlen noch '+count+'.';
+}
+
+function summary({due,fresh}) {
+  const parts=[];
+  if (due) parts.push(quantity(due,'Karte','Karten')+' zum Wiederholen');
+  if (fresh) parts.push(quantity(fresh,'neue Karte','neue Karten'));
+  return parts.join(' · ');
+}
 
 export async function showCounts(root) {
   const title=root.querySelector('#due-count'), detail=root.querySelector('#new-count');
   try {
     const {due,fresh}=counts(await subjectTransaction(null,true));
-    title.textContent=quantity(due,'Wiederholung fällig','Wiederholungen fällig');
-    detail.textContent=quantity(fresh,'neue Karte','neue Karten');
+    if (!title.isConnected) return;
+    const line=root.querySelector('#lucy-line');
+    const freshText=quantity(fresh,'neue Karte','neue Karten');
+    title.textContent=due ? quantity(due,'Karte','Karten') :
+      fresh ? freshText : 'Gerade keine Karten zum Üben';
+    line.hidden=!due && !fresh;
+    if (!line.hidden) line.textContent=pickLucyLine();
+    detail.hidden=!due || !fresh;
+    if (!detail.hidden) detail.textContent=freshText;
   } catch { title.textContent='Karten konnten nicht geladen werden.'; }
 }
 
@@ -62,17 +74,19 @@ export async function renderLearning(root,preferred={}) {
     focusLabel.append(focus,'Schwierige Karten gezielt üben');
     const info=element('p',null,'muted');
     info.setAttribute('role','status');
-    const start=button('Lernrunde starten',begin,'primary');
+    const start=button('Los geht’s',begin,'primary');
     panel.append(focusLabel,info,start);
     const options=()=>({subjectId:subject.value,topicId:topic.value==='all'?undefined:topic.value==='none'?null:topic.value,
       size:Number(size.value),focused:focus.checked});
     function update() {
       const scope=options(), totals=counts(state,scope);
       const n=prepareRound(state,scope).ids.length;
-      info.textContent=scope.focused ? quantity(totals.difficult,'schwierige Karte fällig','schwierige Karten fällig') : summary(totals);
+      info.textContent=scope.focused ?
+        (n ? quantity(totals.difficult,'schwierige Karte','schwierige Karten')+' zum Üben' : '') : summary(totals);
+      info.hidden=!n;
       if (n) info.append(element('span',advice(state,scope),'learning-advice'));
       start.disabled=!n;
-      start.textContent=n?'Runde starten · '+quantity(n,'Karte','Karten'):'Gerade keine Karten verfügbar';
+      start.textContent=n?'Los geht’s':'Gerade keine Karten verfügbar';
     }
     function listTopics(selected) {
       topic.replaceChildren(new Option('Alle Themen','all'),new Option('Ohne Thema','none'));
@@ -192,7 +206,7 @@ function displayRound(root,state,scope,session) {
     dialog.querySelector('aside')?.remove();
     dialog.toggleAttribute('data-finished',done);
     find('h2').textContent=done?'Runde geschafft!':'Runde beenden?';
-    find('dialog > p').textContent=done?'Du hast '+quantity(total,'Karte','Karten')+' bearbeitet.':'Deine bisherigen Bewertungen bleiben gespeichert.';
+    find('dialog > p').textContent=done?quantity(total,'Karte','Karten')+' geübt':'Deine bisherigen Bewertungen bleiben gespeichert.';
     const actions=find('dialog div');
     const exit=button('Zur Auswahl',()=>{if(!busy) renderLearning(root,scope);});
     const back=button(done?'Letzte Bewertung zurücknehmen':'Weiterlernen',done?undo:()=>dialog.close());
@@ -200,20 +214,18 @@ function displayRound(root,state,scope,session) {
     if (done) {
       const last=saved.at(-1);
       const note=find('dialog > p');
+      const addLine=text=>note.append(element('span',text));
       const paused=saved.filter(e=>e.pausedOn===last.day).length;
-      if (paused) note.append(' '+quantity(paused,'Karte pausiert','Karten pausieren')+' bis morgen.');
-      if (last.goalReached) note.append(' Tagesziel geschafft! Für heute reicht’s.');
-      else if (last.breakOffered) note.append(' Zeit für eine Pause? Du kannst auch weiterlernen.');
+      if (paused) addLine(quantity(paused,'Karte pausiert','Karten pausieren')+' bis morgen.');
+      if (last.goalReached) addLine('Tagesziel geschafft! Für heute reicht’s.');
+      else if (last.breakOffered) addLine('Zeit für eine Pause?');
       if (last.reaction && !shown) {
         shown=true;
         const cat=element('aside',null,'mascot');
         note.before(cat);
         dismissCat=mountCat(cat,last.reaction);
-        const level=['small','medium','large'].indexOf(last.reaction);
-        if (level>=0) note.append(' Heute schon '+rules.milestones[level]+' Antworten!');
-        if (last.reaction==='first') note.append(' Eine knifflige Karte geknackt!');
-        if (last.reaction==='secure') note.append(' Eine knifflige Karte wieder gewusst!');
-        if (last.reaction==='all') note.append(' Alle Karten dieser Auswahl einmal bearbeitet!');
+        const extra=celebrationText(last.reaction,rules.milestones);
+        if (extra) cat.querySelector('.mascot-speech').append(' '+extra);
       }
       if (last.breakOffered || last.goalReached) {
         exit.textContent=last.goalReached?'Für heute fertig':'Pause machen';
@@ -224,10 +236,10 @@ function displayRound(root,state,scope,session) {
       subjectTransaction(null,true).then(snapshot=>{
         if (!dialog.open || !exit.isConnected) return;
         if (!prepareRound(snapshot,scope).ids.length) {
-          if (!last.goalReached && !last.breakOffered) find('dialog > p').append(' Für diese Auswahl ist gerade nichts mehr fällig.');
+          if (!last.goalReached && !last.breakOffered) addLine('Für diese Auswahl ist gerade alles geschafft.');
           return;
         }
-        if (!last.goalReached && !last.breakOffered) note.append(' '+advice(snapshot,scope));
+        if (!last.goalReached && !last.breakOffered) addLine(advice(snapshot,scope,true));
         const next=button('Nächste Runde',()=>commit(async()=>{
           const latest=await subjectTransaction(null,true);
           if (!frame.isConnected) return;
@@ -238,7 +250,7 @@ function displayRound(root,state,scope,session) {
         if (last.breakOffered || last.goalReached) exit.after(next);
         else { next.id='restart'; actions.prepend(next); }
       }).catch(()=>{
-        if (exit.isConnected) find('dialog > p').append(' Bitte öffne die Auswahl erneut.');
+        if (exit.isConnected) addLine('Bitte öffne die Auswahl erneut.');
       });
     } else {
       back.id='restart';

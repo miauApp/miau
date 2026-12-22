@@ -104,3 +104,25 @@ Dokumentationsversion 0.2.0 | 16.12.2026 (Planung, nicht Softwareversion)
 Papierkorb leer: Hier ist nix. Nicht mal Katzenstreu.
 Sicherung: Vallah, dein Wissen ist zu wertvoll.
 Einstellungen: Programmiert mit Verstand. Beaufsichtigt von einer Katze.
+
+## Lucy auf der Startseite · Beta 4
+
+Bei direkten Reaktionen spricht Lucy weiterhin selbst. Auf der Startseite wechseln diese Texte ohne unmittelbare Wiederholung.
+
+- Lucy macht auch mit. Mental.
+- Lucy überwacht das Ganze.
+- Lucy ist fürs Anfeuern zuständig.
+- Du lernst, Lucy glänzt.
+- Lucy hält die Stellung. Im Liegen.
+- Lucy glaubt an euch. Also an dich.
+- Lucy drückt dir die Pfoten.
+- Lucy ist emotional sehr beteiligt.
+- Lucy unterstützt dich aus sicherer Entfernung.
+- Lucy nickt gelegentlich zustimmend.
+- Lucy kümmert sich um die Pausen.
+- Lucy bringt Erfahrung mit. Im Chillen.
+- Lucy sitzt das mit dir aus.
+- Lucy übernimmt den gemütlichen Teil.
+- Lucy hat extra ihre Augen aufgemacht.
+- Lucy leistet moralischen Beistand. Horizontal.
+- Teamwork. Du denkst, Lucy existiert.
