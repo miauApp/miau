@@ -1,9 +1,9 @@
-import {practiceCards,nextPracticeRound,checkPractice} from './practice.js?v=0.3.0-beta.5';
-import {completeRound} from './motivation.js?v=0.3.0-beta.5';
-import {subjectTransaction} from '../database.js?v=0.3.0-beta.5';
-import {activeCards} from '../cards.js?v=0.3.0-beta.5';
-import {evaluate,planRound,localDay,available} from './scheduler.js?v=0.3.0-beta.5';
-import {rules} from './config.js?v=0.3.0-beta.5';
+import {practiceCards,nextPracticeRound,checkPractice} from './practice.js?v=0.4.0-beta.1';
+import {completeRound} from './motivation.js?v=0.4.0-beta.1';
+import {subjectTransaction} from '../database.js?v=0.4.0-beta.1';
+import {activeCards} from '../cards.js?v=0.4.0-beta.1';
+import {evaluate,planRound,localDay,available} from './scheduler.js?v=0.4.0-beta.1';
+import {rules} from './config.js?v=0.4.0-beta.1';
 
 // Die letzte Leistung wird je Lernbereich ermittelt. Die globale Nummer verhindert doppelte Bewertungen.
 export function prepareRound(state, {subjectId,topicId,...options}) {

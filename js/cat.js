@@ -1,6 +1,6 @@
-import {catArt} from './cat-art.js?v=0.3.0-beta.5';
-import {moves,durations,createMotion} from './cat-motion.js?v=0.3.0-beta.5';
-import {createMessagePicker,rewards} from './content/messages.js?v=0.3.0-beta.5';
+import {catArt} from './cat-art.js?v=0.4.0-beta.1';
+import {moves,durations,createMotion} from './cat-motion.js?v=0.4.0-beta.1';
+import {createMessagePicker,rewards} from './content/messages.js?v=0.4.0-beta.1';
 const pick = createMessagePicker();
 let opened = false, previousReward;
 export function mountCat(root, celebration=false) {

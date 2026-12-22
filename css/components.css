@@ -107,3 +107,10 @@ body:has(main form) .single-card-view .single-face { min-height:300px; height:au
 }
 /* Ein Update-Hinweis darf die Kartensteuerung nicht aus dem Fenster drücken. */
 body:has(.single-card-view):not(:has(main form)) > .update-banner { flex:none; max-height:25%; overflow:auto; width:calc(100% - 32px); }
+
+/* Kartenpakete und lange Fragetexte auf schmalen Geräten */
+.exchange, .exchange .stack, .exchange label, .exchange input, .exchange select { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+.exchange [aria-pressed=true] { background:var(--primary); color:var(--surface); }
+.exchange-list { max-height:36vh; overflow:auto; }
+.exchange-list details { padding:12px 0; border-bottom:1px solid var(--soft-primary); white-space:pre-wrap; }
+.exchange-list summary { cursor:pointer; }

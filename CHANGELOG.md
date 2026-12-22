@@ -1,3 +1,8 @@
+## 0.4.0-beta.1 – 22.12.2026
+
+- Dateiübertragung von Fächern und Themen unter Einstellungen. Vorschau und Schutz bestehender Karten bei Änderungen.
+- Tests, Grenzen und offene iPhone-Prüfung siehe docs/IMPORT-1.md. Vorgänger 0.3.0-beta.5 ohne vollständige Praxisabnahme.
+
 ## 0.3.0-beta.5 – 22.12.2026
 
 - Freiwillige Zusatzrunden mit gemischter Auswahl und Vorrang für reguläre Karten.

@@ -1,6 +1,6 @@
-import {openDatabase} from './database.js?v=0.3.0-beta.5';
-import {validHistory} from './learning/history.js?v=0.3.0-beta.5';
-import {rules} from './learning/config.js?v=0.3.0-beta.5';
+import {openDatabase} from './database.js?v=0.4.0-beta.1';
+import {validHistory} from './learning/history.js?v=0.4.0-beta.1';
+import {rules} from './learning/config.js?v=0.4.0-beta.1';
 const legacyNames=['subjects','topics','cards','images','trash','settings'];
 const names=[...legacyNames,'learning'];
 const validText=v=>typeof v==='string'&&v.trim().length>0;
@@ -21,7 +21,7 @@ export function validateBackup(file){
   for(const s of d.subjects)if(!validText(s.name)||!validText(s.icon)||!dates(s))fail();
   for(const t of d.topics)if(!validText(t.name)||!subjects.has(t.subjectId)||!dates(t))fail();
   const numbers=new Set();
-  for(const c of d.cards){const key=JSON.stringify([c.topicId||c.subjectId,c.number]);if(!subjects.has(c.subjectId)||(c.topicId!==null&&topics.get(c.topicId)!==c.subjectId)||!validText(c.frontText)||!validText(c.backText)||c.frontImageId!=null||c.backImageId!=null||!dates(c)||!integer(c.number)||!c.number||numbers.has(key))fail();numbers.add(key);}
+  for(const c of d.cards){const key=JSON.stringify([c.topicId||c.subjectId,c.number]);if((c.importId!==undefined&&(!validText(c.importId)||c.importId.length>256))||!subjects.has(c.subjectId)||(c.topicId!==null&&topics.get(c.topicId)!==c.subjectId)||!validText(c.frontText)||!validText(c.backText)||c.frontImageId!=null||c.backImageId!=null||!dates(c)||!integer(c.number)||!c.number||numbers.has(key))fail();numbers.add(key);}
   const roots={subject:subjects,topic:new Set(topics.keys()),card:new Set(d.cards.map(c=>c.id))};
   for(const t of d.trash)if(!Object.hasOwn(roots,t.rootType)||!roots[t.rootType].has(t.rootId)||!Array.isArray(t.affectedIds)||!validText(t.deletedAt)||!t.previousAssignments||typeof t.previousAssignments!=='object')fail();
   for(const s of d.settings){

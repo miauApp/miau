@@ -1,13 +1,13 @@
-import {recommendation,studyClock} from '../learning/motivation.js?v=0.3.0-beta.5';
-import {mountCat} from '../cat.js?v=0.3.0-beta.5';
+import {recommendation,studyClock} from '../learning/motivation.js?v=0.4.0-beta.1';
+import {mountCat} from '../cat.js?v=0.4.0-beta.1';
 
-import {pickLucyLine,celebrationText} from '../content/messages.js?v=0.3.0-beta.5';
-import {subjectTransaction} from '../database.js?v=0.3.0-beta.5';
-import {activeSubjects} from '../subjects.js?v=0.3.0-beta.5';
-import {activeTopics} from '../topics.js?v=0.3.0-beta.5';
-import {counts,prepareChoice,rateCard,rememberSize,undoRating} from '../learning/session.js?v=0.3.0-beta.5';
-import {rules} from '../learning/config.js?v=0.3.0-beta.5';
-import {element,button} from './elements.js?v=0.3.0-beta.5';
+import {pickLucyLine,celebrationText} from '../content/messages.js?v=0.4.0-beta.1';
+import {subjectTransaction} from '../database.js?v=0.4.0-beta.1';
+import {activeSubjects} from '../subjects.js?v=0.4.0-beta.1';
+import {activeTopics} from '../topics.js?v=0.4.0-beta.1';
+import {counts,prepareChoice,rateCard,rememberSize,undoRating} from '../learning/session.js?v=0.4.0-beta.1';
+import {rules} from '../learning/config.js?v=0.4.0-beta.1';
+import {element,button} from './elements.js?v=0.4.0-beta.1';
 
 const quantity=(n,one,many)=>n+' '+(n===1?one:many);
 

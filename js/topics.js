@@ -1,5 +1,5 @@
-import {subjectTransaction} from './database.js?v=0.3.0-beta.5';
-import {activeSubjects} from './subjects.js?v=0.3.0-beta.5';
+import {subjectTransaction} from './database.js?v=0.4.0-beta.1';
+import {activeSubjects} from './subjects.js?v=0.4.0-beta.1';
 export function activeTopics(state, subjectId) {
   if (!activeSubjects(state).some(s => s.id === subjectId)) return [];
   const deleted = new Set(state.trash.filter(t => t.rootType === 'topic').map(t => t.rootId));

@@ -1,5 +1,5 @@
-import {rules} from './config.js?v=0.3.0-beta.5';
-import {localDay} from './scheduler.js?v=0.3.0-beta.5';
+import {rules} from './config.js?v=0.4.0-beta.1';
+import {localDay} from './scheduler.js?v=0.4.0-beta.1';
 
 // Negative Nummern halten Zusatzrunden von der regulären Zählung getrennt.
 export function nextPracticeRound(state) {

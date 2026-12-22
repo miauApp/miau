@@ -20,10 +20,10 @@ try:
             url = f'http://127.0.0.1:{server.server_port}/'
             page.goto(url)
             page.evaluate("""async()=>{
-              const subjects=await import('./js/subjects.js?v=0.3.0-beta.5');
+              const subjects=await import('./js/subjects.js?v=0.4.0-beta.1');
               await subjects.saveSubject('Biologie','leaf');
               const subjectId=(await subjects.listSubjects()).subjects[0].id;
-              const cards=await import('./js/cards.js?v=0.3.0-beta.5');
+              const cards=await import('./js/cards.js?v=0.4.0-beta.1');
               for(let i=1;i<=11;i++) await cards.saveCard({subjectId,frontText:'Frage '+i,backText:'Antwort'});
             }""")
             page.reload()

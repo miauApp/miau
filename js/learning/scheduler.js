@@ -1,4 +1,4 @@
-import {rules} from './config.js?v=0.3.0-beta.5';
+import {rules} from './config.js?v=0.4.0-beta.1';
 
 // Lokales Kalenderdatum als fortlaufende Tagesnummer, unabhängig von Sommerzeit.
 export function localDay(date = new Date()) {

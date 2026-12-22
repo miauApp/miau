@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readBackup,restoreBackup,validateBackup} from '../js/backup.js';
 import {startRound,rateCard} from '../js/learning/session.js';
 import {transferCard,deleteCard,purgeCard} from '../js/cards.js';
-import {subjectTransaction} from '../js/database.js?v=0.3.0-beta.5';
+import {subjectTransaction} from '../js/database.js?v=0.4.0-beta.1';
 
 test('Update aus Schema 1, Lernen, Sicherung und Kartenlebenszyklus',async()=>{
   const date=new Date().toISOString();
